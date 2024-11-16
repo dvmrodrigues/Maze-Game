@@ -1,18 +1,21 @@
 package com.t13g03.labirinto;
 
 import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
+import org.w3c.dom.Text;
 
 import java.io.IOException;
 
 public class Game{
     private Screen screen;
     private Maze maze;
+    private Player player;
 
     public Game(){
         try {
@@ -27,7 +30,8 @@ public class Game{
             e.printStackTrace();
         }
 
-        maze = new Maze(20,40);
+        this.maze = new Maze(20,40);
+        this.player = new Player(10, 10);
     }
 
     private void draw() throws IOException{
