@@ -12,6 +12,6 @@ public class Wall extends Element {
     public void draw(TextGraphics graphics) {
         graphics.setForegroundColor(TextColor.Factory.fromString("#FE019A"));
         graphics.enableModifiers(SGR.BOLD);
-        graphics.putString(new TerminalPosition(position.getPosX(), position.getPosY()), "#");
+        graphics.putString(new TerminalPosition(position.getPosX(), position.getPosY()), "░");
     }
 }
