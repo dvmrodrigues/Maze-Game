@@ -11,17 +11,12 @@ import org.w3c.dom.Text;
 import java.io.IOException;
 
 
-public class Player {
-    private Position position;
-
+public class Player extends Element {
     //Constructor
-    public Player(int posX, int posY) { this.position = new Position(posX, posY); }
+    public Player(int posX, int posY) { super(posX, posY); }
 
-    public Position getPosition() { return position; }
-
-    public void setPosition(Position position) { this.position = position; }
-
-    public void draw(TextGraphics graphics) throws IOException {
+    @Override
+    public void draw(TextGraphics graphics) {
         graphics.setForegroundColor(TextColor.Factory.fromString("#FE019A"));
         graphics.enableModifiers(SGR.BOLD);
         graphics.putString(new TerminalPosition(position.getPosX(), position.getPosY()), "#");
