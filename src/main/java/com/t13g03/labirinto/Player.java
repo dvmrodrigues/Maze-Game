@@ -24,6 +24,6 @@ public class Player {
     public void draw(TextGraphics graphics) throws IOException {
         graphics.setForegroundColor(TextColor.Factory.fromString("#FE019A"));
         graphics.enableModifiers(SGR.BOLD);
-        graphics.putString(new TerminalPosition(position.getposX(), position.getposY()), "#");
+        graphics.putString(new TerminalPosition(position.getPosX(), position.getPosY()), "#");
     }
 }

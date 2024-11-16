@@ -11,10 +11,10 @@ public class Position {
     }
 
     // Getters
-    public int getposX() { return posX; }
-    public int getposY() { return posY; }
+    public int getPosX() { return posX; }
+    public int getPosY() { return posY; }
 
     //Setters
-    public int setposX(int posX) { return this.posX = posX; }
-    public int setposY(int posY) { return this.posY = posY; }
+    public int setPosX(int posX) { return this.posX = posX; }
+    public int setPosY(int posY) { return this.posY = posY; }
 }
