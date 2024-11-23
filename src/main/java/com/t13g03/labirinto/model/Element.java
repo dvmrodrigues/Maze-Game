@@ -1,6 +1,4 @@
-package com.t13g03.labirinto;
-
-import com.googlecode.lanterna.graphics.TextGraphics;
+package com.t13g03.labirinto.model;
 
 
 public abstract class Element {
@@ -12,5 +10,4 @@ public abstract class Element {
 
     public void setPosition(Position position) { this.position = position; }
 
-    public abstract void draw(TextGraphics graphics);
 }

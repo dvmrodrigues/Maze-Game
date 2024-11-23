@@ -1,4 +1,4 @@
-package com.t13g03.labirinto;
+package com.t13g03.labirinto.model;
 
 public class Position {
     private int posX;

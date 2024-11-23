@@ -1,7 +1,6 @@
 package com.t13g03.labirinto;
 
 import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
@@ -9,7 +8,8 @@ import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
-import org.w3c.dom.Text;
+import com.t13g03.labirinto.model.MazeBuilder;
+import com.t13g03.labirinto.model.Player;
 
 import java.awt.*;
 import java.io.File;
@@ -19,7 +19,7 @@ import java.net.URL;
 
 public class Game{
     private Screen screen;
-    private Maze maze;
+    private MazeBuilder maze;
     private Player player;
 
     public Game() throws IOException, URISyntaxException,NullPointerException, FontFormatException {
@@ -36,7 +36,7 @@ public class Game{
         screen.startScreen();
         screen.doResizeIfNecessary();
 
-        this.maze = new Maze(61,61); // height e width têm de ser ímpares
+        this.maze = new MazeBuilder(61,61); // height e width têm de ser ímpares
         this.player = new Player(10, 10);
     }
 
