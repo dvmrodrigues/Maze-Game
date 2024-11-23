@@ -40,6 +40,10 @@ public class MazeBuilder {
         return width;
     }
 
+    public List<Wall> getWalls() {
+        return walls;
+    }
+
     private List<Wall> createWalls() {
         List<Wall> walls = new ArrayList<>();
         for (int i = 0; i < height; i++) {
@@ -124,6 +128,5 @@ public class MazeBuilder {
         }
         return enemies;
     }
-
 
 }
