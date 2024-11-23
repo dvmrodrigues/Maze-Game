@@ -6,7 +6,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 public abstract class Element {
     protected Position position;
 
-    public Element(int posX, int posY) { this.position = new Position(posX, posY); }
+    public Element(int posX, int posY) { this.position = new Position(posX, posY);}
 
     public Position getPosition() { return position; }
 

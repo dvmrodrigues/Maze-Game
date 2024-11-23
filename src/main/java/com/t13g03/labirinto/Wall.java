@@ -10,7 +10,7 @@ public class Wall extends Element {
 
     @Override
     public void draw(TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#FE019A"));
+        graphics.setForegroundColor(TextColor.Factory.fromString("#6B4947"));
         graphics.enableModifiers(SGR.BOLD);
         graphics.putString(new TerminalPosition(position.getPosX(), position.getPosY()), "░");
     }

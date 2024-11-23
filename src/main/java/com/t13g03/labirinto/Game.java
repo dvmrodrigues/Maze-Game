@@ -25,19 +25,18 @@ public class Game{
     public Game() throws IOException, URISyntaxException,NullPointerException, FontFormatException {
         URL resource = getClass().getClassLoader().getResource("square.ttf");
         File fontFile = new File(resource.toURI());
-        DefaultTerminalFactory factory = new DefaultTerminalFactory();
         Font font =  Font.createFont(Font.TRUETYPE_FONT, fontFile);
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         ge.registerFont(font);
-        Font newfont = font.deriveFont(Font.PLAIN, 16);
+        Font newfont = font.deriveFont(Font.PLAIN, 12);
         AWTTerminalFontConfiguration cfg = AWTTerminalFontConfiguration.newInstance(newfont);
-        Terminal terminal = new DefaultTerminalFactory().setInitialTerminalSize(new TerminalSize(40, 20)).setTerminalEmulatorFontConfiguration(cfg).setForceAWTOverSwing(true).createTerminal();
+        Terminal terminal = new DefaultTerminalFactory().setInitialTerminalSize(new TerminalSize(61, 61)).setTerminalEmulatorFontConfiguration(cfg).setForceAWTOverSwing(true).setTerminalEmulatorTitle("Maze game").createTerminal();
         screen = new TerminalScreen(terminal);
         screen.setCursorPosition(null);
         screen.startScreen();
         screen.doResizeIfNecessary();
 
-        this.maze = new Maze(20,40);
+        this.maze = new Maze(61,61); // height e width têm de ser ímpares
         this.player = new Player(10, 10);
     }
 
