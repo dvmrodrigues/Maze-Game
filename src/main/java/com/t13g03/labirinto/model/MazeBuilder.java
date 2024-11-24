@@ -138,4 +138,15 @@ public class MazeBuilder {
         return enemies;
     }
 
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
+    public void setWalls(List<Wall> walls) {
+        this.walls = walls;
+    }
+
+    public void setEnemies(List<Enemy> enemies) {
+        this.enemies = enemies;
+    }
 }
