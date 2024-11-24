@@ -13,27 +13,21 @@ import com.t13g03.labirinto.model.Enemy;
 import com.t13g03.labirinto.model.MazeBuilder;
 import com.t13g03.labirinto.model.Player;
 import com.t13g03.labirinto.model.Wall;
-import com.t13g03.labirinto.viewer.EnemyViewer;
-import com.t13g03.labirinto.viewer.PlayerViewer;
-import com.t13g03.labirinto.viewer.WallViewer;
-
+import com.t13g03.labirinto.viewer.Viewer;
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.List;
 
 public class Game {
     private Screen screen;
     private MazeBuilder maze;
     private Player player;
-    private PlayerViewer playerViewer;
     private List<Enemy> enemies;
-    private EnemyViewer enemyViewer;
     private List<Wall> walls;
-    private WallViewer wallViewer;
+    private Viewer renderer;
 
     public Game() throws IOException, URISyntaxException, NullPointerException, FontFormatException {
         URL resource = getClass().getClassLoader().getResource("square.ttf");
@@ -49,18 +43,16 @@ public class Game {
 
         this.maze = new MazeBuilder(61, 61);
         this.walls = maze.getWalls();
-        this.wallViewer = new WallViewer();
         this.player = new Player(10, 10);
-        this.playerViewer = new PlayerViewer();
-        this.enemies = new ArrayList<>();
-        this.enemyViewer = new EnemyViewer();
+        this.enemies = maze.getEnemies();
+        this.renderer = new Viewer();
 
     }
 
     public void run() {
         try {
             while (true) {
-                draw();
+                renderer.render(screen, player, walls, enemies);
                 KeyStroke key = screen.readInput();
                 if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q') {
                     screen.close();
@@ -77,17 +69,5 @@ public class Game {
         }
     }
 
-    private void draw() throws IOException {
-        TextGraphics graphics = screen.newTextGraphics();
-        screen.clear();
-        for (Wall wall : walls) {
-            wallViewer.draw(wall, graphics);
-        }
-        playerViewer.draw(player, graphics);
-        for (Enemy enemy : enemies) {
-            enemyViewer.draw(enemy, graphics);
-        }
-        screen.refresh();
-    }
 }
 

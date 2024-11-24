@@ -30,6 +30,7 @@ public class MazeBuilder {
         generateMaze();
         this.walls = createWalls();
         this.enemies = createEnemies();
+
     }
 
     public int getHeight() {
@@ -129,4 +130,7 @@ public class MazeBuilder {
         return enemies;
     }
 
+    public List<Enemy> getEnemies() {
+        return enemies;
+    }
 }
