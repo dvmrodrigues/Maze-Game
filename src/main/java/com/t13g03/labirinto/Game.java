@@ -8,6 +8,7 @@ import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
+import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
 import com.t13g03.labirinto.model.MazeBuilder;
 import com.t13g03.labirinto.viewer.Viewer;
 import java.awt.*;
@@ -29,6 +30,13 @@ public class Game {
         AWTTerminalFontConfiguration cfg = AWTTerminalFontConfiguration.newInstance(newFont);
         Terminal terminal = new DefaultTerminalFactory().setInitialTerminalSize(new TerminalSize(61, 61)).setTerminalEmulatorFontConfiguration(cfg).setForceAWTOverSwing(true).setTerminalEmulatorTitle("Maze Game").createTerminal();
         screen = new TerminalScreen(terminal);
+
+
+        if (terminal instanceof AWTTerminalFrame) {
+            AWTTerminalFrame frame = (AWTTerminalFrame) terminal;
+            frame.setLocationRelativeTo(null); //
+        }
+
         screen.setCursorPosition(null);
         screen.startScreen();
         screen.doResizeIfNecessary();
