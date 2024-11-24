@@ -1,6 +1,7 @@
 package com.t13g03.labirinto.viewer;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
+import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.Enemy;
 import com.t13g03.labirinto.model.MazeBuilder;
 import com.t13g03.labirinto.model.Wall;
@@ -17,21 +18,20 @@ public class Viewer {
             this.enemyViewer = new EnemyViewer();
         }
 
-        public void render(Screen screen, MazeBuilder maze) throws IOException {
-            TextGraphics graphics = screen.newTextGraphics();
-            screen.clear();
+        public void render(GUI gui, MazeBuilder maze) throws IOException {
+            gui.clear();
 
             for (Wall wall : maze.getWalls()) {
-                wallViewer.draw(wall, graphics);
+                wallViewer.draw(wall, gui);
             }
 
-            playerViewer.draw(maze.getPlayer(), graphics);
+            playerViewer.draw(maze.getPlayer(), gui);
 
             for (Enemy enemy : maze.getEnemies()) {
-                enemyViewer.draw(enemy, graphics);
+                enemyViewer.draw(enemy, gui);
             }
 
-            screen.refresh();
+            gui.refresh();
         }
     }
 
