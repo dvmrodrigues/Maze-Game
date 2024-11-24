@@ -1,8 +1,9 @@
+
 import com.t13g03.labirinto.model.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-class ModelTest {
+public class ModelTest {
 
     @Test
     void testPosition() {
