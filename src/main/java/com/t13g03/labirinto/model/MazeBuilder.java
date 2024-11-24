@@ -41,6 +41,10 @@ public class MazeBuilder {
         return width;
     }
 
+    public Player getPlayer(){
+        return player;
+    }
+
     public List<Wall> getWalls() {
         return walls;
     }
@@ -133,4 +137,5 @@ public class MazeBuilder {
     public List<Enemy> getEnemies() {
         return enemies;
     }
+
 }
