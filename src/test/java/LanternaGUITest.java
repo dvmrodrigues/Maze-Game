@@ -5,7 +5,6 @@ import com.googlecode.lanterna.TextColor;
 import com.t13g03.labirinto.model.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
 import org.mockito.Mockito;
 
 public class LanternaGUITest {

@@ -13,6 +13,8 @@ import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
 import com.t13g03.labirinto.model.Position;
 
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -49,7 +51,13 @@ public class LanternaGUI implements GUI{
         Terminal terminal = terminalFactory.createTerminal();
         if (terminal instanceof AWTTerminalFrame) {
             AWTTerminalFrame frame = (AWTTerminalFrame) terminal;
-            frame.setLocationRelativeTo(null); //
+            frame.setLocationRelativeTo(null);
+            frame.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosing(WindowEvent e) {
+                    System.exit(0);
+                }
+            }); // To close the terminal
         }
         return terminal;
     }
@@ -103,4 +111,5 @@ public class LanternaGUI implements GUI{
     public void close() throws IOException {
         screen.close();
     }
+
 }

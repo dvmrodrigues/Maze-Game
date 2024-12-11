@@ -1,6 +1,4 @@
 package com.t13g03.labirinto.viewer;
-import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.screen.Screen;
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.Enemy;
 import com.t13g03.labirinto.model.MazeBuilder;
