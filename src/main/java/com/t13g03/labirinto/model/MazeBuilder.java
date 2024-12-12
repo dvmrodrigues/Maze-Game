@@ -76,7 +76,7 @@ public class MazeBuilder {
     Mark the chosen cell as visited and push it to the stack*/
 
 
-    private void generateMaze(){
+    private void generateMaze(){ // possivelmente vamos ter de apagar
         Stack<Cell> stack = new Stack<>();
         List<Cell> visitedCells = new ArrayList<>();
 
