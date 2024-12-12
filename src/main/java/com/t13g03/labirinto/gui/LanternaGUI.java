@@ -66,7 +66,7 @@ public class LanternaGUI implements GUI{
         URL resource = getClass().getClassLoader().getResource("square.ttf");
         File fontFile = new File(resource.toURI());
         Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);
-        Font newFont = font.deriveFont(Font.PLAIN, 4);
+        Font newFont = font.deriveFont(Font.PLAIN, 3);
         AWTTerminalFontConfiguration fontConfig = AWTTerminalFontConfiguration.newInstance(newFont);
         return fontConfig;
     }
