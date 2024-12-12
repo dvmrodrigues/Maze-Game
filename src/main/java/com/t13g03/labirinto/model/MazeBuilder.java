@@ -10,10 +10,11 @@ public class MazeBuilder {
     private int height;
     private int width;
     private Player player;
-    private int[][] wallGrid;
+    private Cell[][] grid;
     private Random random;
     private List<Enemy> enemies;
     List<Wall> walls;
+    private static final int CELL_SIZE = 10;
 
 
     public MazeBuilder(int height, int width){
@@ -21,10 +22,10 @@ public class MazeBuilder {
         this.width = width;
         this.player = new Player(10, 10);
         this.random = new Random();
-        this.wallGrid= new int[height][width];
+        this.grid= new Cell[height][width];
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                wallGrid[i][j] = 0; // 0 is wall, 1 is path
+                grid[i][j] = new Cell(new Position(j*CELL_SIZE, i*CELL_SIZE));
             }
         }
         generateMaze();
@@ -51,17 +52,20 @@ public class MazeBuilder {
 
     private List<Wall> createWalls() {
         List<Wall> walls = new ArrayList<>();
-        for (int i = 0; i < height; i++) {
-            for (int j = 0; j < width; j++) {
-                if (wallGrid[i][j] == 0) {
-                    walls.add(new Wall(j, i));
+        for (int i = 0; i < height - 1; i++) { // Ensure valid boundaries
+            for (int j = 0; j < width - 1; j++) {
+                if (grid[i][j].isWall()) {
+                    Position startPos = grid[i][j].getPosition();
+                    Position endPos = new Position(startPos.getPosX() + CELL_SIZE, startPos.getPosY() + CELL_SIZE);
+                    walls.add(new Wall(startPos, endPos));
                 }
             }
         }
         return walls;
     }
 
-    /* Randomized depth-first search (Iterative implementation)
+/*
+    Randomized depth-first search (Iterative implementation)
     Choose the initial cell, mark it as visited and push it to the stack
     While the stack is not empty
     Pop a cell from the stack and make it a current cell
@@ -69,61 +73,72 @@ public class MazeBuilder {
     Push the current cell to the stack
     Choose one of the unvisited neighbours
     Remove the wall between the current cell and the chosen cell
-    Mark the chosen cell as visited and push it to the stack
-     */
+    Mark the chosen cell as visited and push it to the stack*/
+
 
     private void generateMaze(){
-        Stack<int[]> stack = new Stack<>();
-        List<int[]> visitedCells = new ArrayList<>();
+        Stack<Cell> stack = new Stack<>();
+        List<Cell> visitedCells = new ArrayList<>();
 
-        visitedCells.add(new int[]{1,1});
-        wallGrid[1][1] = 1;
+        Cell startCell = grid[1][1];
+        visitedCells.add(startCell);
+        markCellAsPath(startCell);
 
-        stack.push(new int[]{1,1});
+        stack.push(startCell);
 
-        while(!stack.isEmpty()){
-            int[] currentCell = stack.peek();
-            int x = currentCell[0];
-            int y = currentCell[1];
+        while (!stack.isEmpty()) {
+            Cell currentCell = stack.peek();
+            List<Cell> unvisitedCells = notVisited(currentCell, visitedCells);
 
-            List<int[]> unvisitedCells = notVisited(x,y, visitedCells);
-            if(!unvisitedCells.isEmpty()){
-                int[] next = unvisitedCells.get(random.nextInt(unvisitedCells.size()));
-                int nextX = next[0];
-                int nextY = next[1];
-                wallGrid[nextX][nextY] = 1;
-                wallGrid[(nextX+x)/2][(nextY+y)/2]=1;
+            if (!unvisitedCells.isEmpty()) {
+                Cell nextCell = unvisitedCells.get(random.nextInt(unvisitedCells.size()));
 
-                visitedCells.add(next);
-                stack.push(next);
-            }
-            else{
+                markCellAsPath(nextCell);
+                openPath(currentCell, nextCell);
+
+                visitedCells.add(nextCell);
+                stack.push(nextCell);
+            } else {
                 stack.pop();
             }
         }
     }
+    private void markCellAsPath(Cell cell) {
+        cell.setWall(false);
+        int cellX = cell.getPosition().getPosX() / CELL_SIZE;
+        int cellY = cell.getPosition().getPosY() / CELL_SIZE;
+        grid[cellY][cellX] = cell;
+    }
 
-    private List<int[]> notVisited(int x, int y, List<int[]> visitedCells){
-        List<int[]> unvisitedCells = new ArrayList<>();
-        int[][] possibilities = {{2,0}, {-2,0},{0,2},{0,-2}}; 
-        for(int[] p : possibilities){
-            int cellX = x + p[0];
-            int cellY = y + p[1];
-            if(cellX > 0 && cellX< width && cellY>0 && cellY < height){
-                int isVisited = 0;
-                for(int[] visited: visitedCells){
-                    if(visited[0] == cellX && visited[1] == cellY){
-                        isVisited = 1;
-                        break;
-                    }
-                }
-                if(isVisited == 0){
-                    unvisitedCells.add(new int[]{cellX, cellY});
+    private List<Cell> notVisited(Cell cell, List<Cell> visitedCells) {
+        List<Cell> unvisitedCells = new ArrayList<>();
+        int[][] possibilities = {{2, 0}, {-2, 0}, {0, 2}, {0, -2}};
+        int cellX = cell.getPosition().getPosX() / CELL_SIZE;
+        int cellY = cell.getPosition().getPosY() / CELL_SIZE;
+
+        for (int[] p : possibilities) {
+            int neighborX = cellX + p[0];
+            int neighborY = cellY + p[1];
+            if (neighborX > 0 && neighborX < width && neighborY > 0 && neighborY < height) {
+                Cell neighbor = grid[neighborY][neighborX];
+                if (!visitedCells.contains(neighbor)) {
+                    unvisitedCells.add(neighbor);
                 }
             }
         }
         return unvisitedCells;
     }
+
+    private void openPath(Cell from, Cell to) {
+        int midX = (from.getPosition().getPosX() + to.getPosition().getPosX()) / 2;
+        int midY = (from.getPosition().getPosY() + to.getPosition().getPosY()) / 2;
+
+        Position midPosition = new Position(midX, midY);
+        Cell pathCell = new Cell(midPosition);
+        pathCell.setWall(false);
+        grid[midY / CELL_SIZE][midX / CELL_SIZE] = pathCell;
+    }
+
 
     private List<Enemy> createEnemies() {
         Random random = new Random();

@@ -6,7 +6,7 @@ import java.io.IOException;
 
 public interface GUI {
     void drawPlayer(Position position);
-    void drawWall(Position position);
+    void drawWall(Position sartingPos, Position endingPos);
     void drawEnemy(Position position);
     void clear();
     void refresh() throws IOException;

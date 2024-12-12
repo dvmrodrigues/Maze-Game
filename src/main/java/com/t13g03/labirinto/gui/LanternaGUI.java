@@ -66,7 +66,7 @@ public class LanternaGUI implements GUI{
         URL resource = getClass().getClassLoader().getResource("square.ttf");
         File fontFile = new File(resource.toURI());
         Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);
-        Font newFont = font.deriveFont(Font.PLAIN, 12);
+        Font newFont = font.deriveFont(Font.PLAIN, 4);
         AWTTerminalFontConfiguration fontConfig = AWTTerminalFontConfiguration.newInstance(newFont);
         return fontConfig;
     }
@@ -88,8 +88,12 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawWall(Position position){
-        drawElement(position.getPosX(), position.getPosY(), '▅', "#6B4947");
+    public void drawWall(Position startingPos, Position endingPos){
+        for(int i = startingPos.getPosX();i < endingPos.getPosX();i++){
+            for(int j = startingPos.getPosY();j < endingPos.getPosY(); j++){
+                drawElement(i, j, '▅', "#6B4947");
+            }
+        }
     }
 
     @Override

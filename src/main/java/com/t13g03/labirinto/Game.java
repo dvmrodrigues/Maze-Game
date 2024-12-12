@@ -15,8 +15,8 @@ public class Game {
     private LanternaGUI gui;
 
     public Game() throws IOException, URISyntaxException, NullPointerException, FontFormatException {
-        this.gui = new LanternaGUI(61,61);
-        this.maze = new MazeBuilder(61, 61);
+        this.gui = new LanternaGUI(310,210);
+        this.maze = new MazeBuilder(310, 210);
         this.renderer = new Viewer();
     }
 
