@@ -6,7 +6,7 @@ public class Cell {
 
     public Cell(Position position){
         this.position = position;
-        this.isWall = true; //default
+        this.isWall = false; //default
     }
 
     public Position getPosition() {
