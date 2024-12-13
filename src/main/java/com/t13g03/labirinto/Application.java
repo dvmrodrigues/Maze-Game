@@ -7,8 +7,6 @@ public class Application {
             game.run();
         } catch (Exception e) {
             e.printStackTrace();
-
-            //dummy commit
         }
     }
 }
