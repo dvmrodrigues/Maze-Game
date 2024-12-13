@@ -3,9 +3,11 @@ package com.t13g03.labirinto.viewer;
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.Player;
 
+import java.io.IOException;
+
 public class PlayerViewer extends ElementViewer<Player> {
     @Override
-    public void draw(Player player, GUI gui) {
+    public void draw(Player player, GUI gui) throws IOException {
         gui.drawPlayer(player.getPosition());
     }
 }

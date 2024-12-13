@@ -11,6 +11,7 @@ import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
 import com.t13g03.labirinto.model.Position;
+import com.t13g03.labirinto.viewer.Sprite;
 
 import java.awt.*;
 import java.awt.event.WindowAdapter;
@@ -22,11 +23,17 @@ import java.net.URL;
 
 public class LanternaGUI implements GUI{
     private Screen screen;
+    private Sprite playerSprite;
+    private Sprite enemySprite;
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
         AWTTerminalFontConfiguration fontConfig = loadSquareFont();
         Terminal terminal = createTerminal(width, height, fontConfig);
         this.screen = createScreen(terminal);
+
+        playerSprite = new Sprite("src/main/resources/elements/enemy.png");
+        enemySprite = new Sprite("src/main/resources/elements/enemy.png");
+
     }
 
     public LanternaGUI(Screen screen) {
@@ -75,30 +82,38 @@ public class LanternaGUI implements GUI{
         return screen;
     }
 
-    private void drawElement(int x, int y, char c, String color){
-        TextGraphics graphics = screen.newTextGraphics();
-        graphics.setForegroundColor(TextColor.Factory.fromString(color));
-        graphics.enableModifiers(SGR.BOLD);
-        graphics.putString(x, y , "" + c);
+    @Override
+    public void drawElement(Sprite sprite, Position position){
+        sprite.draw(this, position);
     }
 
     @Override
-    public void drawEnemy(Position position){
-        drawElement(position.getPosX(), position.getPosY(), 'E', "#F5DEB3");
+    public void drawEnemy(Position position) throws IOException {
+        drawElement(enemySprite, position);
     }
 
     @Override
     public void drawWall(Position startingPos, Position endingPos){
+        TextGraphics graphics = screen.newTextGraphics();
+        graphics.setForegroundColor(TextColor.Factory.fromString("#6B4947"));
+        graphics.enableModifiers(SGR.BOLD);
         for(int i = startingPos.getPosX();i < endingPos.getPosX();i++){
             for(int j = startingPos.getPosY();j < endingPos.getPosY(); j++){
-                drawElement(i, j, '▅', "#6B4947");
+                graphics.putString(i, j, "▅");
             }
         }
     }
 
     @Override
-    public void drawPlayer(Position position){
-        drawElement(position.getPosX(), position.getPosY(), 'P', "#87CEFA");
+    public void drawPlayer(Position position) throws IOException {
+        drawElement(playerSprite, position);
+    }
+
+    public void fillCell(int x, int y, String color) {
+        TextGraphics graphics = screen.newTextGraphics();
+        graphics.setForegroundColor(TextColor.Factory.fromString(color));
+        graphics.enableModifiers(SGR.BOLD);
+        graphics.putString(x, y, String.valueOf('@'));
     }
 
     @Override
