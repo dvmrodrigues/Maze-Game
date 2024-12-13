@@ -15,7 +15,7 @@ public class MazeBuilder {
     private Random random;
     private List<Enemy> enemies;
     List<Wall> walls;
-    private int[][] grid;
+    private Cell[][] grid;
     private static final int CELL_SIZE = 10;
 
 
@@ -24,7 +24,7 @@ public class MazeBuilder {
         this.width = width;
         this.player = new Player(10, 10);
         this.random = new Random();
-        this.grid = new int[height/CELL_SIZE][width/CELL_SIZE];
+        this.grid = new Cell[height/CELL_SIZE][width/CELL_SIZE];
         generateMaze();
         this.walls = createWalls();
         this.enemies = createEnemies();
@@ -51,9 +51,9 @@ public class MazeBuilder {
         List<Wall> walls = new ArrayList<>();
         for (int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid[i].length; j++) {
-                if (grid[i][j] == 0) { //  # represents a wall
-                    Position startPos = new Position(j * CELL_SIZE, i * CELL_SIZE);
-                    Position endPos = new Position((j + 1) * CELL_SIZE, (i + 1) * CELL_SIZE);
+                if (grid[i][j].isWall()) {
+                    Position startPos = grid[i][j].getPosition();
+                    Position endPos = new Position(startPos.getPosX() + CELL_SIZE, startPos.getPosY() + CELL_SIZE);
                     walls.add(new Wall(startPos, endPos));
                 }
             }
@@ -65,27 +65,32 @@ public class MazeBuilder {
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
             List<int[]> rows = new ArrayList<>();
             String line;
+            int x = 0;
             while ((line = br.readLine()) != null) {
                 String[] numbers = line.trim().split("\\s+");
-                int[] row = new int[numbers.length];
-                for (int i = 0; i < numbers.length; i++) {
-                    row[i] = Integer.parseInt(numbers[i]);
+                for (int y = 0; y < numbers.length; y++) {
+                    boolean isWall = "0".equals(numbers[y]);
+                    grid[x][y].setWall(isWall);
                 }
-                rows.add(row);
+                x++;
             }
 
-            // Convert the list to a 2D array
-            grid = new int[rows.size()][rows.get(0).length];
-            for (int i = 0; i < rows.size(); i++) {
-                grid[i] = rows.get(i);
-            }
         } catch (IOException e) {
             System.err.println("Error reading file: " + e.getMessage());
         }
     }
 
+    private void initializeGrid() {
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[i].length; j++) {
+                Position position = new Position(j * CELL_SIZE, i * CELL_SIZE);
+                grid[i][j] = new Cell(position);
+            }
+        }
+    }
 
     private void generateMaze(){
+        initializeGrid();
         readGridFromFile("src/main/resources/mazes/maze1.txt");
     }
 
