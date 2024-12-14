@@ -1,7 +1,5 @@
 package com.t13g03.labirinto.controller;
 
-import com.t13g03.labirinto.Game;
-import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.MazeBuilder;
 import com.t13g03.labirinto.model.Position;
 
@@ -10,23 +8,23 @@ public class PlayerController extends Controller<MazeBuilder> {
         super(maze);
     }
 
-    public void moveHeroLeft() {
-        moveHero(getModel().getPlayer().getPosition().getLeft());
+    public void movePlayerLeft() {
+        movePlayer(getModel().getPlayer().getPosition().getLeft());
     }
 
-    public void moveHeroRight() {
-        moveHero(getModel().getPlayer().getPosition().getRight());
+    public void movePlayerRight() {
+        movePlayer(getModel().getPlayer().getPosition().getRight());
     }
 
-    public void moveHeroUp() {
-        moveHero(getModel().getPlayer().getPosition().getUp());
+    public void movePlayerUp() {
+        movePlayer(getModel().getPlayer().getPosition().getUp());
     }
 
-    public void moveHeroDown() {
-        moveHero(getModel().getPlayer().getPosition().getDown());
+    public void movePlayerDown() {
+        movePlayer(getModel().getPlayer().getPosition().getDown());
     }
 
-    private void moveHero(Position position) {
+    private void movePlayer(Position position) {
         getModel().getPlayer().setPosition(position);
     }
 }
