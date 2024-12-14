@@ -25,14 +25,20 @@ public class LanternaGUI implements GUI{
     private Screen screen;
     private Sprite playerSprite;
     private Sprite enemySprite;
+    private Sprite keySprite;
+    private Sprite lifeSprite;
+    private Sprite gateSprite;
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
         AWTTerminalFontConfiguration fontConfig = loadSquareFont();
         Terminal terminal = createTerminal(width, height, fontConfig);
         this.screen = createScreen(terminal);
 
-        playerSprite = new Sprite("src/main/resources/elements/player.png");
+        playerSprite = new Sprite("src/main/resources/elements/player2.png");
         enemySprite = new Sprite("src/main/resources/elements/enemy.png");
+        keySprite = new Sprite("src/main/resources/elements/key.png");
+        lifeSprite = new Sprite("src/main/resources/elements/life.png");
+        gateSprite = new Sprite("src/main/resources/elements/gate.png");
 
     }
 
@@ -107,6 +113,21 @@ public class LanternaGUI implements GUI{
     @Override
     public void drawPlayer(Position position) throws IOException {
         drawElement(playerSprite, position);
+    }
+
+    @Override
+    public void drawLife(Position position) throws IOException {
+        drawElement(lifeSprite, position);
+    }
+
+    @Override
+    public void drawKey(Position position) throws IOException {
+        drawElement(keySprite, position);
+    }
+
+    @Override
+    public void drawGate(Position position) throws IOException {
+        drawElement(gateSprite, position);
     }
 
     public void fillCell(int x, int y, String color) {

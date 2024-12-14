@@ -17,6 +17,9 @@ public class MazeBuilder {
     List<Wall> walls;
     private Cell[][] grid;
     private static final int CELL_SIZE = 10;
+    private List<Key> keys;
+    private Gate gate;
+    private List<Life> lives;
 
 
     public MazeBuilder(int height, int width){
@@ -28,6 +31,9 @@ public class MazeBuilder {
         generateMaze();
         this.walls = createWalls();
         this.enemies = createEnemies();
+        this.keys = createKeys();
+        this.gate = new Gate(290, 290);
+        this.lives = createLives();
 
     }
 
@@ -41,6 +47,10 @@ public class MazeBuilder {
 
     public Player getPlayer(){
         return player;
+    }
+
+    public Gate getGate(){
+        return gate;
     }
 
     public List<Wall> getWalls() {
@@ -109,8 +119,42 @@ public class MazeBuilder {
         return enemies;
     }
 
+    private List<Life> createLives() {
+        Random random = new Random();
+        ArrayList<Life> lives = new ArrayList<>();
+        for (int i = 0; i < 2; i++) { // Add 2 lives for example
+            lives.add(new Life(random.nextInt(width - 2) + 1, random.nextInt(height - 2) + 1));
+        }
+        return lives;
+    }
+
+    public List<Life> getLives() {
+        return lives;
+    }
+
+    private List<Key> createKeys() {
+        Random random = new Random();
+        ArrayList<Key> keys = new ArrayList<>();
+        for (int i = 0; i < 2; i++) { // Add 2 lives for example
+            keys.add(new Key(random.nextInt(width - 2) + 1, random.nextInt(height - 2) + 1));
+        }
+        return keys;
+    }
+
+    public List<Key> getKeys() {
+        return keys;
+    }
+
     public void setPlayer(Player player) {
         this.player = player;
+    }
+
+    public void setKeys(List<Key> keys) {
+        this.keys = keys;
+    }
+
+    public void setGate(Gate gate) {
+        this.gate = gate;
     }
 
     public void setWalls(List<Wall> walls) {
@@ -119,5 +163,9 @@ public class MazeBuilder {
 
     public void setEnemies(List<Enemy> enemies) {
         this.enemies = enemies;
+    }
+
+    public void setLives(List<Life> lives) {
+        this.lives = lives;
     }
 }

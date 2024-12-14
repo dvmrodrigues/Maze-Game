@@ -8,6 +8,9 @@ import java.io.IOException;
 public interface GUI {
     void drawElement(Sprite sprite, Position position) throws IOException;
     void drawPlayer(Position position) throws IOException;
+    void drawLife(Position position) throws IOException;
+    void drawKey(Position position) throws IOException;
+    void drawGate(Position position) throws IOException;
     void drawWall(Position sartingPos, Position endingPos);
     void drawEnemy(Position position) throws IOException;
     void clear();
