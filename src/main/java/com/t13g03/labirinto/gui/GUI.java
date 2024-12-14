@@ -1,14 +1,17 @@
 package com.t13g03.labirinto.gui;
 
 import com.t13g03.labirinto.model.Position;
+import com.t13g03.labirinto.viewer.Sprite;
 
 import java.io.IOException;
 
 public interface GUI {
-    void drawPlayer(Position position);
+    void drawElement(Sprite sprite, Position position) throws IOException;
+    void drawPlayer(Position position) throws IOException;
     void drawWall(Position sartingPos, Position endingPos);
-    void drawEnemy(Position position);
+    void drawEnemy(Position position) throws IOException;
     void clear();
     void refresh() throws IOException;
     void close() throws IOException;
+    void fillCell(int x, int y, String color);
 }
