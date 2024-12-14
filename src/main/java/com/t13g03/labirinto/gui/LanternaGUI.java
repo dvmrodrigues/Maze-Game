@@ -31,7 +31,7 @@ public class LanternaGUI implements GUI{
         Terminal terminal = createTerminal(width, height, fontConfig);
         this.screen = createScreen(terminal);
 
-        playerSprite = new Sprite("src/main/resources/elements/enemy.png");
+        playerSprite = new Sprite("src/main/resources/elements/player.png");
         enemySprite = new Sprite("src/main/resources/elements/enemy.png");
 
     }
