@@ -19,4 +19,6 @@ public interface GUI {
     void refresh() throws IOException;
     void close() throws IOException;
     void fillCell(int x, int y, String color);
+
+    enum ACTION {UP, RIGHT, DOWN, LEFT, SELECT, QUIT, NONE}
 }

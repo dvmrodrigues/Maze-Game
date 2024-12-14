@@ -4,6 +4,8 @@ import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
@@ -152,6 +154,20 @@ public class LanternaGUI implements GUI{
     @Override
     public void close() throws IOException {
         screen.close();
+    }
+
+    public ACTION getAction() throws IOException{
+        KeyStroke key = screen.pollInput();//not blocking, returns null if nothing happens
+        if(key == null){
+            return ACTION.NONE;
+        }
+        if (key.getKeyType() == KeyType.EOF) return ACTION.QUIT;
+        if (key.getKeyType() == KeyType.ArrowUp) return ACTION.UP;
+        if (key.getKeyType() == KeyType.ArrowRight) return ACTION.RIGHT;
+        if (key.getKeyType() == KeyType.ArrowDown) return ACTION.DOWN;
+        if (key.getKeyType() == KeyType.ArrowLeft) return ACTION.LEFT;
+        if (key.getKeyType() == KeyType.Enter) return ACTION.SELECT;
+        return ACTION.NONE;
     }
 
 }
