@@ -12,7 +12,6 @@ public class MazeBuilder {
     private int height;
     private int width;
     private Player player;
-    private Random random;
     private List<Enemy> enemies;
     List<Wall> walls;
     private Cell[][] grid;
@@ -26,7 +25,6 @@ public class MazeBuilder {
         this.height = height;
         this.width = width;
         this.player = new Player(10, 10);
-        this.random = new Random();
         this.grid = new Cell[height/CELL_SIZE][width/CELL_SIZE];
         generateMaze();
         this.walls = createWalls();
@@ -115,8 +113,8 @@ public class MazeBuilder {
                 cellX = random.nextInt(width / CELL_SIZE - 2) + 1;
                 cellY = random.nextInt(height / CELL_SIZE - 2) + 1;
             }
-            while (grid[cellY][cellX].isWall());
-
+            while (grid[cellY][cellX].isWall()||grid[cellY][cellX].isOccupied());
+            grid[cellY][cellX].setOccupied(true);
             enemies.add(new Enemy(cellX * CELL_SIZE, cellY * CELL_SIZE));
         }
         return enemies;
@@ -136,8 +134,8 @@ public class MazeBuilder {
                 cellX = random.nextInt(width / CELL_SIZE - 2) + 1;
                 cellY = random.nextInt(height / CELL_SIZE - 2) + 1;
             }
-            while (grid[cellY][cellX].isWall());
-
+            while (grid[cellY][cellX].isWall()||grid[cellY][cellX].isOccupied());
+            grid[cellY][cellX].setOccupied(true);
             lives.add(new Life(cellX * CELL_SIZE, cellY * CELL_SIZE));
         }
         return lives;
@@ -156,8 +154,8 @@ public class MazeBuilder {
                 cellX = random.nextInt(width / CELL_SIZE - 2) + 1;
                 cellY = random.nextInt(height / CELL_SIZE - 2) + 1;
             }
-            while (grid[cellY][cellX].isWall());
-
+            while (grid[cellY][cellX].isWall()||grid[cellY][cellX].isOccupied());
+            grid[cellY][cellX].setOccupied(true);
             keys.add(new Key(cellX * CELL_SIZE, cellY * CELL_SIZE));
         }
         return keys;

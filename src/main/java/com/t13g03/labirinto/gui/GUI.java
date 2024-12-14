@@ -11,7 +11,7 @@ public interface GUI {
     void drawLife(Position position) throws IOException;
     void drawKey(Position position) throws IOException;
     void drawGate(Position position) throws IOException;
-    void drawWall(Position sartingPos, Position endingPos);
+    void drawWall(Position startingPos, Position endingPos);
     void drawEnemy(Position position) throws IOException;
     void clear();
     void refresh() throws IOException;
