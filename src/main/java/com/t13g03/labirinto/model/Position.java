@@ -13,8 +13,20 @@ public class Position {
     // Getters
     public int getPosX() { return posX; }
     public int getPosY() { return posY; }
+    public Position getUp() { return new Position(posX, posY - 1); }
+    public Position getDown() { return new Position(posX, posY + 1); }
+    public Position getRight() { return new Position(posX + 1, posY); }
+    public Position getLeft() { return new Position(posX - 1, posY); }
 
     //Setters
     public int setPosX(int posX) { return this.posX = posX; }
     public int setPosY(int posY) { return this.posY = posY; }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (object == null || getClass() != object.getClass()) return false;
+        Position position = (Position) object;
+        return posX == position.posX && posY == position.posY;
+    }
 }
