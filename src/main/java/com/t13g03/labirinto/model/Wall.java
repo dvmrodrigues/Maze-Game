@@ -1,31 +1,33 @@
 package com.t13g03.labirinto.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
-public class Wall{
-    private Position startingPos;
-    private Position endingPos;
+public class Wall extends Element{
+    private List<Cell> cells;
 
-    public Wall(Position startingPos, Position endingPos){
-        this.startingPos = startingPos;
-        this.endingPos = endingPos;
+    public Wall(Position pos){
+        super(pos.getPosX(), pos.getPosY());
+        this.cells = fillCells();
     }
 
-    public Position getStartingPos() {
-        return startingPos;
+    public List<Cell> getCells() {
+        return cells;
     }
 
-    public Position getEndingPos() {
-        return endingPos;
-    }
+    private List<Cell> fillCells(){
+        List<Cell> cells = new ArrayList<>();
+        int startX = this.getPosition().getPosX();
+        int startY = this.getPosition().getPosY();
 
-    public void setEndingPos(Position endingPos) {
-        this.endingPos = endingPos;
-    }
+        for (int i = 0; i < Cell.CELL_SIZE; i++) {
+            for (int j = 0; j < Cell.CELL_SIZE; j++) {
+                Position pos = new Position(startX + i, startY + j);
+                cells.add(new Cell(pos));
+            }
+        }
 
-    public void setStartingPos(Position startingPos) {
-        this.startingPos = startingPos;
+        return cells;
     }
-
 
 }

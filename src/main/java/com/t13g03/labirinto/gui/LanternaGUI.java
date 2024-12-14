@@ -10,6 +10,7 @@ import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
+import com.t13g03.labirinto.model.Cell;
 import com.t13g03.labirinto.model.Position;
 import com.t13g03.labirinto.viewer.Sprite;
 
@@ -20,6 +21,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.util.List;
 
 public class LanternaGUI implements GUI{
     private Screen screen;
@@ -99,14 +101,13 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawWall(Position startingPos, Position endingPos){
+    public void drawWall(List<Cell> cells){
         TextGraphics graphics = screen.newTextGraphics();
         graphics.setForegroundColor(TextColor.Factory.fromString("#6B4947"));
         graphics.enableModifiers(SGR.BOLD);
-        for(int i = startingPos.getPosX();i < endingPos.getPosX();i++){
-            for(int j = startingPos.getPosY();j < endingPos.getPosY(); j++){
-                graphics.putString(i, j, "▅");
-            }
+        for(Cell cell : cells){
+            Position cellPosition = cell.getPosition();
+            graphics.putString(cellPosition.getPosX(), cellPosition.getPosY(), "@");
         }
     }
 
@@ -130,11 +131,12 @@ public class LanternaGUI implements GUI{
         drawElement(gateSprite, position);
     }
 
+    @Override
     public void fillCell(int x, int y, String color) {
         TextGraphics graphics = screen.newTextGraphics();
         graphics.setForegroundColor(TextColor.Factory.fromString(color));
         graphics.enableModifiers(SGR.BOLD);
-        graphics.putString(x, y, String.valueOf('@'));
+        graphics.putString(x, y, "@");
     }
 
     @Override

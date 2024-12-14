@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import static com.t13g03.labirinto.model.Cell.CELL_SIZE;
+
 
 public class MazeBuilder {
     private int height;
@@ -15,7 +17,6 @@ public class MazeBuilder {
     private List<Enemy> enemies;
     List<Wall> walls;
     private Cell[][] grid;
-    private static final int CELL_SIZE = 10;
     private List<Key> keys;
     private Gate gate;
     private List<Life> lives;
@@ -70,8 +71,7 @@ public class MazeBuilder {
             for (int j = 0; j < grid[i].length; j++) {
                 if (grid[i][j].isWall()) {
                     Position startPos = grid[i][j].getPosition();
-                    Position endPos = new Position(startPos.getPosX() + CELL_SIZE, startPos.getPosY() + CELL_SIZE);
-                    walls.add(new Wall(startPos, endPos));
+                    walls.add(new Wall(startPos));
                 }
             }
         }

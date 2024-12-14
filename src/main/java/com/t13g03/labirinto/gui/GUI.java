@@ -1,9 +1,11 @@
 package com.t13g03.labirinto.gui;
 
+import com.t13g03.labirinto.model.Cell;
 import com.t13g03.labirinto.model.Position;
 import com.t13g03.labirinto.viewer.Sprite;
 
 import java.io.IOException;
+import java.util.List;
 
 public interface GUI {
     void drawElement(Sprite sprite, Position position) throws IOException;
@@ -11,7 +13,7 @@ public interface GUI {
     void drawLife(Position position) throws IOException;
     void drawKey(Position position) throws IOException;
     void drawGate(Position position) throws IOException;
-    void drawWall(Position startingPos, Position endingPos);
+    void drawWall(List<Cell> cell);
     void drawEnemy(Position position) throws IOException;
     void clear();
     void refresh() throws IOException;

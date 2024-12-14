@@ -4,6 +4,7 @@ public class Cell {
     private Position position;
     private boolean isWall;
     private boolean isOccupied;
+    protected static final int CELL_SIZE = 10;
 
     public Cell(Position position){
         this.position = position;
