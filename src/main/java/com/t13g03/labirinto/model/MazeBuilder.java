@@ -24,15 +24,14 @@ public class MazeBuilder {
     public MazeBuilder(int height, int width){
         this.height = height;
         this.width = width;
-        this.player = new Player(10, 10);
         this.grid = new Cell[height/CELL_SIZE][width/CELL_SIZE];
         generateMaze();
         this.walls = createWalls();
         this.enemies = createEnemies();
         this.keys = createKeys();
-        this.gate = new Gate(290, 290);
+        this.player = createPlayer();
+        this.gate = createGate();
         this.lives = createLives();
-
     }
 
     public int getHeight() {
@@ -53,6 +52,16 @@ public class MazeBuilder {
 
     public List<Wall> getWalls() {
         return walls;
+    }
+
+    private Player createPlayer(){
+        grid[1][1].setOccupied(true);
+        return new Player(10, 10);
+    }
+
+    private Gate createGate(){
+        grid[29][29].setOccupied(true);
+        return new Gate(290, 290);
     }
 
     private List<Wall> createWalls() {
