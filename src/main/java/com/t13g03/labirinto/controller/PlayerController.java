@@ -24,7 +24,7 @@ public class PlayerController extends Controller<MazeBuilder> {
         movePlayer(getModel().getPlayer().getPosition().getDown());
     }
 
-    private void movePlayer(Position position) {
+    private void movePlayer(Position position) { //moveplayer
         getModel().getPlayer().setPosition(position);
     }
 }
