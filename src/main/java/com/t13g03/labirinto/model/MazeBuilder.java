@@ -110,10 +110,18 @@ public class MazeBuilder {
         Random random = new Random();
         ArrayList<Enemy> enemies = new ArrayList<>();
         for (int i = 0; i < 2; i++) { // Add 2 enemies for example
-            enemies.add(new Enemy(random.nextInt(width - 2) + 1, random.nextInt(height - 2) + 1));
+            int cellX, cellY;
+            do {
+                cellX = random.nextInt(width / CELL_SIZE - 2) + 1;
+                cellY = random.nextInt(height / CELL_SIZE - 2) + 1;
+            }
+            while (grid[cellY][cellX].isWall());
+
+            enemies.add(new Enemy(cellX * CELL_SIZE, cellY * CELL_SIZE));
         }
         return enemies;
     }
+
 
     public List<Enemy> getEnemies() {
         return enemies;
@@ -123,7 +131,14 @@ public class MazeBuilder {
         Random random = new Random();
         ArrayList<Life> lives = new ArrayList<>();
         for (int i = 0; i < 2; i++) { // Add 2 lives for example
-            lives.add(new Life(random.nextInt(width - 2) + 1, random.nextInt(height - 2) + 1));
+            int cellX, cellY;
+            do {
+                cellX = random.nextInt(width / CELL_SIZE - 2) + 1;
+                cellY = random.nextInt(height / CELL_SIZE - 2) + 1;
+            }
+            while (grid[cellY][cellX].isWall());
+
+            lives.add(new Life(cellX * CELL_SIZE, cellY * CELL_SIZE));
         }
         return lives;
     }
@@ -136,7 +151,14 @@ public class MazeBuilder {
         Random random = new Random();
         ArrayList<Key> keys = new ArrayList<>();
         for (int i = 0; i < 2; i++) { // Add 2 lives for example
-            keys.add(new Key(random.nextInt(width - 2) + 1, random.nextInt(height - 2) + 1));
+            int cellX, cellY;
+            do{
+                cellX = random.nextInt(width / CELL_SIZE - 2) + 1;
+                cellY = random.nextInt(height / CELL_SIZE - 2) + 1;
+            }
+            while (grid[cellY][cellX].isWall());
+
+            keys.add(new Key(cellX * CELL_SIZE, cellY * CELL_SIZE));
         }
         return keys;
     }
