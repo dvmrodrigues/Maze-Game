@@ -60,8 +60,8 @@ public class MazeBuilder {
     }
 
     private Gate createGate(){
-        grid[29][29].setOccupied(true);
-        return new Gate(290, 290);
+        grid[15][30].setOccupied(true);
+        return new Gate(150, 300);
     }
 
     private List<Wall> createWalls() {
