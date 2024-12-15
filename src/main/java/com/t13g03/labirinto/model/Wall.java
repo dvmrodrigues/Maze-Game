@@ -23,7 +23,9 @@ public class Wall extends Element{
         for (int i = 0; i < Cell.CELL_SIZE; i++) {
             for (int j = 0; j < Cell.CELL_SIZE; j++) {
                 Position pos = new Position(startX + i, startY + j);
-                cells.add(new Cell(pos));
+                Cell cell = new Cell(pos);
+                cell.setWall(true);
+                cells.add(cell);
             }
         }
 
