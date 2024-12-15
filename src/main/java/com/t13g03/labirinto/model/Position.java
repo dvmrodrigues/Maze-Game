@@ -29,4 +29,13 @@ public class Position {
         Position position = (Position) object;
         return posX == position.posX && posY == position.posY;
     }
+
+    public Position getNextPosition(int dir){
+        return switch (dir) {
+            case 0 -> getDown();
+            case 1 -> getLeft();
+            case 2 -> getRight();
+            default -> getUp();
+        };
+    }
 }

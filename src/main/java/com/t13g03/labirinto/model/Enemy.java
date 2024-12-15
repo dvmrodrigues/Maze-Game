@@ -2,5 +2,17 @@ package com.t13g03.labirinto.model;
 
 
 public class Enemy extends Element {
-    public Enemy(int posX, int posY) { super(posX, posY); }
+    private int dir;
+    public Enemy(int posX, int posY) {
+        super(posX, posY);
+        this.dir = -1;// Null direction
+    }
+
+    public int getDir() {
+        return dir;
+    }
+
+    public void setDir(int dir) {
+        this.dir = dir;
+    }
 }

@@ -11,6 +11,7 @@ public abstract class Controller<T>{
     public T getModel() {
         return model;
     }
+
     public static void control(GUI.ACTION action,PlayerController playerController) {
         switch (action) {
             case UP -> playerController.movePlayerUp();
