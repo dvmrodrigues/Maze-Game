@@ -199,9 +199,13 @@ public class MazeBuilder {
     }
 
     public boolean isOccupiedByWall(Position position) {
-        if (grid[position.getPosX()][position.getPosY()].isWall()){
-            return true;
-        }
-        return false;
+        int leftX = position.getPosX() / CELL_SIZE;
+        int rightX = (position.getPosX() + CELL_SIZE - 1) / CELL_SIZE;
+        int topY = position.getPosY() / CELL_SIZE;
+        int bottomY = (position.getPosY() + CELL_SIZE - 1) / CELL_SIZE;
+
+        return grid[topY][leftX].isWall() ||grid[topY][rightX].isWall() ||grid[bottomY][leftX].isWall() || grid[bottomY][rightX].isWall();  //maybe we should do like movement 2 by 2 cells or 5 by 5
     }
+
+
 }
