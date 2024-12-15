@@ -197,4 +197,11 @@ public class MazeBuilder {
     public void setLives(List<Life> lives) {
         this.lives = lives;
     }
+
+    public boolean isOccupiedByWall(Position position) {
+        if (grid[position.getPosX()][position.getPosY()].isWall()){
+            return true;
+        }
+        return false;
+    }
 }

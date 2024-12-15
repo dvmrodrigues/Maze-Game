@@ -25,6 +25,8 @@ public class PlayerController extends Controller<MazeBuilder> {
     }
 
     private void movePlayer(Position position) { //moveplayer
-        getModel().getPlayer().setPosition(position);
+        if (!(getModel().isOccupiedByWall(position))) {
+            getModel().getPlayer().setPosition(position);
+        }
     }
 }
