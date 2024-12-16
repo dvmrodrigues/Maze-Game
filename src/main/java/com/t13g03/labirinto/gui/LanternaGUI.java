@@ -32,6 +32,7 @@ public class LanternaGUI implements GUI{
     private Sprite keySprite;
     private Sprite lifeSprite;
     private Sprite gateSprite;
+    private Sprite menuSprite;
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
         AWTTerminalFontConfiguration fontConfig = loadSquareFont();
@@ -43,6 +44,7 @@ public class LanternaGUI implements GUI{
         keySprite = new Sprite("src/main/resources/elements/key.png");
         lifeSprite = new Sprite("src/main/resources/elements/life.png");
         gateSprite = new Sprite("src/main/resources/elements/gate.png");
+        menuSprite = new Sprite("src/main/resources/menu/logo.png");
 
     }
 
@@ -131,6 +133,11 @@ public class LanternaGUI implements GUI{
     @Override
     public void drawGate(Position position) throws IOException {
         drawElement(gateSprite, position);
+    }
+
+    @Override
+    public void drawMenu(Position position) throws IOException{
+        drawElement(menuSprite, position);
     }
 
     @Override

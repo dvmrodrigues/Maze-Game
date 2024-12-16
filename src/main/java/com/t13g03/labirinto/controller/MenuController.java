@@ -1,0 +1,36 @@
+package com.t13g03.labirinto.controller;
+
+import com.t13g03.labirinto.Game;
+import com.t13g03.labirinto.gui.GUI;
+import com.t13g03.labirinto.model.Maze;
+import com.t13g03.labirinto.model.Menu;
+import com.t13g03.labirinto.states.GameState;
+
+import java.io.IOException;
+
+public class MenuController extends Controller<Menu>{
+    public MenuController(Menu menu) {
+        super(menu);
+    }
+
+    @Override
+    public void step(Game game, GUI.ACTION action, long time){
+        switch (action) {
+            case UP:
+                getModel().previousOption();
+                break;
+            case DOWN:
+                getModel().nextOption();
+                break;
+            case SELECT:
+                if (getModel().isSelectedStart()) {
+                    game.setState(new GameState(new Maze(310,310)));
+                } else if (getModel().isSelectedExit()) {
+                    System.exit(0);
+                }
+                break;
+            default:
+                break;
+        }
+    }
+}

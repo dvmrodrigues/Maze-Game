@@ -1,5 +1,6 @@
 package com.t13g03.labirinto.controller;
 
+import com.t13g03.labirinto.Game;
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.Maze;
 
@@ -14,8 +15,8 @@ public class MazeController extends GameController {
         this.enemyController = new EnemyController(maze);
     }
 
-    public void step(GUI.ACTION action, long time) {
-        playerController.step(action, time);
-        enemyController.step(action, time);
+    public void step(Game game, GUI.ACTION action, long time) {
+        playerController.step(game, action, time);
+        enemyController.step(game, action, time);
     }
 }
