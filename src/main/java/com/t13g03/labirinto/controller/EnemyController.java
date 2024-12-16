@@ -1,5 +1,6 @@
 package com.t13g03.labirinto.controller;
 
+import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.Enemy;
 import com.t13g03.labirinto.model.MazeBuilder;
 import com.t13g03.labirinto.model.Position;
@@ -12,13 +13,14 @@ public class EnemyController extends Controller<MazeBuilder> {
         super(maze);
     }
 
-    public void moveEnemies(){
-        for(Enemy enemy : getModel().getEnemies()){
-            moveEnemy(enemy);
+    @Override
+    public void step(GUI.ACTION action, long time) {
+        for (Enemy enemy : getModel().getEnemies()) {
+            moveEnemy(enemy, time);
         }
     }
 
-    private void moveEnemy(Enemy enemy){
+    private void moveEnemy(Enemy enemy, long time) {
         if(enemy.getDir()== -1) enemy.setDir(random.nextInt(4));
         Position newPosition;
         do{
