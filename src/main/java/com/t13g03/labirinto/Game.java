@@ -4,7 +4,6 @@ import com.t13g03.labirinto.controller.EnemyController;
 import com.t13g03.labirinto.controller.PlayerController;
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.gui.LanternaGUI;
-import com.t13g03.labirinto.model.LoaderMazeBuilder;
 import com.t13g03.labirinto.model.Maze;
 import com.t13g03.labirinto.viewer.MazeViewer;
 import com.t13g03.labirinto.viewer.Viewer;
@@ -21,8 +20,7 @@ public class Game {
 
     public Game() throws IOException, URISyntaxException, NullPointerException, FontFormatException {
         this.gui = new LanternaGUI(310,310);
-        LoaderMazeBuilder builder = new LoaderMazeBuilder(310, 310);
-        this.maze = builder.createMaze();
+        this.maze = new Maze(310, 310);
         this.renderer = new MazeViewer();
         this.playerController = new PlayerController(maze);
         this.enemyController = new EnemyController(maze);
