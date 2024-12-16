@@ -1,26 +1,24 @@
 package com.t13g03.labirinto.controller;
 
-import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.Enemy;
-import com.t13g03.labirinto.model.MazeBuilder;
+import com.t13g03.labirinto.model.Maze;
 import com.t13g03.labirinto.model.Position;
 
 import java.util.Random;
 
-public class EnemyController extends Controller<MazeBuilder> {
+public class EnemyController extends Controller<Maze> {
     private final Random random = new Random();
-    public EnemyController(MazeBuilder maze) {
+    public EnemyController(Maze maze) {
         super(maze);
     }
 
-    @Override
-    public void step(GUI.ACTION action, long time) {
-        for (Enemy enemy : getModel().getEnemies()) {
-            moveEnemy(enemy, time);
+    public void moveEnemies(){
+        for(Enemy enemy : getModel().getEnemies()){
+            moveEnemy(enemy);
         }
     }
 
-    private void moveEnemy(Enemy enemy, long time) {
+    private void moveEnemy(Enemy enemy){
         if(enemy.getDir()== -1) enemy.setDir(random.nextInt(4));
         Position newPosition;
         do{
@@ -33,6 +31,4 @@ public class EnemyController extends Controller<MazeBuilder> {
         enemy.setPosition(newPosition);
 
     }
-
-
 }

@@ -1,0 +1,144 @@
+package com.t13g03.labirinto.model;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+import static com.t13g03.labirinto.model.Cell.CELL_SIZE;
+
+public class LoaderMazeBuilder extends MazeBuilder {
+    private int width;
+    private int height;
+    private Cell[][] grid;
+
+    public LoaderMazeBuilder(int height, int width) {
+        this.height = height;
+        this.width = width;
+        this.grid = new Cell[height][width];
+        initializeGrid();
+        generateMaze();
+    }
+
+    public void readGridFromFile(String fileName) {
+        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+            List<int[]> rows = new ArrayList<>();
+            String line;
+            int x = 0;
+            while ((line = br.readLine()) != null) {
+                String[] numbers = line.trim().split("\\s+");
+                for (int y = 0; y < numbers.length; y++) {
+                    boolean isWall = "0".equals(numbers[y]);
+                    grid[x][y].setWall(isWall);
+                }
+                x++;
+            }
+
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        }
+    }
+
+    private void initializeGrid() {
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[i].length; j++) {
+                Position position = new Position(j * CELL_SIZE, i * CELL_SIZE);
+                grid[i][j] = new Cell(position);
+            }
+        }
+    }
+
+    private void generateMaze(){
+        initializeGrid();
+        readGridFromFile("src/main/resources/mazes/maze1.txt");
+    }
+
+    @Override
+    public int getWidth() {
+        return width;
+    }
+
+    @Override
+    public int getHeight() {
+        return height;
+    }
+
+    @Override
+    protected Player createPlayer(){
+        grid[1][1].setOccupied(true);
+        return new Player(10, 10);
+    }
+
+    @Override
+    protected Gate createGate(){
+        grid[15][30].setOccupied(true);
+        return new Gate(150, 300);
+    }
+
+    @Override
+    protected List<Wall> createWalls() {
+        List<Wall> walls = new ArrayList<>();
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[i].length; j++) {
+                if (grid[i][j].isWall()) {
+                    Position startPos = grid[i][j].getPosition();
+                    walls.add(new Wall(startPos));
+                }
+            }
+        }
+        return walls;
+    }
+
+    @Override
+    protected List<Enemy> createEnemies() {
+        Random random = new Random();
+        ArrayList<Enemy> enemies = new ArrayList<>();
+        for (int i = 0; i < 2; i++) { // Add 2 enemies for example
+            int cellX, cellY;
+            do {
+                cellX = random.nextInt(width / CELL_SIZE - 2) + 1;
+                cellY = random.nextInt(height / CELL_SIZE - 2) + 1;
+            }
+            while (grid[cellY][cellX].isWall()||grid[cellY][cellX].isOccupied());
+            grid[cellY][cellX].setOccupied(true);
+            enemies.add(new Enemy(cellX * CELL_SIZE, cellY * CELL_SIZE));
+        }
+        return enemies;
+    }
+
+    @Override
+    protected List<Life> createLives() {
+        Random random = new Random();
+        ArrayList<Life> lives = new ArrayList<>();
+        for (int i = 0; i < 2; i++) { // Add 2 lives for example
+            int cellX, cellY;
+            do {
+                cellX = random.nextInt(width / CELL_SIZE - 2) + 1;
+                cellY = random.nextInt(height / CELL_SIZE - 2) + 1;
+            }
+            while (grid[cellY][cellX].isWall()||grid[cellY][cellX].isOccupied());
+            grid[cellY][cellX].setOccupied(true);
+            lives.add(new Life(cellX * CELL_SIZE, cellY * CELL_SIZE));
+        }
+        return lives;
+    }
+
+    @Override
+    protected List<Key> createKeys() {
+        Random random = new Random();
+        ArrayList<Key> keys = new ArrayList<>();
+        for (int i = 0; i < 2; i++) { // Add 2 lives for example
+            int cellX, cellY;
+            do{
+                cellX = random.nextInt(width / CELL_SIZE - 2) + 1;
+                cellY = random.nextInt(height / CELL_SIZE - 2) + 1;
+            }
+            while (grid[cellY][cellX].isWall()||grid[cellY][cellX].isOccupied());
+            grid[cellY][cellX].setOccupied(true);
+            keys.add(new Key(cellX * CELL_SIZE, cellY * CELL_SIZE));
+        }
+        return keys;
+    }
+}
