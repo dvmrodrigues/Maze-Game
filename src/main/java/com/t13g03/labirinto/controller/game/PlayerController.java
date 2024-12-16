@@ -1,8 +1,9 @@
-package com.t13g03.labirinto.controller;
+package com.t13g03.labirinto.controller.game;
 
 import com.t13g03.labirinto.Game;
+import com.t13g03.labirinto.controller.Controller;
 import com.t13g03.labirinto.gui.GUI;
-import com.t13g03.labirinto.model.Maze;
+import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.Position;
 
 public class PlayerController extends Controller<Maze> {

@@ -20,7 +20,9 @@ public interface GUI {
     void close() throws IOException;
     void fillCell(int x, int y, String color);
     ACTION getAction() throws IOException;
-    void drawMenu(Position position) throws IOException;
+    void drawLogo(Position position) throws IOException;
+    void drawStart(Position position) throws IOException;
+    void drawExit(Position position) throws IOException;
     void drawText(Position position, String text, String color);
     enum ACTION {UP, RIGHT, DOWN, LEFT, SELECT, QUIT, NONE}
 }

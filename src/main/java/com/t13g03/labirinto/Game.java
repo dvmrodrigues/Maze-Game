@@ -3,7 +3,7 @@ package com.t13g03.labirinto;
 import com.t13g03.labirinto.gui.LanternaGUI;
 import com.t13g03.labirinto.states.MenuState;
 import com.t13g03.labirinto.states.State;
-import com.t13g03.labirinto.model.Menu;
+import com.t13g03.labirinto.model.menu.Menu;
 import java.awt.*;
 import java.io.IOException;
 import java.net.URISyntaxException;

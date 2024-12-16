@@ -1,4 +1,4 @@
-package com.t13g03.labirinto.model;
+package com.t13g03.labirinto.model.menu;
 
 import java.util.Arrays;
 import java.util.List;

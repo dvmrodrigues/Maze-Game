@@ -32,7 +32,9 @@ public class LanternaGUI implements GUI{
     private Sprite keySprite;
     private Sprite lifeSprite;
     private Sprite gateSprite;
-    private Sprite menuSprite;
+    private Sprite logoSprite;
+    private Sprite startSprite;
+    private Sprite exitSprite;
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
         AWTTerminalFontConfiguration fontConfig = loadSquareFont();
@@ -44,8 +46,9 @@ public class LanternaGUI implements GUI{
         keySprite = new Sprite("src/main/resources/elements/key.png");
         lifeSprite = new Sprite("src/main/resources/elements/life.png");
         gateSprite = new Sprite("src/main/resources/elements/gate.png");
-        menuSprite = new Sprite("src/main/resources/menu/logo_final.png");
-
+        logoSprite = new Sprite("src/main/resources/menu/logo_final.png");
+        startSprite = new Sprite("src/main/resources/menu/start_button.png");
+        exitSprite = new Sprite("src/main/resources/menu/exit_button.png");
     }
 
     public LanternaGUI(Screen screen) {
@@ -143,8 +146,18 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawMenu(Position position) throws IOException{
-        drawElement(menuSprite, position);
+    public void drawLogo(Position position) throws IOException{
+        drawElement(logoSprite, position);
+    }
+
+    @Override
+    public void drawStart(Position position) throws IOException {
+        drawElement(startSprite, position);
+    }
+
+    @Override
+    public void drawExit(Position position) throws IOException {
+        drawElement(exitSprite, position);
     }
 
     @Override

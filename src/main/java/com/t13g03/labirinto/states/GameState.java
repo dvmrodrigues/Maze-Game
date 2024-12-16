@@ -1,9 +1,9 @@
 package com.t13g03.labirinto.states;
 
 import com.t13g03.labirinto.controller.Controller;
-import com.t13g03.labirinto.controller.MazeController;
-import com.t13g03.labirinto.model.Maze;
-import com.t13g03.labirinto.viewer.MazeViewer;
+import com.t13g03.labirinto.controller.game.MazeController;
+import com.t13g03.labirinto.model.game.Maze;
+import com.t13g03.labirinto.viewer.game.MazeViewer;
 import com.t13g03.labirinto.viewer.Viewer;
 
 public class GameState extends State<Maze> {

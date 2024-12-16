@@ -1,9 +1,9 @@
 package com.t13g03.labirinto.states;
 
 import com.t13g03.labirinto.controller.Controller;
-import com.t13g03.labirinto.controller.MenuController;
-import com.t13g03.labirinto.model.Menu;
-import com.t13g03.labirinto.viewer.MenuViewer;
+import com.t13g03.labirinto.controller.menu.MenuController;
+import com.t13g03.labirinto.model.menu.Menu;
+import com.t13g03.labirinto.viewer.menu.MenuViewer;
 import com.t13g03.labirinto.viewer.Viewer;
 
 public class MenuState extends State<Menu>{

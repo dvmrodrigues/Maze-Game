@@ -1,5 +1,7 @@
-package com.t13g03.labirinto.model;
+package com.t13g03.labirinto.model.game;
 
+
+import com.t13g03.labirinto.model.Position;
 
 public abstract class Element {
     protected Position position;

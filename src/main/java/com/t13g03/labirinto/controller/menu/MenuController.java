@@ -1,14 +1,13 @@
-package com.t13g03.labirinto.controller;
+package com.t13g03.labirinto.controller.menu;
 
 import com.t13g03.labirinto.Game;
+import com.t13g03.labirinto.controller.Controller;
 import com.t13g03.labirinto.gui.GUI;
-import com.t13g03.labirinto.model.Maze;
-import com.t13g03.labirinto.model.Menu;
+import com.t13g03.labirinto.model.game.Maze;
+import com.t13g03.labirinto.model.menu.Menu;
 import com.t13g03.labirinto.states.GameState;
 
-import java.io.IOException;
-
-public class MenuController extends Controller<Menu>{
+public class MenuController extends Controller<Menu> {
     public MenuController(Menu menu) {
         super(menu);
     }

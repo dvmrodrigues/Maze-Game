@@ -1,8 +1,9 @@
-package com.t13g03.labirinto.viewer;
+package com.t13g03.labirinto.viewer.menu;
 
 import com.t13g03.labirinto.gui.GUI;
-import com.t13g03.labirinto.model.Menu;
+import com.t13g03.labirinto.model.menu.Menu;
 import com.t13g03.labirinto.model.Position;
+import com.t13g03.labirinto.viewer.Viewer;
 
 import java.io.IOException;
 
@@ -14,7 +15,9 @@ public class MenuViewer extends Viewer<Menu> {
     @Override
     public void render(GUI gui, Menu menu) throws IOException {
         gui.clear();
-        gui.drawMenu(new Position(40,40));
+        gui.drawLogo(new Position(40,40));
+        gui.drawStart(new Position(20,200));
+        gui.drawExit(new Position(180, 200));
         gui.refresh();
     }
 }

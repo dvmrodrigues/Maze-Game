@@ -1,11 +1,11 @@
-package com.t13g03.labirinto.viewer;
+package com.t13g03.labirinto.viewer.game;
 
 import com.t13g03.labirinto.gui.GUI;
-import com.t13g03.labirinto.model.Wall;
+import com.t13g03.labirinto.model.game.Wall;
 
 import java.io.IOException;
 
-public class WallViewer extends ElementViewer<Wall>{
+public class WallViewer extends ElementViewer<Wall> {
     @Override
     public void draw(Wall wall, GUI gui) throws IOException {
         gui.drawWall(wall.getCells());
