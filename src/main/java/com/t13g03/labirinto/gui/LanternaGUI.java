@@ -44,7 +44,7 @@ public class LanternaGUI implements GUI{
         keySprite = new Sprite("src/main/resources/elements/key.png");
         lifeSprite = new Sprite("src/main/resources/elements/life.png");
         gateSprite = new Sprite("src/main/resources/elements/gate.png");
-        menuSprite = new Sprite("src/main/resources/menu/logo.png");
+        menuSprite = new Sprite("src/main/resources/menu/logo_final.png");
 
     }
 
