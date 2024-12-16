@@ -5,7 +5,7 @@ import com.t13g03.labirinto.model.*;
 
 import java.io.IOException;
 
-public class MazeViewer extends Viewer<MazeBuilder> {
+public class MazeViewer extends Viewer<Maze> {
     private PlayerViewer playerViewer;
     private WallViewer wallViewer;
     private EnemyViewer enemyViewer;
@@ -23,7 +23,7 @@ public class MazeViewer extends Viewer<MazeBuilder> {
     }
 
     @Override
-    public void render(GUI gui, MazeBuilder maze) throws IOException {
+    public void render(GUI gui, Maze maze) throws IOException {
         gui.clear();
 
         for (Wall wall : maze.getWalls()) {
