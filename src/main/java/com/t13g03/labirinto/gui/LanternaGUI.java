@@ -156,6 +156,7 @@ public class LanternaGUI implements GUI{
         screen.close();
     }
 
+    @Override
     public ACTION getAction() throws IOException{
         KeyStroke key = screen.pollInput();//not blocking, returns null if nothing happens
         if(key == null){

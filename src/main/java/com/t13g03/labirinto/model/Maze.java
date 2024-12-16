@@ -10,7 +10,7 @@ import java.util.Random;
 import static com.t13g03.labirinto.model.Cell.CELL_SIZE;
 
 
-public class MazeBuilder {
+public class Maze {
     private int height;
     private int width;
     private Player player;
@@ -22,7 +22,7 @@ public class MazeBuilder {
     private List<Life> lives;
 
 
-    public MazeBuilder(int height, int width){
+    public Maze(int height, int width){
         this.height = height;
         this.width = width;
         this.grid = new Cell[height/CELL_SIZE][width/CELL_SIZE];
