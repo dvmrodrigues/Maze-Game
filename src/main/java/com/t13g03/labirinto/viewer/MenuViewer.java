@@ -14,10 +14,7 @@ public class MenuViewer extends Viewer<Menu> {
     @Override
     public void render(GUI gui, Menu menu) throws IOException {
         gui.clear();
-
         gui.drawMenu(new Position(40,40));
-
-
         gui.refresh();
     }
 }

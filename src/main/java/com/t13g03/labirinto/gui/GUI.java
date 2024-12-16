@@ -21,5 +21,6 @@ public interface GUI {
     void fillCell(int x, int y, String color);
     ACTION getAction() throws IOException;
     void drawMenu(Position position) throws IOException;
+    void drawText(Position position, String text, String color);
     enum ACTION {UP, RIGHT, DOWN, LEFT, SELECT, QUIT, NONE}
 }

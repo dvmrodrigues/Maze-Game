@@ -100,6 +100,13 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
+    public void drawText(Position position, String text, String color) {
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setForegroundColor(TextColor.Factory.fromString(color));
+        tg.putString(position.getPosX(), position.getPosY(), text);
+    }
+
+    @Override
     public void drawEnemy(Position position) throws IOException {
         drawElement(enemySprite, position);
     }
@@ -111,7 +118,7 @@ public class LanternaGUI implements GUI{
         graphics.enableModifiers(SGR.BOLD);
         for(Cell cell : cells){
             Position cellPosition = cell.getPosition();
-            graphics.putString(cellPosition.getPosX(), cellPosition.getPosY(), "@");
+            graphics.putString(cellPosition.getPosX(), cellPosition.getPosY(), "⬛");
         }
     }
 
@@ -145,7 +152,7 @@ public class LanternaGUI implements GUI{
         TextGraphics graphics = screen.newTextGraphics();
         graphics.setForegroundColor(TextColor.Factory.fromString(color));
         graphics.enableModifiers(SGR.BOLD);
-        graphics.putString(x, y, "@");
+        graphics.putString(x, y, "⬛");
     }
 
     @Override
