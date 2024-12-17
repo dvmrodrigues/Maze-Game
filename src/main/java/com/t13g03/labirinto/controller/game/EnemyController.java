@@ -1,8 +1,10 @@
-package com.t13g03.labirinto.controller;
+package com.t13g03.labirinto.controller.game;
 
+import com.t13g03.labirinto.Game;
+import com.t13g03.labirinto.controller.Controller;
 import com.t13g03.labirinto.gui.GUI;
-import com.t13g03.labirinto.model.Enemy;
-import com.t13g03.labirinto.model.Maze;
+import com.t13g03.labirinto.model.game.Enemy;
+import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.Position;
 
 import java.util.Random;
@@ -14,7 +16,7 @@ public class EnemyController extends Controller<Maze> {
     }
 
     @Override
-    public void step(GUI.ACTION action, long time) {
+    public void step(Game game, GUI.ACTION action, long time) {
         for (Enemy enemy : getModel().getEnemies()) {
             moveEnemy(enemy, time);
         }

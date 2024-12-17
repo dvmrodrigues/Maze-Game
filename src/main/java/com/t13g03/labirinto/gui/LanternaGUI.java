@@ -32,6 +32,15 @@ public class LanternaGUI implements GUI{
     private Sprite keySprite;
     private Sprite lifeSprite;
     private Sprite gateSprite;
+    private Sprite logoSprite;
+    private Sprite startSprite;
+    private Sprite instructionsSprite;
+    private Sprite howToPlaySprite;
+    private Sprite startSelectedSprite;
+    private Sprite instructionsSelectedSprite;
+    private Sprite exitSelectedSprite;
+    private Sprite exitSprite;
+
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
         AWTTerminalFontConfiguration fontConfig = loadSquareFont();
@@ -43,7 +52,14 @@ public class LanternaGUI implements GUI{
         keySprite = new Sprite("src/main/resources/elements/key.png");
         lifeSprite = new Sprite("src/main/resources/elements/life.png");
         gateSprite = new Sprite("src/main/resources/elements/gate.png");
-
+        logoSprite = new Sprite("src/main/resources/menu/logo_final.png");
+        startSprite = new Sprite("src/main/resources/menu/start_white.png");
+        instructionsSprite = new Sprite("src/main/resources/menu/rules_white.png");
+        howToPlaySprite = new Sprite("src/main/resources/menu/howtoplay.png");
+        startSelectedSprite = new Sprite("src/main/resources/menu/start_yellow.png");
+        instructionsSelectedSprite = new Sprite("src/main/resources/menu/rules_yellow.png");
+        exitSelectedSprite = new Sprite("src/main/resources/menu/exit_yellow.png");
+        exitSprite = new Sprite("src/main/resources/menu/exit_white.png");
     }
 
     public LanternaGUI(Screen screen) {
@@ -109,7 +125,7 @@ public class LanternaGUI implements GUI{
         graphics.enableModifiers(SGR.BOLD);
         for(Cell cell : cells){
             Position cellPosition = cell.getPosition();
-            graphics.putString(cellPosition.getPosX(), cellPosition.getPosY(), "@");
+            graphics.putString(cellPosition.getPosX(), cellPosition.getPosY(), "⬛");
         }
     }
 
@@ -134,11 +150,41 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
+    public void drawLogo(Position position) throws IOException{
+        drawElement(logoSprite, position);
+    }
+
+    @Override
+    public void drawStart(Position position, boolean selected) throws IOException {
+        if(selected){drawElement(startSelectedSprite, position);}
+        else drawElement(startSprite, position);
+
+    }
+
+    @Override
+    public void drawInstructions(Position position, boolean selected) throws IOException {
+        if(selected){drawElement(instructionsSelectedSprite, position);}
+        else drawElement(instructionsSprite, position);
+    }
+
+    @Override
+    public void drawHowToPlay(Position position) throws IOException {
+        drawElement(howToPlaySprite, position);
+    }
+
+    @Override
+    public void drawExit(Position position, boolean selected) throws IOException {
+        if(selected){drawElement(exitSelectedSprite, position);}
+        else drawElement(exitSprite, position);
+    }
+
+
+    @Override
     public void fillCell(int x, int y, String color) {
         TextGraphics graphics = screen.newTextGraphics();
         graphics.setForegroundColor(TextColor.Factory.fromString(color));
         graphics.enableModifiers(SGR.BOLD);
-        graphics.putString(x, y, "@");
+        graphics.putString(x, y, "⬛");
     }
 
     @Override
@@ -168,6 +214,7 @@ public class LanternaGUI implements GUI{
         if (key.getKeyType() == KeyType.ArrowDown) return ACTION.DOWN;
         if (key.getKeyType() == KeyType.ArrowLeft) return ACTION.LEFT;
         if (key.getKeyType() == KeyType.Enter) return ACTION.SELECT;
+        if(key.getKeyType() == KeyType.Escape) return ACTION.ESCAPE;
         return ACTION.NONE;
     }
 

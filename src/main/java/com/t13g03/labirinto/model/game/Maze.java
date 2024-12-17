@@ -1,4 +1,7 @@
-package com.t13g03.labirinto.model;
+package com.t13g03.labirinto.model.game;
+
+import com.t13g03.labirinto.model.Cell;
+import com.t13g03.labirinto.model.Position;
 
 import java.io.BufferedReader;
 import java.io.FileReader;

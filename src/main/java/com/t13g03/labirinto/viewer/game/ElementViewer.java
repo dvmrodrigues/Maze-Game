@@ -1,6 +1,6 @@
-package com.t13g03.labirinto.viewer;
+package com.t13g03.labirinto.viewer.game;
 
-import com.t13g03.labirinto.model.Element;
+import com.t13g03.labirinto.model.game.Element;
 import com.t13g03.labirinto.gui.GUI;
 
 import java.io.IOException;

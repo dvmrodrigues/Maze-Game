@@ -1,4 +1,4 @@
-package com.t13g03.labirinto.model;
+package com.t13g03.labirinto.model.game;
 
 public class Life extends Element {
     //Constructor

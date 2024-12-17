@@ -1,5 +1,6 @@
 package com.t13g03.labirinto.controller;
 
+import com.t13g03.labirinto.Game;
 import com.t13g03.labirinto.gui.GUI;
 
 public abstract class Controller<T>{
@@ -12,5 +13,5 @@ public abstract class Controller<T>{
         return model;
     }
 
-    public abstract void step(GUI.ACTION action, long time);
+    public abstract void step(Game game, GUI.ACTION action, long time);
 }

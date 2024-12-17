@@ -1,9 +1,12 @@
-package com.t13g03.labirinto.model;
+package com.t13g03.labirinto.model.game;
+
+import com.t13g03.labirinto.model.Cell;
+import com.t13g03.labirinto.model.Position;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Wall extends Element{
+public class Wall extends Element {
     private List<Cell> cells;
 
     public Wall(Position pos){

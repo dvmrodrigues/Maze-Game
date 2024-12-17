@@ -28,6 +28,6 @@ public abstract class State<T> {
     public void step(Game game, GUI gui, long time) throws IOException {
         GUI.ACTION action = gui.getAction();
         viewer.render(gui, getModel());
-        controller.step(action, time);
+        controller.step(game, action, time);
     }
 }
