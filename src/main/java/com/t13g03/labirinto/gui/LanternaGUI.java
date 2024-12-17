@@ -55,7 +55,7 @@ public class LanternaGUI implements GUI{
         logoSprite = new Sprite("src/main/resources/menu/logo_final.png");
         startSprite = new Sprite("src/main/resources/menu/start_white.png");
         instructionsSprite = new Sprite("src/main/resources/menu/rules_white.png");
-        howToPlaySprite = new Sprite("src/main/resources/menu/howtoplaystretched.png");
+        howToPlaySprite = new Sprite("src/main/resources/menu/howtoplay.png");
         startSelectedSprite = new Sprite("src/main/resources/menu/start_yellow.png");
         instructionsSelectedSprite = new Sprite("src/main/resources/menu/rules_yellow.png");
         exitSelectedSprite = new Sprite("src/main/resources/menu/exit_yellow.png");
