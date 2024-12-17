@@ -17,10 +17,10 @@ public class MenuViewer extends Viewer<Menu> {
         gui.clear();
         if(menu.isShowingInstructions()) gui.drawHowToPlay(new Position(0,0));
         else{
-        gui.drawLogo(new Position(110,40));
-        gui.drawStart(new Position(150,180), menu.isSelectedStart());
-        gui.drawInstructions(new Position(170, 205), menu.isSelectedInstructions());
-        gui.drawExit(new Position(200,230), menu.isSelectedExit());
+        gui.drawLogo(new Position(65,40));
+        gui.drawStart(new Position(105,180), menu.isSelectedStart());
+        gui.drawInstructions(new Position(125, 205), menu.isSelectedInstructions());
+        gui.drawExit(new Position(155,230), menu.isSelectedExit());
         }
         gui.refresh();
     }
