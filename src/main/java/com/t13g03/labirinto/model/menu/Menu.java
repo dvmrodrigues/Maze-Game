@@ -8,7 +8,7 @@ public class Menu {
     private int currentOption = 0;
     private boolean showingInstructions = false;
     public Menu() {
-        this.options = Arrays.asList("Start", "How to play");
+        this.options = Arrays.asList("Start", "How to play", "Exit");
     }
 
     public void nextOption() {
@@ -25,20 +25,17 @@ public class Menu {
         }
     }
 
-    public String getOption(int n) {
-        return options.get(n);
-    }
-
-    public boolean isSelected(int n) {
-        return currentOption == n;
-    }
 
     public boolean isSelectedStart() {
         return currentOption == 0;
     }
 
     public boolean isSelectedInstructions() {
-        return currentOption == options.size()-1;
+        return currentOption == 1;
+    }
+
+    public boolean isSelectedExit() {
+        return currentOption == options.size() - 1;
     }
 
     public void setShowingInstructions(boolean showingInstructions) {

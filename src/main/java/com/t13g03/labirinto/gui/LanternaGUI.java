@@ -173,8 +173,9 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawExit(Position position) throws IOException {
-        drawElement(exitSprite, position);
+    public void drawExit(Position position, boolean selected) throws IOException {
+        if(selected){drawElement(exitSelectedSprite, position);}
+        else drawElement(exitSprite, position);
     }
 
 

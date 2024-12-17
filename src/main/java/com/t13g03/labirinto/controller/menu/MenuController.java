@@ -30,6 +30,9 @@ public class MenuController extends Controller<Menu> {
                 } else if (getModel().isSelectedInstructions()) {
                     getModel().setShowingInstructions(true);
                 }
+                else if(getModel().isSelectedExit()) {
+                    System.exit(0);
+                }
                 break;
             default:
                 break;

@@ -24,6 +24,6 @@ public interface GUI {
     void drawStart(Position position, boolean selected) throws IOException;
     void drawInstructions(Position position, boolean selected) throws IOException;
     void drawHowToPlay(Position position) throws IOException;
-    void drawExit(Position position) throws IOException;
+    void drawExit(Position position, boolean selected) throws IOException;
     enum ACTION {UP, RIGHT, DOWN, LEFT, SELECT, QUIT, NONE, ESCAPE}
 }

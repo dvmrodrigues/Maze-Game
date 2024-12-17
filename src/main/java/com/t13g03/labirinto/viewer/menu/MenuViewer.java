@@ -20,7 +20,7 @@ public class MenuViewer extends Viewer<Menu> {
         gui.drawLogo(new Position(110,40));
         gui.drawStart(new Position(150,180), menu.isSelectedStart());
         gui.drawInstructions(new Position(170, 205), menu.isSelectedInstructions());
-        gui.drawExit(new Position(200,230));
+        gui.drawExit(new Position(200,230), menu.isSelectedExit());
         }
         gui.refresh();
     }
