@@ -30,8 +30,26 @@ public class PlayerController extends Controller<Maze> {
     private void movePlayer(Position position) { //moveplayer
         if (!(getModel().isOccupiedByWall(position))) {
             getModel().getPlayer().setPosition(position);
+            if (getModel().isOccupiedByEnemy(position)) { getModel().getPlayer().decreaseLifeCounter(); }
+            if (getModel().isOccupiedByLife(position)) {
+                getModel().getPlayer().increaseLifeCounter();
+                removeKeyAtPosition(position);
+            }
+            if (getModel().isOccupiedByKey(position)) {
+                getModel().getPlayer().increaseKeyCounter();
+                removeKeyAtPosition(position);
+            }
         }
     }
+
+    private void removeLifeAtPosition(Position position) {
+        getModel().getLives().removeIf(life -> life.getPosition().equals(position));
+    }
+
+    private void removeKeyAtPosition(Position position) {
+        getModel().getKeys().removeIf(key -> key.getPosition().equals(position));
+    }
+
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
