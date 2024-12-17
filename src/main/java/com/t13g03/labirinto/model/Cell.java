@@ -1,5 +1,7 @@
 package com.t13g03.labirinto.model;
 
+import com.t13g03.labirinto.model.game.Maze;
+
 public class Cell {
     private Position position;
     private boolean isWall;

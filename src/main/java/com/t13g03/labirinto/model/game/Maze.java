@@ -201,49 +201,31 @@ public class Maze {
         this.lives = lives;
     }
 
-    public boolean isOccupiedByWall(Position position) {
+    public boolean isOccupied(Position position, Type type) {
         int leftX = position.getPosX() / CELL_SIZE;
         int rightX = (position.getPosX() + CELL_SIZE - 1) / CELL_SIZE;
         int topY = position.getPosY() / CELL_SIZE;
         int bottomY = (position.getPosY() + CELL_SIZE - 1) / CELL_SIZE;
 
-        return grid[topY][leftX].isWall() ||grid[topY][rightX].isWall() ||grid[bottomY][leftX].isWall() || grid[bottomY][rightX].isWall();  //maybe we should do like movement 2 by 2 cells or 5 by 5
-    }
-
-    public boolean isOccupiedByEnemy(Position position) {
-        for (Enemy enemy: enemies) {
-            int leftX = position.getPosX() / CELL_SIZE;
-            int rightX = (position.getPosX() + CELL_SIZE - 1) / CELL_SIZE;
-            int topY = position.getPosY() / CELL_SIZE;
-            int bottomY = (position.getPosY() + CELL_SIZE - 1) / CELL_SIZE;
-            if (grid[topY][leftX].isEnemy() ||grid[topY][rightX].isEnemy() ||grid[bottomY][leftX].isEnemy() || grid[bottomY][rightX].isEnemy()) return true;
+        switch (type) {
+            case WALL:
+                return grid[topY][leftX].isWall() || grid[topY][rightX].isWall()
+                        || grid[bottomY][leftX].isWall() || grid[bottomY][rightX].isWall();
+            case ENEMY:
+                return enemies.stream().anyMatch(enemy -> enemy.getPosition().equals(position));
+            case LIFE:
+                return lives.stream().anyMatch(life -> life.getPosition().equals(position));
+            case KEY:
+                return keys.stream().anyMatch(key -> key.getPosition().equals(position));
+            default:
+                return false;
         }
-        return false;
     }
-
-    public boolean isOccupiedByLife(Position position) {
-        for (Life life: lives) {
-            int leftX = position.getPosX() / CELL_SIZE;
-            int rightX = (position.getPosX() + CELL_SIZE - 1) / CELL_SIZE;
-            int topY = position.getPosY() / CELL_SIZE;
-            int bottomY = (position.getPosY() + CELL_SIZE - 1) / CELL_SIZE;
-            if (grid[topY][leftX].isLife() ||grid[topY][rightX].isLife() ||grid[bottomY][leftX].isLife() || grid[bottomY][rightX].isLife()) return true;
-        }
-        return false;
-    }
-
-    public boolean isOccupiedByKey(Position position) {
-        for (Key key: keys) {
-            int leftX = position.getPosX() / CELL_SIZE;
-            int rightX = (position.getPosX() + CELL_SIZE - 1) / CELL_SIZE;
-            int topY = position.getPosY() / CELL_SIZE;
-            int bottomY = (position.getPosY() + CELL_SIZE - 1) / CELL_SIZE;
-            if (grid[topY][leftX].isKey() ||grid[topY][rightX].isKey() ||grid[bottomY][leftX].isKey() || grid[bottomY][rightX].isKey()) {
-                System.out.println("I'M HERE");
-                return true;
-            }
-        }
-        return false;
+    public enum Type {
+        WALL,
+        ENEMY,
+        LIFE,
+        KEY
     }
 
 

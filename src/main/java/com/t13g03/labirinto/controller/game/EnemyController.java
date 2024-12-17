@@ -27,11 +27,11 @@ public class EnemyController extends Controller<Maze> {
         Position newPosition;
         do{
             newPosition = enemy.getPosition().getNextPosition(enemy.getDir());
-            if(getModel().isOccupiedByWall(newPosition)){
+            if(getModel().isOccupied(newPosition, Maze.Type.WALL)){
                 enemy.setDir(random.nextInt(4));
             }
         }
-        while(getModel().isOccupiedByWall(newPosition));
+        while(getModel().isOccupied(newPosition, Maze.Type.WALL));
         enemy.setPosition(newPosition);
 
     }

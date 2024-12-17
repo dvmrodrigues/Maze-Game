@@ -27,15 +27,15 @@ public class PlayerController extends Controller<Maze> {
         movePlayer(getModel().getPlayer().getPosition().getDown());
     }
 
-    private void movePlayer(Position position) { //moveplayer
-        if (!(getModel().isOccupiedByWall(position))) {
+    private void movePlayer(Position position) {
+        if (!(getModel().isOccupied(position, Maze.Type.WALL))) {
             getModel().getPlayer().setPosition(position);
-            if (getModel().isOccupiedByEnemy(position)) { getModel().getPlayer().decreaseLifeCounter(); }
-            if (getModel().isOccupiedByLife(position)) {
+            if (getModel().isOccupied(position, Maze.Type.ENEMY)) { getModel().getPlayer().decreaseLifeCounter(); }
+            if (getModel().isOccupied(position, Maze.Type.LIFE)) {
                 getModel().getPlayer().increaseLifeCounter();
-                removeKeyAtPosition(position);
+                removeLifeAtPosition(position);
             }
-            if (getModel().isOccupiedByKey(position)) {
+            if (getModel().isOccupied(position, Maze.Type.KEY)) {
                 getModel().getPlayer().increaseKeyCounter();
                 removeKeyAtPosition(position);
             }
