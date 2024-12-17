@@ -42,6 +42,9 @@ public class LanternaGUI implements GUI{
     private Sprite exitSelectedSprite;
     private Sprite exitSprite;
     private Sprite baseBoardSprite;
+    private Sprite numberOneSprite;
+    private Sprite numberTwoSprite;
+    private Sprite numberThreeSprite;
 
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
@@ -64,6 +67,9 @@ public class LanternaGUI implements GUI{
         exitSelectedSprite = new Sprite("src/main/resources/menu/exit_yellow.png");
         exitSprite = new Sprite("src/main/resources/menu/exit_white.png");
         baseBoardSprite = new Sprite("src/main/resources/elements/base_board.png");
+        numberOneSprite = new Sprite("src/main/resources/elements/number_1.png");
+        numberTwoSprite = new Sprite("src/main/resources/elements/number_2.png");
+        numberThreeSprite = new Sprite("src/main/resources/elements/number_3.png");
     }
 
     public LanternaGUI(Screen screen) {
@@ -139,10 +145,16 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawLifeCounter(Position position) throws IOException {
+    public void drawLifeCounter(Position position, int nLives) throws IOException {
         drawElement(baseBoardSprite, new Position(0,310));
         drawElement(lifeCounterSprite, position);
-     }
+        switch (nLives) {
+            case 1: drawElement(numberOneSprite, new Position(95,315)); break;
+            case 2: drawElement(numberTwoSprite, new Position(95,315)); break;
+            case 3: drawElement(numberThreeSprite, new Position(95,315)); break;
+        }
+    }
+
     @Override
     public void drawLife(Position position) throws IOException {
         drawElement(lifeSprite, position);

@@ -10,7 +10,7 @@ import java.util.List;
 public interface GUI {
     void drawElement(Sprite sprite, Position position) throws IOException;
     void drawPlayer(Position position) throws IOException;
-    void drawLifeCounter(Position position) throws IOException;
+    void drawLifeCounter(Position position, int nLives) throws IOException;
     void drawLife(Position position) throws IOException;
     void drawKey(Position position) throws IOException;
     void drawGate(Position position) throws IOException;

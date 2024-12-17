@@ -13,11 +13,11 @@ public class Player extends Element {
     }
 
     public void decreaseLifeCounter() {
-        this.lifeCounter--;
+        if (this.lifeCounter > 0) this.lifeCounter--; // parar o jogo quando o número de vidas chegar a zero
     }
 
     public void increaseLifeCounter() {
-        this.lifeCounter++;
+        if (this.lifeCounter < 3) this.lifeCounter++;
     }
 
     public int getLifeCounter() {

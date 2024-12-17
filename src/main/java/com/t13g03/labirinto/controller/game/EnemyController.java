@@ -32,7 +32,7 @@ public class EnemyController extends Controller<Maze> {
             }
         }
         while(getModel().isOccupied(newPosition, Maze.Type.WALL));
+        if (newPosition.equals(getModel().getPlayer().getPosition())) getModel().getPlayer().decreaseLifeCounter();
         enemy.setPosition(newPosition);
-
     }
 }
