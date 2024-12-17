@@ -34,7 +34,7 @@ public class LanternaGUI implements GUI{
     private Sprite gateSprite;
     private Sprite logoSprite;
     private Sprite startSprite;
-    private Sprite exitSprite;
+    private Sprite instructionsSprite;
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
         AWTTerminalFontConfiguration fontConfig = loadSquareFont();
@@ -48,7 +48,7 @@ public class LanternaGUI implements GUI{
         gateSprite = new Sprite("src/main/resources/elements/gate.png");
         logoSprite = new Sprite("src/main/resources/menu/logo_final.png");
         startSprite = new Sprite("src/main/resources/menu/start_button.png");
-        exitSprite = new Sprite("src/main/resources/menu/exit_button.png");
+        instructionsSprite = new Sprite("src/main/resources/menu/exit_button.png");
     }
 
     public LanternaGUI(Screen screen) {
@@ -103,13 +103,6 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawText(Position position, String text, String color) {
-        TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(color));
-        tg.putString(position.getPosX(), position.getPosY(), text);
-    }
-
-    @Override
     public void drawEnemy(Position position) throws IOException {
         drawElement(enemySprite, position);
     }
@@ -151,13 +144,15 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawStart(Position position) throws IOException {
-        drawElement(startSprite, position);
+    public void drawStart(Position position, boolean selected) throws IOException {
+        if(selected){drawElement(startSprite, position);}
+        else drawElement(startSprite, position);
     }
 
     @Override
-    public void drawExit(Position position) throws IOException {
-        drawElement(exitSprite, position);
+    public void drawInstructions(Position position, boolean selected) throws IOException {
+        if(selected){drawElement(instructionsSprite, position);}
+        else drawElement(instructionsSprite, position);
     }
 
     @Override

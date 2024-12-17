@@ -24,7 +24,7 @@ public class MenuController extends Controller<Menu> {
             case SELECT:
                 if (getModel().isSelectedStart()) {
                     game.setState(new GameState(new Maze(310,310)));
-                } else if (getModel().isSelectedExit()) {
+                } else if (getModel().isSelectedInstructions()) {
                     System.exit(0);
                 }
                 break;

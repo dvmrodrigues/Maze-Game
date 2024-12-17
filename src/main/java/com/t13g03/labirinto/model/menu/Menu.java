@@ -7,7 +7,7 @@ public class Menu {
     private final List<String> options;
     private int currentOption = 0;
     public Menu() {
-        this.options = Arrays.asList("Start", "Exit");
+        this.options = Arrays.asList("Start", "How to play");
     }
 
     public void nextOption() {
@@ -36,7 +36,7 @@ public class Menu {
         return currentOption == 0;
     }
 
-    public boolean isSelectedExit() {
+    public boolean isSelectedInstructions() {
         return currentOption == options.size()-1;
     }
 

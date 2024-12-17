@@ -16,8 +16,8 @@ public class MenuViewer extends Viewer<Menu> {
     public void render(GUI gui, Menu menu) throws IOException {
         gui.clear();
         gui.drawLogo(new Position(40,40));
-        gui.drawStart(new Position(20,200));
-        gui.drawExit(new Position(180, 200));
+        gui.drawStart(new Position(20,200), menu.isSelectedStart());
+        gui.drawInstructions(new Position(180, 200), menu.isSelectedInstructions());
         gui.refresh();
     }
 }
