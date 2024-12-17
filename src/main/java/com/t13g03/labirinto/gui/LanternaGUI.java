@@ -31,6 +31,7 @@ public class LanternaGUI implements GUI{
     private Sprite enemySprite;
     private Sprite keySprite;
     private Sprite lifeSprite;
+    private Sprite lifeCounterSprite;
     private Sprite gateSprite;
     private Sprite logoSprite;
     private Sprite startSprite;
@@ -40,6 +41,7 @@ public class LanternaGUI implements GUI{
     private Sprite instructionsSelectedSprite;
     private Sprite exitSelectedSprite;
     private Sprite exitSprite;
+    private Sprite baseBoardSprite;
 
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
@@ -51,6 +53,7 @@ public class LanternaGUI implements GUI{
         enemySprite = new Sprite("src/main/resources/elements/enemy.png");
         keySprite = new Sprite("src/main/resources/elements/key.png");
         lifeSprite = new Sprite("src/main/resources/elements/life.png");
+        lifeCounterSprite = new Sprite("src/main/resources/elements/life_counter.png");
         gateSprite = new Sprite("src/main/resources/elements/gate.png");
         logoSprite = new Sprite("src/main/resources/menu/logo_final.png");
         startSprite = new Sprite("src/main/resources/menu/start_white.png");
@@ -60,6 +63,7 @@ public class LanternaGUI implements GUI{
         instructionsSelectedSprite = new Sprite("src/main/resources/menu/rules_yellow.png");
         exitSelectedSprite = new Sprite("src/main/resources/menu/exit_yellow.png");
         exitSprite = new Sprite("src/main/resources/menu/exit_white.png");
+        baseBoardSprite = new Sprite("src/main/resources/elements/base_board.png");
     }
 
     public LanternaGUI(Screen screen) {
@@ -134,6 +138,11 @@ public class LanternaGUI implements GUI{
         drawElement(playerSprite, position);
     }
 
+    @Override
+    public void drawLifeCounter(Position position) throws IOException {
+        drawElement(baseBoardSprite, new Position(0,310));
+        drawElement(lifeCounterSprite, position);
+     }
     @Override
     public void drawLife(Position position) throws IOException {
         drawElement(lifeSprite, position);
