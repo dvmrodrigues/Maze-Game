@@ -36,6 +36,11 @@ public class LanternaGUI implements GUI{
     private Sprite startSprite;
     private Sprite instructionsSprite;
     private Sprite howToPlaySprite;
+    private Sprite startSelectedSprite;
+    private Sprite instructionsSelectedSprite;
+    private Sprite exitSelectedSprite;
+    private Sprite exitSprite;
+
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
         AWTTerminalFontConfiguration fontConfig = loadSquareFont();
@@ -48,9 +53,13 @@ public class LanternaGUI implements GUI{
         lifeSprite = new Sprite("src/main/resources/elements/life.png");
         gateSprite = new Sprite("src/main/resources/elements/gate.png");
         logoSprite = new Sprite("src/main/resources/menu/logo_final.png");
-        startSprite = new Sprite("src/main/resources/menu/start_button.png");
-        instructionsSprite = new Sprite("src/main/resources/menu/exit_button.png");
+        startSprite = new Sprite("src/main/resources/menu/start_white.png");
+        instructionsSprite = new Sprite("src/main/resources/menu/rules_white.png");
         howToPlaySprite = new Sprite("src/main/resources/menu/howtoplay.png");
+        startSelectedSprite = new Sprite("src/main/resources/menu/start_yellow.png");
+        instructionsSelectedSprite = new Sprite("src/main/resources/menu/rules_yellow.png");
+        exitSelectedSprite = new Sprite("src/main/resources/menu/exit_yellow.png");
+        exitSprite = new Sprite("src/main/resources/menu/exit_white.png");
     }
 
     public LanternaGUI(Screen screen) {
@@ -147,19 +156,25 @@ public class LanternaGUI implements GUI{
 
     @Override
     public void drawStart(Position position, boolean selected) throws IOException {
-        if(selected){drawElement(startSprite, position);}
+        if(selected){drawElement(startSelectedSprite, position);}
         else drawElement(startSprite, position);
+
     }
 
     @Override
     public void drawInstructions(Position position, boolean selected) throws IOException {
-        if(selected){drawElement(instructionsSprite, position);}
+        if(selected){drawElement(instructionsSelectedSprite, position);}
         else drawElement(instructionsSprite, position);
     }
 
     @Override
     public void drawHowToPlay(Position position) throws IOException {
         drawElement(howToPlaySprite, position);
+    }
+
+    @Override
+    public void drawExit(Position position) throws IOException {
+        drawElement(exitSprite, position);
     }
 
 
