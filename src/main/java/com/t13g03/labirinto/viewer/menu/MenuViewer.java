@@ -15,9 +15,12 @@ public class MenuViewer extends Viewer<Menu> {
     @Override
     public void render(GUI gui, Menu menu) throws IOException {
         gui.clear();
+        if(menu.isShowingInstructions()) gui.drawHowToPlay(new Position(0,0));
+        else{
         gui.drawLogo(new Position(40,40));
         gui.drawStart(new Position(20,200), menu.isSelectedStart());
         gui.drawInstructions(new Position(180, 200), menu.isSelectedInstructions());
+        }
         gui.refresh();
     }
 }

@@ -6,6 +6,7 @@ import java.util.List;
 public class Menu {
     private final List<String> options;
     private int currentOption = 0;
+    private boolean showingInstructions = false;
     public Menu() {
         this.options = Arrays.asList("Start", "How to play");
     }
@@ -40,4 +41,11 @@ public class Menu {
         return currentOption == options.size()-1;
     }
 
+    public void setShowingInstructions(boolean showingInstructions) {
+        this.showingInstructions = showingInstructions;
+    }
+
+    public boolean isShowingInstructions() {
+        return showingInstructions;
+    }
 }

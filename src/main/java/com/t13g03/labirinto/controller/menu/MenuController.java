@@ -21,11 +21,14 @@ public class MenuController extends Controller<Menu> {
             case DOWN:
                 getModel().nextOption();
                 break;
+            case ESCAPE:
+                getModel().setShowingInstructions(false);
+                break;
             case SELECT:
                 if (getModel().isSelectedStart()) {
                     game.setState(new GameState(new Maze(310,310)));
                 } else if (getModel().isSelectedInstructions()) {
-                    System.exit(0);
+                    getModel().setShowingInstructions(true);
                 }
                 break;
             default:

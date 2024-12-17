@@ -35,6 +35,7 @@ public class LanternaGUI implements GUI{
     private Sprite logoSprite;
     private Sprite startSprite;
     private Sprite instructionsSprite;
+    private Sprite howToPlaySprite;
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
         AWTTerminalFontConfiguration fontConfig = loadSquareFont();
@@ -49,6 +50,7 @@ public class LanternaGUI implements GUI{
         logoSprite = new Sprite("src/main/resources/menu/logo_final.png");
         startSprite = new Sprite("src/main/resources/menu/start_button.png");
         instructionsSprite = new Sprite("src/main/resources/menu/exit_button.png");
+        howToPlaySprite = new Sprite("src/main/resources/menu/howtoplay.png");
     }
 
     public LanternaGUI(Screen screen) {
@@ -156,6 +158,12 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
+    public void drawHowToPlay(Position position) throws IOException {
+        drawElement(howToPlaySprite, position);
+    }
+
+
+    @Override
     public void fillCell(int x, int y, String color) {
         TextGraphics graphics = screen.newTextGraphics();
         graphics.setForegroundColor(TextColor.Factory.fromString(color));
@@ -190,6 +198,7 @@ public class LanternaGUI implements GUI{
         if (key.getKeyType() == KeyType.ArrowDown) return ACTION.DOWN;
         if (key.getKeyType() == KeyType.ArrowLeft) return ACTION.LEFT;
         if (key.getKeyType() == KeyType.Enter) return ACTION.SELECT;
+        if(key.getKeyType() == KeyType.Escape) return ACTION.ESCAPE;
         return ACTION.NONE;
     }
 
