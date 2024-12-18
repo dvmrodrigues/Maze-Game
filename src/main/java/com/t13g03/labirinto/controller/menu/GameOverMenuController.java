@@ -6,6 +6,7 @@ import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.menu.GameOverMenu;
 import com.t13g03.labirinto.model.menu.Menu;
+import com.t13g03.labirinto.states.GameOverMenuState;
 import com.t13g03.labirinto.states.GameState;
 import com.t13g03.labirinto.states.MenuState;
 
@@ -28,9 +29,8 @@ public class GameOverMenuController extends Controller<GameOverMenu> {
                 break;
             case SELECT:
                 if (getModel().isSelectedStartAgain()) {
-                    Maze currentMaze = ((GameState) game.getState()).getMaze();
-                    int level = currentMaze.getLevel() ;
-                    game.setState(new GameState(new Maze(310, 310, level)));
+                    int currentLevel = ((GameOverMenuState) game.getState()).getCurrentLevel();
+                    game.setState(new GameState(new Maze(310, 310, currentLevel)));
                 } else if (getModel().isSelectedExit()) {
                     game.setState(new MenuState(new Menu()));
                 }

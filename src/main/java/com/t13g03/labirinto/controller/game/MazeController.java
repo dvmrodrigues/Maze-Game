@@ -20,7 +20,7 @@ public class MazeController extends GameController {
     }
 
     public void step(Game game, GUI.ACTION action, long time) {
-        if (getModel().getPlayer().getLifeCounter() == 0) { game.setState(new GameOverMenuState(new GameOverMenu())); }
+        if (getModel().getPlayer().getLifeCounter() == 0) { game.setState(new GameOverMenuState(new GameOverMenu(),getModel().getLevel())); }
         else if(allKeysCollected() && playerAtGate()){
             game.setState(new LevelPassedMenuState(new LevelPassedMenu(), getModel().getLevel()));
         }
@@ -30,7 +30,10 @@ public class MazeController extends GameController {
         }
     }
     private boolean allKeysCollected() {
-        return getModel().getKeys().isEmpty();
+        if (getModel().getPlayer().getLifeCounter() == 0) {
+            getModel().getGate().setOpen(true);
+            return true; }
+        return false;
     }
 
     private boolean playerAtGate() {

@@ -13,7 +13,7 @@ public interface GUI {
     void drawLifeCounter(Position position, int nLives) throws IOException;
     void drawLife(Position position) throws IOException;
     void drawKey(Position position) throws IOException;
-    void drawGate(Position position) throws IOException;
+    void drawGate(Position position, boolean isOpen) throws IOException;
     void drawWall(List<Cell> cell);
     void drawEnemy(Position position) throws IOException;
     void clear();

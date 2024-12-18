@@ -10,8 +10,13 @@ import com.t13g03.labirinto.viewer.menu.GameOverMenuViewer;
 import com.t13g03.labirinto.viewer.menu.MenuViewer;
 
 public class GameOverMenuState extends State<GameOverMenu>{
-    public GameOverMenuState(GameOverMenu menu) {
+    private int currentLevel;
+    public GameOverMenuState(GameOverMenu menu, int currentLevel) {
         super(menu);
+        this.currentLevel = currentLevel;
+    }
+    public int getCurrentLevel() {
+        return currentLevel;
     }
 
     @Override
