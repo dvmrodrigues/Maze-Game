@@ -23,22 +23,22 @@ public class Maze {
 
 
 
-    public Maze(int height, int width){
-        this.level = 1;
+    public Maze(int height, int width, int level){
+        this.level = level;
         this.gridManager = new GridManager(height, width);
         this.gridManager.readGridFromFile(level);
         this.mazeLoader = new MazeLoader(gridManager);
         this.walls = mazeLoader.createWalls();
         this.enemies = mazeLoader.createEnemies(3*level);
-        this.keys = mazeLoader.createKeys(0*level);
+        this.keys = mazeLoader.createKeys(3*level);
         this.player = mazeLoader.createPlayer();
         this.gate = mazeLoader.createGate();
         this.lives = mazeLoader.createLives(3*level);
     }
 
 
-    public void incrementLevel(){
-        this.level++;
+    public int getLevel(){
+        return level;
     }
 
     public Player getPlayer(){

@@ -20,4 +20,8 @@ public class GameState extends State<Maze> {
     protected Controller<Maze> getController() {
         return new MazeController(getModel());
     }
+
+    public Maze getMaze() {
+        return getModel();
+    }
 }

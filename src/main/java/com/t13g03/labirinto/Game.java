@@ -25,6 +25,11 @@ public class Game {
     public void setState(State state) {
         this.state = state;
     }
+
+    public State getState() {
+        return this.state;
+    }
+
     public void run() throws IOException {
         try {
             long lastTime = System.currentTimeMillis();

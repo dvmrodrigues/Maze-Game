@@ -22,8 +22,7 @@ public class MazeController extends GameController {
     public void step(Game game, GUI.ACTION action, long time) {
         if (getModel().getPlayer().getLifeCounter() == 0) { game.setState(new GameOverMenuState(new GameOverMenu())); }
         else if(allKeysCollected() && playerAtGate()){
-            getModel().incrementLevel();
-            game.setState(new LevelPassedMenuState(new LevelPassedMenu()));
+            game.setState(new LevelPassedMenuState(new LevelPassedMenu(), getModel().getLevel()));
         }
         else {
             playerController.step(game, action, time);

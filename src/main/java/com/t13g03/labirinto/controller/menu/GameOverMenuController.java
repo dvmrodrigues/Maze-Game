@@ -28,7 +28,9 @@ public class GameOverMenuController extends Controller<GameOverMenu> {
                 break;
             case SELECT:
                 if (getModel().isSelectedStartAgain()) {
-                    game.setState(new GameState(new Maze(310, 310)));
+                    Maze currentMaze = ((GameState) game.getState()).getMaze();
+                    int level = currentMaze.getLevel() ;
+                    game.setState(new GameState(new Maze(310, 310, level)));
                 } else if (getModel().isSelectedExit()) {
                     game.setState(new MenuState(new Menu()));
                 }

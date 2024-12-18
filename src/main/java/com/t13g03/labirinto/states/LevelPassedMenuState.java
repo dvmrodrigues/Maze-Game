@@ -7,8 +7,14 @@ import com.t13g03.labirinto.viewer.Viewer;
 import com.t13g03.labirinto.viewer.menu.LevelPassedMenuViewer;
 
 public class LevelPassedMenuState extends State<LevelPassedMenu>{
-    public LevelPassedMenuState(LevelPassedMenu menu) {
+    private int currentLevel;
+    public LevelPassedMenuState(LevelPassedMenu menu, int currentLevel) {
         super(menu);
+        this.currentLevel = currentLevel;
+    }
+
+    public int getCurrentLevel() {
+        return currentLevel;
     }
 
     @Override
