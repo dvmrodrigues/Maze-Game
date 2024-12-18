@@ -2,6 +2,10 @@ package com.t13g03.labirinto.viewer.game;
 
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.game.*;
+import com.t13g03.labirinto.model.game.elements.Enemy;
+import com.t13g03.labirinto.model.game.elements.Key;
+import com.t13g03.labirinto.model.game.elements.Life;
+import com.t13g03.labirinto.model.game.elements.Wall;
 import com.t13g03.labirinto.viewer.Viewer;
 
 import java.io.IOException;

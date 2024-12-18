@@ -1,7 +1,7 @@
 import com.t13g03.labirinto.gui.GUI;
-import com.t13g03.labirinto.model.game.Enemy;
-import com.t13g03.labirinto.model.game.Player;
-import com.t13g03.labirinto.model.game.Wall;
+import com.t13g03.labirinto.model.game.elements.Enemy;
+import com.t13g03.labirinto.model.game.elements.Player;
+import com.t13g03.labirinto.model.game.elements.Wall;
 import com.t13g03.labirinto.viewer.Viewer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

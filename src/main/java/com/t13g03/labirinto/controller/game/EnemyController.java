@@ -3,7 +3,7 @@ package com.t13g03.labirinto.controller.game;
 import com.t13g03.labirinto.Game;
 import com.t13g03.labirinto.controller.Controller;
 import com.t13g03.labirinto.gui.GUI;
-import com.t13g03.labirinto.model.game.Enemy;
+import com.t13g03.labirinto.model.game.elements.Enemy;
 import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.Position;
 
