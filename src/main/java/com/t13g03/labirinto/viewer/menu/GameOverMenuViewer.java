@@ -15,7 +15,9 @@ public class GameOverMenuViewer extends Viewer<GameOverMenu> {
     @Override
     public void render(GUI gui, GameOverMenu gameOverMenu) throws IOException {
         gui.clear();
-
+        gui.drawGameOver(new Position(30, 40));
+        gui.drawStartAgain(new Position(75, 180), gameOverMenu.isSelectedStartAgain());
+        gui.drawExit(new Position(123, 215), gameOverMenu.isSelectedExit());
         gui.refresh();
     }
 }
