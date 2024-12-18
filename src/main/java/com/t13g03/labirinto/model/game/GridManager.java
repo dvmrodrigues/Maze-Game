@@ -29,7 +29,8 @@ public class GridManager {
         }
     }
 
-    public void readGridFromFile(String fileName) {
+    public void readGridFromFile(int level) {
+        String fileName = "src/main/resources/mazes/maze" + level + ".txt";
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
             List<int[]> rows = new ArrayList<>();
             String line;

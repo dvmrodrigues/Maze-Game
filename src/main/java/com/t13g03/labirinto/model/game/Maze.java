@@ -21,16 +21,16 @@ public class Maze {
     private List<Wall> walls;
 
 
-    public Maze(String levelFile, int height, int width){
+    public Maze(int level, int height, int width){
         this.gridManager = new GridManager(height, width);
-        this.gridManager.readGridFromFile(levelFile);
+        this.gridManager.readGridFromFile(level);
         this.mazeLoader = new MazeLoader(gridManager);
         this.walls = mazeLoader.createWalls();
-        this.enemies = mazeLoader.createEnemies(3);
-        this.keys = mazeLoader.createKeys(3);
+        this.enemies = mazeLoader.createEnemies(3*level);
+        this.keys = mazeLoader.createKeys(3*level);
         this.player = mazeLoader.createPlayer();
         this.gate = mazeLoader.createGate();
-        this.lives = mazeLoader.createLives(3);
+        this.lives = mazeLoader.createLives(3*level);
     }
 
     public Player getPlayer(){
