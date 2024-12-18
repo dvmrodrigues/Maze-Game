@@ -48,6 +48,9 @@ public class LanternaGUI implements GUI{
     private Sprite gameOverSprite;
     private Sprite startAgainSprite;
     private Sprite startAgainSelectedSprite;
+    private Sprite levelPassedSprite;
+    private Sprite continueSprite;
+    private Sprite continueSelectedSprite;
 
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
@@ -76,6 +79,9 @@ public class LanternaGUI implements GUI{
         gameOverSprite = new Sprite("src/main/resources/menu/gameover.png");
         startAgainSprite = new Sprite("src/main/resources/menu/start_again_white.png");
         startAgainSelectedSprite = new Sprite("src/main/resources/menu/start_again_yellow.png");
+        levelPassedSprite = new Sprite("src/main/resources/menu/level_passed.png");
+        continueSprite = new Sprite("src/main/resources/menu/continue_white.png");
+        continueSelectedSprite = new Sprite("src/main/resources/menu/continue_yellow.png");
     }
 
     public LanternaGUI(Screen screen) {
@@ -214,6 +220,17 @@ public class LanternaGUI implements GUI{
     public void drawStartAgain(Position position, boolean selected) {
         if(selected){drawElement(startAgainSelectedSprite, position);}
         else drawElement(startAgainSprite, position);
+    }
+
+    @Override
+    public void drawLevelPassed(Position position) throws IOException {
+        drawElement(levelPassedSprite, position);
+    }
+
+    @Override
+    public void drawContinue(Position position, boolean selected) {
+        if(selected){drawElement(continueSelectedSprite, position);}
+        else drawElement(continueSprite, position);
     }
 
 

@@ -1,0 +1,40 @@
+package com.t13g03.labirinto.controller.menu;
+
+import com.t13g03.labirinto.Game;
+import com.t13g03.labirinto.controller.Controller;
+import com.t13g03.labirinto.gui.GUI;
+import com.t13g03.labirinto.model.game.Maze;
+import com.t13g03.labirinto.model.menu.LevelPassedMenu;
+import com.t13g03.labirinto.model.menu.Menu;
+import com.t13g03.labirinto.states.GameState;
+import com.t13g03.labirinto.states.MenuState;
+
+public class LevelPassedMenuController extends Controller<LevelPassedMenu> {
+    public LevelPassedMenuController(LevelPassedMenu menu) {
+        super(menu);
+    }
+
+    @Override
+    public void step(Game game, GUI.ACTION action, long time) {
+        switch (action) {
+            case UP:
+                getModel().previousOption();
+                break;
+            case DOWN:
+                getModel().nextOption();
+                break;
+            case ESCAPE:
+                game.setState(new MenuState(new Menu()));
+                break;
+            case SELECT:
+                if (getModel().isSelectedContinue()) {
+                    game.setState(new GameState(new Maze(310, 310)));
+                } else if (getModel().isSelectedExit()) {
+                    game.setState(new MenuState(new Menu()));
+                }
+                break;
+            default:
+                break;
+        }
+    }
+}
