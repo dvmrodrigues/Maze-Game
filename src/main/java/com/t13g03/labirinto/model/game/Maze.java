@@ -2,48 +2,35 @@ package com.t13g03.labirinto.model.game;
 
 import com.t13g03.labirinto.model.Cell;
 import com.t13g03.labirinto.model.Position;
+import com.t13g03.labirinto.model.game.elements.*;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 import static com.t13g03.labirinto.model.Cell.CELL_SIZE;
 
 
 public class Maze {
-    private int height;
-    private int width;
+   private final GridManager gridManager;
+   private final MazeLoader mazeLoader;
+
     private Player player;
-    private List<Enemy> enemies;
-    List<Wall> walls;
-    private Cell[][] grid;
-    private List<Key> keys;
     private Gate gate;
+    private List<Enemy> enemies;
+    private List<Key> keys;
     private List<Life> lives;
+    private List<Wall> walls;
 
 
-    public Maze(int height, int width){
-        this.height = height;
-        this.width = width;
-        this.grid = new Cell[height/CELL_SIZE][width/CELL_SIZE];
-        generateMaze();
-        this.walls = createWalls();
-        this.enemies = createEnemies();
-        this.keys = createKeys();
-        this.player = createPlayer();
-        this.gate = createGate();
-        this.lives = createLives();
-    }
-
-    public int getHeight() {
-        return height;
-    }
-
-    public int getWidth() {
-        return width;
+    public Maze(String levelFile, int height, int width){
+        this.gridManager = new GridManager(height, width);
+        this.gridManager.readGridFromFile(levelFile);
+        this.mazeLoader = new MazeLoader(gridManager);
+        this.walls = mazeLoader.createWalls();
+        this.enemies = mazeLoader.createEnemies(3);
+        this.keys = mazeLoader.createKeys(3);
+        this.player = mazeLoader.createPlayer();
+        this.gate = mazeLoader.createGate();
+        this.lives = mazeLoader.createLives(3);
     }
 
     public Player getPlayer(){
@@ -58,147 +45,15 @@ public class Maze {
         return walls;
     }
 
-    private Player createPlayer(){
-        grid[1][1].setOccupied(true);
-        return new Player(10, 10);
-    }
-
-    private Gate createGate(){
-        grid[15][30].setOccupied(true);
-        return new Gate(150, 300);
-    }
-
-    private List<Wall> createWalls() {
-        List<Wall> walls = new ArrayList<>();
-        for (int i = 0; i < grid.length; i++) {
-            for (int j = 0; j < grid[i].length; j++) {
-                if (grid[i][j].isWall()) {
-                    Position startPos = grid[i][j].getPosition();
-                    walls.add(new Wall(startPos));
-                }
-            }
-        }
-        return walls;
-    }
-
-    public void readGridFromFile(String fileName) {
-        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
-            List<int[]> rows = new ArrayList<>();
-            String line;
-            int x = 0;
-            while ((line = br.readLine()) != null) {
-                String[] numbers = line.trim().split("\\s+");
-                for (int y = 0; y < numbers.length; y++) {
-                    boolean isWall = "0".equals(numbers[y]);
-                    grid[x][y].setWall(isWall);
-                }
-                x++;
-            }
-
-        } catch (IOException e) {
-            System.err.println("Error reading file: " + e.getMessage());
-        }
-    }
-
-    private void initializeGrid() {
-        for (int i = 0; i < grid.length; i++) {
-            for (int j = 0; j < grid[i].length; j++) {
-                Position position = new Position(j * CELL_SIZE, i * CELL_SIZE);
-                grid[i][j] = new Cell(position);
-            }
-        }
-    }
-
-    private void generateMaze(){
-        initializeGrid();
-        readGridFromFile("src/main/resources/mazes/maze1.txt");
-    }
-
-
-
-    private List<Enemy> createEnemies() {
-        Random random = new Random();
-        ArrayList<Enemy> enemies = new ArrayList<>();
-        for (int i = 0; i < 2; i++) { // Add 2 enemies for example
-            int cellX, cellY;
-            do {
-                cellX = random.nextInt(width / CELL_SIZE - 2) + 1;
-                cellY = random.nextInt(height / CELL_SIZE - 2) + 1;
-            }
-            while (grid[cellY][cellX].isWall()||grid[cellY][cellX].isOccupied());
-            grid[cellY][cellX].setOccupied(true);
-            enemies.add(new Enemy(cellX * CELL_SIZE, cellY * CELL_SIZE));
-        }
-        return enemies;
-    }
-
-
-    public List<Enemy> getEnemies() {
-        return enemies;
-    }
-
-    private List<Life> createLives() {
-        Random random = new Random();
-        ArrayList<Life> lives = new ArrayList<>();
-        for (int i = 0; i < 2; i++) { // Add 2 lives for example
-            int cellX, cellY;
-            do {
-                cellX = random.nextInt(width / CELL_SIZE - 2) + 1;
-                cellY = random.nextInt(height / CELL_SIZE - 2) + 1;
-            }
-            while (grid[cellY][cellX].isWall()||grid[cellY][cellX].isOccupied());
-            grid[cellY][cellX].setOccupied(true);
-            lives.add(new Life(cellX * CELL_SIZE, cellY * CELL_SIZE));
-        }
-        return lives;
-    }
-
-    public List<Life> getLives() {
-        return lives;
-    }
-
-    private List<Key> createKeys() {
-        Random random = new Random();
-        ArrayList<Key> keys = new ArrayList<>();
-        for (int i = 0; i < 2; i++) { // Add 2 lives for example
-            int cellX, cellY;
-            do{
-                cellX = random.nextInt(width / CELL_SIZE - 2) + 1;
-                cellY = random.nextInt(height / CELL_SIZE - 2) + 1;
-            }
-            while (grid[cellY][cellX].isWall()||grid[cellY][cellX].isOccupied());
-            grid[cellY][cellX].setOccupied(true);
-            keys.add(new Key(cellX * CELL_SIZE, cellY * CELL_SIZE));
-        }
-        return keys;
-    }
-
     public List<Key> getKeys() {
         return keys;
     }
 
-    public void setPlayer(Player player) {
-        this.player = player;
+    public List<Enemy> getEnemies() {
+        return enemies;
     }
-
-    public void setKeys(List<Key> keys) {
-        this.keys = keys;
-    }
-
-    public void setGate(Gate gate) {
-        this.gate = gate;
-    }
-
-    public void setWalls(List<Wall> walls) {
-        this.walls = walls;
-    }
-
-    public void setEnemies(List<Enemy> enemies) {
-        this.enemies = enemies;
-    }
-
-    public void setLives(List<Life> lives) {
-        this.lives = lives;
+    public List<Life> getLives() {
+        return lives;
     }
 
     public boolean isOccupied(Position position, Type type) {
@@ -209,8 +64,8 @@ public class Maze {
 
         switch (type) {
             case WALL:
-                return grid[topY][leftX].isWall() || grid[topY][rightX].isWall()
-                        || grid[bottomY][leftX].isWall() || grid[bottomY][rightX].isWall();
+                return gridManager.getGrid()[topY][leftX].isWall() || gridManager.getGrid()[topY][rightX].isWall()
+                        || gridManager.getGrid()[bottomY][leftX].isWall() || gridManager.getGrid()[bottomY][rightX].isWall();
             case ENEMY:
                 return enemies.stream().anyMatch(enemy -> enemy.getPosition().equals(position));
             case LIFE:
@@ -227,6 +82,10 @@ public class Maze {
         LIFE,
         KEY
     }
+    }
 
 
-}
+
+
+
+

@@ -1,0 +1,92 @@
+package com.t13g03.labirinto.model.game;
+
+import com.t13g03.labirinto.model.Cell;
+import com.t13g03.labirinto.model.Position;
+import com.t13g03.labirinto.model.game.elements.*;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+import static com.t13g03.labirinto.model.Cell.CELL_SIZE;
+
+public class MazeLoader {
+    private final GridManager gridManager;
+
+    public MazeLoader(GridManager gridManager) {
+        this.gridManager = gridManager;
+    }
+
+    public Player createPlayer(){
+        gridManager.setOccupied(1,1);
+        return new Player(Cell.CELL_SIZE, Cell.CELL_SIZE);
+    }
+
+    public Gate createGate(){
+        gridManager.setOccupied(15,30);
+        return new Gate(Cell.CELL_SIZE*15, Cell.CELL_SIZE*30);
+    }
+
+    public List<Enemy> createEnemies(int n){
+        Random random = new Random();
+        ArrayList<Enemy> enemies = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            int cellX, cellY;
+            do {
+                cellX = random.nextInt(gridManager.getGrid().length - 2) + 1;
+                cellY = random.nextInt(gridManager.getGrid()[0].length - 2) + 1;
+            }
+            while (gridManager.isWall(cellX, cellY)||gridManager.isOccupied(cellX, cellY));
+            gridManager.setOccupied(cellX, cellY);
+            enemies.add(new Enemy(cellX * CELL_SIZE, cellY * CELL_SIZE));
+        }
+        return enemies;
+    }
+
+    public List<Life> createLives(int n){
+        Random random = new Random();
+        ArrayList<Life> lives = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            int cellX, cellY;
+            do {
+                cellX = random.nextInt(gridManager.getGrid().length - 2) + 1;
+                cellY = random.nextInt(gridManager.getGrid()[0].length - 2) + 1;
+            }
+            while (gridManager.isWall(cellX, cellY)||gridManager.isOccupied(cellX, cellY));
+            gridManager.setOccupied(cellX, cellY);
+            lives.add(new Life(cellX * CELL_SIZE, cellY * CELL_SIZE));
+        }
+        return lives;
+    }
+
+    public List<Key> createKeys(int n){
+        Random random = new Random();
+        ArrayList<Key> keys = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            int cellX, cellY;
+            do {
+                cellX = random.nextInt(gridManager.getGrid().length - 2) + 1;
+                cellY = random.nextInt(gridManager.getGrid()[0].length - 2) + 1;
+            }
+            while (gridManager.isWall(cellX, cellY)||gridManager.isOccupied(cellX, cellY));
+            gridManager.setOccupied(cellX, cellY);
+            keys.add(new Key(cellX * CELL_SIZE, cellY * CELL_SIZE));
+        }
+        return keys;
+    }
+
+    public List<Wall> createWalls() {
+        List<Wall> walls = new ArrayList<>();
+        for (int i = 0; i < gridManager.getGrid().length; i++) {
+            for (int j = 0; j < gridManager.getGrid()[i].length; j++) {
+                if (gridManager.getGrid()[i][j].isWall()) {
+                    Position startPos = gridManager.getGrid()[i][j].getPosition();
+                    walls.add(new Wall(startPos));
+                }
+            }
+        }
+        return walls;
+    }
+
+
+}

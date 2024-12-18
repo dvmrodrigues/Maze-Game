@@ -1,5 +1,5 @@
 
-import com.t13g03.labirinto.model.game.Player;
+import com.t13g03.labirinto.model.game.elements.Player;
 import com.t13g03.labirinto.model.Position;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
