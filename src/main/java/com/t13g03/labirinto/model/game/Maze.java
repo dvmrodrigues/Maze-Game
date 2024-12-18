@@ -19,9 +19,11 @@ public class Maze {
     private List<Key> keys;
     private List<Life> lives;
     private List<Wall> walls;
+    private int level;
 
 
-    public Maze(int level, int height, int width){
+    public Maze(int height, int width){
+        this.level = 1;
         this.gridManager = new GridManager(height, width);
         this.gridManager.readGridFromFile(level);
         this.mazeLoader = new MazeLoader(gridManager);
@@ -31,6 +33,10 @@ public class Maze {
         this.player = mazeLoader.createPlayer();
         this.gate = mazeLoader.createGate();
         this.lives = mazeLoader.createLives(3*level);
+    }
+
+    public void incrementLevel(){
+        this.level++;
     }
 
     public Player getPlayer(){
