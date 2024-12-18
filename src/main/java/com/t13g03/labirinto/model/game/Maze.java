@@ -78,6 +78,8 @@ public class Maze {
                 return lives.stream().anyMatch(life -> life.getPosition().equals(position));
             case KEY:
                 return keys.stream().anyMatch(key -> key.getPosition().equals(position));
+            case GATE:
+                return gate.getPosition().equals(position);
             default:
                 return false;
         }
@@ -86,7 +88,8 @@ public class Maze {
         WALL,
         ENEMY,
         LIFE,
-        KEY
+        KEY,
+        GATE
     }
     }
 

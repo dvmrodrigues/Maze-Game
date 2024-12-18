@@ -19,9 +19,20 @@ public class MazeController extends GameController {
 
     public void step(Game game, GUI.ACTION action, long time) {
         if (getModel().getPlayer().getLifeCounter() == 0) { game.setState(new GameOverMenuState(new GameOverMenu())); }
+        else if(allKeysCollected() && playerAtGate()){
+            getModel().incrementLevel();
+            new Maze(310,310);
+        }
         else {
             playerController.step(game, action, time);
             enemyController.step(game, action, time);
         }
+    }
+    private boolean allKeysCollected() {
+        return getModel().getKeys().isEmpty();
+    }
+
+    private boolean playerAtGate() {
+        return getModel().isOccupied(getModel().getPlayer().getPosition(), Maze.Type.GATE);
     }
 }
