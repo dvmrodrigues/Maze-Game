@@ -22,6 +22,7 @@ public class Maze {
     private int level;
 
 
+
     public Maze(int height, int width){
         this.level = 1;
         this.gridManager = new GridManager(height, width);
@@ -29,11 +30,12 @@ public class Maze {
         this.mazeLoader = new MazeLoader(gridManager);
         this.walls = mazeLoader.createWalls();
         this.enemies = mazeLoader.createEnemies(3*level);
-        this.keys = mazeLoader.createKeys(3*level);
+        this.keys = mazeLoader.createKeys(0*level);
         this.player = mazeLoader.createPlayer();
         this.gate = mazeLoader.createGate();
         this.lives = mazeLoader.createLives(3*level);
     }
+
 
     public void incrementLevel(){
         this.level++;
