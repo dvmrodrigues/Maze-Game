@@ -31,24 +31,24 @@ public class Game {
     }
 
     public void run() throws IOException {
-        try {
-            long lastTime = System.currentTimeMillis();
-            int frameDelay = 20;
+        int FPS = 30;
+        int frameTime = 1000 / FPS;
 
-            while (this.state != null) {
-                long currentTime = System.currentTimeMillis();
-                long elapsedTime = currentTime - lastTime;
+        while (this.state != null) {
+            long startTime = System.currentTimeMillis();
 
-                if (elapsedTime >= frameDelay) {
-                    state.step(this, gui, elapsedTime);
-                    lastTime = currentTime;
-                }
+            state.step(this, gui, startTime);
+
+            long elapsedTime = System.currentTimeMillis() - startTime;
+            long sleepTime = frameTime - elapsedTime;
+
+            try {
+                if (sleepTime > 0) Thread.sleep(sleepTime);
+            } catch (InterruptedException e) {
             }
-        } catch (IOException e) {
-            e.printStackTrace();
-        } finally {
-            gui.close();
         }
+
+        gui.close();
     }
 
 }

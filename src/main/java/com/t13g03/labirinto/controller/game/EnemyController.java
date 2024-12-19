@@ -14,6 +14,7 @@ import java.util.Random;
 public class EnemyController extends Controller<Maze> {
 
     private final Random random = new Random();
+    private long lastMovement;
 
     public EnemyController(Maze maze) {
         super(maze);
@@ -21,16 +22,20 @@ public class EnemyController extends Controller<Maze> {
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
-        for (Enemy enemy : getModel().getEnemies()) {
-            Position enemyPosition = enemy.getPosition();
-            Position playerPosition = getModel().getPlayer().getPosition();
-            int distance = enemyPosition.manhattanDistance(playerPosition);
 
-            if (distance < 30) {
-                chasePlayer(enemy);
-            } else {
-                patrol(enemy);
+        if (time - lastMovement > getModel().getEnemies().get(0).getSpeed()) {
+            for (Enemy enemy : getModel().getEnemies()) {
+                Position enemyPosition = enemy.getPosition();
+                Position playerPosition = getModel().getPlayer().getPosition();
+                int distance = enemyPosition.manhattanDistance(playerPosition);
+
+                if (distance < 150) {
+                    chasePlayer(enemy);
+                } else {
+                    patrol(enemy);
+                }
             }
+            this.lastMovement = time;
         }
     }
 

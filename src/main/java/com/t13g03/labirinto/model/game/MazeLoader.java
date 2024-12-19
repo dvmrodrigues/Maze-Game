@@ -38,7 +38,9 @@ public class MazeLoader {
             }
             while (gridManager.isWall(cellX, cellY)||gridManager.isOccupied(cellX, cellY));
             gridManager.setOccupied(cellX, cellY);
-            enemies.add(new Enemy(cellX * CELL_SIZE, cellY * CELL_SIZE));
+            Enemy enemy = new Enemy(cellX * CELL_SIZE, cellY * CELL_SIZE);
+            enemy.setSpeed(575 - (n/3)*75);
+            enemies.add(enemy);
         }
         return enemies;
     }
