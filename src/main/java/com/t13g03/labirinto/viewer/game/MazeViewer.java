@@ -17,6 +17,7 @@ public class MazeViewer extends Viewer<Maze> {
     private LifeViewer lifeViewer;
     private KeyViewer keyViewer;
     private GateViewer gateViewer;
+    private BoostViewer boostViewer;
 
     public MazeViewer() {
         this.playerViewer = new PlayerViewer();
@@ -25,6 +26,7 @@ public class MazeViewer extends Viewer<Maze> {
         this.keyViewer = new KeyViewer();
         this.lifeViewer = new LifeViewer();
         this.gateViewer = new GateViewer();
+        this.boostViewer = new BoostViewer();
     }
 
     @Override
@@ -48,6 +50,9 @@ public class MazeViewer extends Viewer<Maze> {
         for (Life life : maze.getLives()) {
             lifeViewer.draw(life, gui);
         }
+
+        boostViewer.draw(maze.getBoost(), gui);
+
         playerViewer.draw(maze.getPlayer(), gui); // maybe we should draw the player last
 
         gui.refresh();

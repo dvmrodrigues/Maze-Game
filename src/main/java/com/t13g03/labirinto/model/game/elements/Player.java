@@ -4,6 +4,7 @@ package com.t13g03.labirinto.model.game.elements;
 public class Player extends Element {
     private int lifeCounter;
     private int keyCounter;
+    private int speed;
 
     //Constructor
     public Player(int posX, int posY) {
@@ -31,4 +32,8 @@ public class Player extends Element {
     public int getKeyCounter() {
         return keyCounter;
     }
+
+    public int getSpeed() { return speed; }
+
+    public void setSpeed(int speed) { this.speed = speed; }
 }

@@ -15,6 +15,7 @@ public class Maze {
 
     private Player player;
     private Gate gate;
+    private Boost boost;
     private List<Enemy> enemies;
     private List<Key> keys;
     private List<Life> lives;
@@ -34,6 +35,7 @@ public class Maze {
         this.player = mazeLoader.createPlayer();
         this.gate = mazeLoader.createGate();
         this.lives = mazeLoader.createLives(3*level);
+        this.boost = mazeLoader.createBoost();
     }
 
 
@@ -43,6 +45,10 @@ public class Maze {
 
     public Player getPlayer(){
         return player;
+    }
+
+    public Boost getBoost(){
+        return boost;
     }
 
     public Gate getGate(){

@@ -52,6 +52,7 @@ public class LanternaGUI implements GUI{
     private Sprite continueSprite;
     private Sprite continueSelectedSprite;
     private Sprite openGateSprite;
+    private Sprite boostSprite;
 
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
@@ -84,6 +85,7 @@ public class LanternaGUI implements GUI{
         continueSprite = new Sprite("src/main/resources/menu/continue_white.png");
         continueSelectedSprite = new Sprite("src/main/resources/menu/continue_yellow.png");
         openGateSprite = new Sprite("src/main/resources/elements/openned_gate.png");
+        boostSprite = new Sprite("src/main/resources/elements/boost.png");
     }
 
     public LanternaGUI(Screen screen) {
@@ -185,6 +187,11 @@ public class LanternaGUI implements GUI{
             drawElement(openGateSprite, position);
         }
         else drawElement(gateSprite, position);
+    }
+
+    @Override
+    public void drawBoost(Position position) {
+        drawElement(boostSprite, position);
     }
 
     @Override

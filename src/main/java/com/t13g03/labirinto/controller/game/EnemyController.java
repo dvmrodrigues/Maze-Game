@@ -22,7 +22,6 @@ public class EnemyController extends Controller<Maze> {
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
-
         if (time - lastMovement > getModel().getEnemies().get(0).getSpeed()) {
             for (Enemy enemy : getModel().getEnemies()) {
                 Position enemyPosition = enemy.getPosition();

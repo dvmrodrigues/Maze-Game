@@ -16,6 +16,7 @@ public interface GUI {
     void drawGate(Position position, boolean isOpen) throws IOException;
     void drawWall(List<Cell> cell);
     void drawEnemy(Position position) throws IOException;
+    void drawBoost(Position position) throws IOException;
     void clear();
     void refresh() throws IOException;
     void close() throws IOException;
