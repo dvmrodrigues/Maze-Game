@@ -12,7 +12,9 @@ import java.util.List;
 import java.util.Random;
 
 public class EnemyController extends Controller<Maze> {
+
     private final Random random = new Random();
+
     public EnemyController(Maze maze) {
         super(maze);
     }
@@ -20,11 +22,19 @@ public class EnemyController extends Controller<Maze> {
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
         for (Enemy enemy : getModel().getEnemies()) {
-            moveEnemy(enemy, time);
+            Position enemyPosition = enemy.getPosition();
+            Position playerPosition = getModel().getPlayer().getPosition();
+            int distance = enemyPosition.manhattanDistance(playerPosition);
+
+            if (distance < 30) {
+                chasePlayer(enemy);
+            } else {
+                patrol(enemy);
+            }
         }
     }
 
-    private void moveEnemy(Enemy enemy, long time) {
+    private void chasePlayer(Enemy enemy) {
         List<Position> possibleMoves = getPossibleMoves(enemy);
 
         if (possibleMoves.isEmpty()) return;
@@ -36,6 +46,20 @@ public class EnemyController extends Controller<Maze> {
         if (bestMove.equals(getModel().getPlayer().getPosition())) {
             getModel().getPlayer().decreaseLifeCounter();
         }
+    }
+
+    private void patrol(Enemy enemy) {
+        if (enemy.getDir() == -1) enemy.setDir(random.nextInt(4));
+        Position newPosition;
+        do {
+            newPosition = enemy.getPosition().getNextPosition(enemy.getDir());
+            if (getModel().isOccupied(newPosition, Maze.Type.WALL)) {
+                enemy.setDir(random.nextInt(4));
+            }
+        }
+        while (getModel().isOccupied(newPosition, Maze.Type.WALL));
+        if (newPosition.equals(getModel().getPlayer().getPosition())) getModel().getPlayer().decreaseLifeCounter();
+        enemy.setPosition(newPosition);
     }
 
     private List<Position> getPossibleMoves(Enemy enemy) {
@@ -63,7 +87,7 @@ public class EnemyController extends Controller<Maze> {
         int minDistance = Integer.MAX_VALUE;
 
         Position playerPosition = getModel().getPlayer().getPosition();
-        
+
         for (Position move : possibleMoves) {
             int distance = move.manhattanDistance(playerPosition);
             if (distance < minDistance) {
@@ -75,3 +99,4 @@ public class EnemyController extends Controller<Maze> {
         return bestMove;
     }
 }
+
