@@ -6,6 +6,7 @@ import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.game.elements.Enemy;
 import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.Position;
+import com.t13g03.labirinto.model.sound.Sound;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,9 +16,11 @@ public class EnemyController extends Controller<Maze> {
 
     private final Random random = new Random();
     private long lastMovement;
+    private Sound playerHit;
 
     public EnemyController(Maze maze) {
         super(maze);
+        playerHit = new Sound("src/main/resources/sound/playerhit.wav");
     }
 
     @Override
@@ -48,6 +51,7 @@ public class EnemyController extends Controller<Maze> {
         enemy.setPosition(bestMove);
 
         if (bestMove.equals(getModel().getPlayer().getPosition())) {
+            playerHit.play();
             getModel().getPlayer().decreaseLifeCounter();
         }
     }
@@ -62,7 +66,7 @@ public class EnemyController extends Controller<Maze> {
             }
         }
         while (getModel().isOccupied(newPosition, Maze.Type.WALL));
-        if (newPosition.equals(getModel().getPlayer().getPosition())) getModel().getPlayer().decreaseLifeCounter();
+        if (newPosition.equals(getModel().getPlayer().getPosition())){ getModel().getPlayer().decreaseLifeCounter();playerHit.play(); }
         enemy.setPosition(newPosition);
     }
 
