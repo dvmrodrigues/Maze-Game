@@ -38,4 +38,9 @@ public class Position {
             default -> getUp();
         };
     }
+
+    public int manhattanDistance(Position other) {
+        return Math.abs(this.posX - other.posX) + Math.abs(this.posY - other.posY);
+    }
+
 }

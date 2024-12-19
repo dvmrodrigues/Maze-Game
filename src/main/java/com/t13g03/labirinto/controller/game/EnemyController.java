@@ -7,6 +7,8 @@ import com.t13g03.labirinto.model.game.elements.Enemy;
 import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.Position;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class EnemyController extends Controller<Maze> {
@@ -23,16 +25,53 @@ public class EnemyController extends Controller<Maze> {
     }
 
     private void moveEnemy(Enemy enemy, long time) {
-        if(enemy.getDir()== -1) enemy.setDir(random.nextInt(4));
-        Position newPosition;
-        do{
-            newPosition = enemy.getPosition().getNextPosition(enemy.getDir());
-            if(getModel().isOccupied(newPosition, Maze.Type.WALL)){
-                enemy.setDir(random.nextInt(4));
+        List<Position> possibleMoves = getPossibleMoves(enemy);
+
+        if (possibleMoves.isEmpty()) return;
+
+        Position bestMove = getBestMove(enemy, possibleMoves);
+
+        enemy.setPosition(bestMove);
+
+        if (bestMove.equals(getModel().getPlayer().getPosition())) {
+            getModel().getPlayer().decreaseLifeCounter();
+        }
+    }
+
+    private List<Position> getPossibleMoves(Enemy enemy) {
+        List<Position> possibleMoves = new ArrayList<>();
+
+        Position currentPos = enemy.getPosition();
+        if (!getModel().isOccupied(currentPos.getUp(), Maze.Type.WALL)) {
+            possibleMoves.add(currentPos.getUp());
+        }
+        if (!getModel().isOccupied(currentPos.getDown(), Maze.Type.WALL)) {
+            possibleMoves.add(currentPos.getDown());
+        }
+        if (!getModel().isOccupied(currentPos.getLeft(), Maze.Type.WALL)) {
+            possibleMoves.add(currentPos.getLeft());
+        }
+        if (!getModel().isOccupied(currentPos.getRight(), Maze.Type.WALL)) {
+            possibleMoves.add(currentPos.getRight());
+        }
+
+        return possibleMoves;
+    }
+
+    private Position getBestMove(Enemy enemy, List<Position> possibleMoves) {
+        Position bestMove = possibleMoves.get(0);
+        int minDistance = Integer.MAX_VALUE;
+
+        Position playerPosition = getModel().getPlayer().getPosition();
+        
+        for (Position move : possibleMoves) {
+            int distance = move.manhattanDistance(playerPosition);
+            if (distance < minDistance) {
+                minDistance = distance;
+                bestMove = move;
             }
         }
-        while(getModel().isOccupied(newPosition, Maze.Type.WALL));
-        if (newPosition.equals(getModel().getPlayer().getPosition())) getModel().getPlayer().decreaseLifeCounter();
-        enemy.setPosition(newPosition);
+
+        return bestMove;
     }
 }
