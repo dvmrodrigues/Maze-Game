@@ -20,7 +20,7 @@ public class MazeLoader {
     public Player createPlayer(){
         gridManager.setOccupied(1,1);
         Player player = new Player(Cell.CELL_SIZE, Cell.CELL_SIZE);
-        player.setSpeed(200);
+        player.setSpeed(1);
         return player;
     }
 

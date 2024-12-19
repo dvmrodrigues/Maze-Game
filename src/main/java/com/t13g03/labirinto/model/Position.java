@@ -17,6 +17,10 @@ public class Position {
     public Position getDown() { return new Position(posX, posY + 5); }
     public Position getRight() { return new Position(posX + 5, posY); }
     public Position getLeft() { return new Position(posX - 5, posY); }
+    public Position getUpPlayer(int distance) { return new Position(posX, posY - distance); }
+    public Position getDownPlayer(int distance) { return new Position(posX, posY + distance); }
+    public Position getRightPlayer(int distance) { return new Position(posX + distance, posY); }
+    public Position getLeftPlayer(int distance) { return new Position(posX - distance, posY); }
 
     //Setters
     public int setPosX(int posX) { return this.posX = posX; }

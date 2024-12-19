@@ -14,28 +14,31 @@ public class PlayerController extends Controller<Maze> {
     }
 
     public void movePlayerLeft() {
-        movePlayer(getModel().getPlayer().getPosition().getLeft());
+        movePlayer(getModel().getPlayer().getPosition().getLeftPlayer(getModel().getPlayer().getMovementDistance()));
     }
 
     public void movePlayerRight() {
-        movePlayer(getModel().getPlayer().getPosition().getRight());
+        movePlayer(getModel().getPlayer().getPosition().getRightPlayer(getModel().getPlayer().getMovementDistance()));
     }
 
     public void movePlayerUp() {
-        movePlayer(getModel().getPlayer().getPosition().getUp());
+        movePlayer(getModel().getPlayer().getPosition().getUpPlayer(getModel().getPlayer().getMovementDistance()));
     }
 
     public void movePlayerDown() {
-        movePlayer(getModel().getPlayer().getPosition().getDown());
+        movePlayer(getModel().getPlayer().getPosition().getDownPlayer(getModel().getPlayer().getMovementDistance()));
     }
 
     private void movePlayer(Position position) {
         if (!(getModel().isOccupied(position, Maze.Type.WALL))) {
             getModel().getPlayer().setPosition(position);
-            if (getModel().isOccupied(position, Maze.Type.ENEMY)) { getModel().getPlayer().decreaseLifeCounter(); }
+            if (getModel().isOccupied(position, Maze.Type.ENEMY)) {
+                getModel().getPlayer().decreaseLifeCounter();
+            }
             if (getModel().isOccupied(position, Maze.Type.LIFE)) {
                 getModel().getPlayer().increaseLifeCounter();
                 removeLifeAtPosition(position);
+                getModel().getPlayer().setSpeed(1); // quando apanha uma vida, a velocidade volta ao normal
             }
             if (getModel().isOccupied(position, Maze.Type.BOOST)) {
                 getModel().getPlayer().increaseSpeed();
@@ -44,6 +47,7 @@ public class PlayerController extends Controller<Maze> {
             if (getModel().isOccupied(position, Maze.Type.KEY)) {
                 getModel().getPlayer().increaseKeyCounter();
                 removeKeyAtPosition(position);
+                getModel().getPlayer().setSpeed(1); // quando apanha uma chave, a velocidade volta ao normal
             }
         }
     }
