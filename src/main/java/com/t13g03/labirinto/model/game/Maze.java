@@ -15,7 +15,7 @@ public class Maze {
 
     private Player player;
     private Gate gate;
-    private Boost boost;
+    private List<Boost> boost;
     private List<Enemy> enemies;
     private List<Key> keys;
     private List<Life> lives;
@@ -47,7 +47,7 @@ public class Maze {
         return player;
     }
 
-    public Boost getBoost(){
+    public List<Boost> getBoost(){
         return boost;
     }
 
@@ -66,6 +66,7 @@ public class Maze {
     public List<Enemy> getEnemies() {
         return enemies;
     }
+
     public List<Life> getLives() {
         return lives;
     }
@@ -88,6 +89,8 @@ public class Maze {
                 return keys.stream().anyMatch(key -> key.getPosition().equals(position));
             case GATE:
                 return gate.getPosition().equals(position);
+            case BOOST:
+                return boost.stream().anyMatch(boost -> boost.getPosition().equals(position));
             default:
                 return false;
         }
@@ -97,7 +100,8 @@ public class Maze {
         ENEMY,
         LIFE,
         KEY,
-        GATE
+        GATE,
+        BOOST
     }
     }
 

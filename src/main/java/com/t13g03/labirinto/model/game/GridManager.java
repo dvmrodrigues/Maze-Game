@@ -49,7 +49,7 @@ public class GridManager {
         }
     }
 
-   public Cell[][] getGrid() {
+    public Cell[][] getGrid() {
         return grid;
    }
 

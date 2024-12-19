@@ -11,6 +11,7 @@ public class Player extends Element {
         super(posX, posY);
         this.lifeCounter = 3;
         this.keyCounter = 0;
+        this.speed = 200;
     }
 
     public void decreaseLifeCounter() {
@@ -31,6 +32,10 @@ public class Player extends Element {
 
     public int getKeyCounter() {
         return keyCounter;
+    }
+
+    public void increaseSpeed() {
+        this.speed = 0;
     }
 
     public int getSpeed() { return speed; }

@@ -2,10 +2,7 @@ package com.t13g03.labirinto.viewer.game;
 
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.game.*;
-import com.t13g03.labirinto.model.game.elements.Enemy;
-import com.t13g03.labirinto.model.game.elements.Key;
-import com.t13g03.labirinto.model.game.elements.Life;
-import com.t13g03.labirinto.model.game.elements.Wall;
+import com.t13g03.labirinto.model.game.elements.*;
 import com.t13g03.labirinto.viewer.Viewer;
 
 import java.io.IOException;
@@ -51,7 +48,9 @@ public class MazeViewer extends Viewer<Maze> {
             lifeViewer.draw(life, gui);
         }
 
-        boostViewer.draw(maze.getBoost(), gui);
+        for (Boost boost: maze.getBoost()) {
+            boostViewer.draw(boost, gui);
+        }
 
         playerViewer.draw(maze.getPlayer(), gui); // maybe we should draw the player last
 

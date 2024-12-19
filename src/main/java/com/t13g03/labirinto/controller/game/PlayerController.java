@@ -37,6 +37,10 @@ public class PlayerController extends Controller<Maze> {
                 getModel().getPlayer().increaseLifeCounter();
                 removeLifeAtPosition(position);
             }
+            if (getModel().isOccupied(position, Maze.Type.BOOST)) {
+                getModel().getPlayer().increaseSpeed();
+                removeBoostAtPosition(position);
+            }
             if (getModel().isOccupied(position, Maze.Type.KEY)) {
                 getModel().getPlayer().increaseKeyCounter();
                 removeKeyAtPosition(position);
@@ -50,6 +54,10 @@ public class PlayerController extends Controller<Maze> {
 
     private void removeKeyAtPosition(Position position) {
         getModel().getKeys().removeIf(key -> key.getPosition().equals(position));
+    }
+
+    private void removeBoostAtPosition(Position position) {
+        getModel().getBoost().removeIf(boost -> boost.getPosition().equals(position));
     }
 
 

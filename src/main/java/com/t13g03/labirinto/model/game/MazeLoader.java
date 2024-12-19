@@ -24,19 +24,21 @@ public class MazeLoader {
         return player;
     }
 
-    public Boost createBoost(){
+    public List<Boost> createBoost(){
         Random random = new Random();
-        int cellX, cellY;
-        cellX = random.nextInt(gridManager.getGrid().length - 2) + 1;
-        cellY = random.nextInt(gridManager.getGrid()[0].length - 2) + 1;
-        do {
-            cellX = random.nextInt(gridManager.getGrid().length - 2) + 1;
-            cellY = random.nextInt(gridManager.getGrid()[0].length - 2) + 1;
+        ArrayList<Boost> boosts = new ArrayList<>();
+        for (int i = 0; i < 1; i++) {
+            int cellX, cellY;
+            do {
+                cellX = random.nextInt(gridManager.getGrid().length - 2) + 1;
+                cellY = random.nextInt(gridManager.getGrid()[0].length - 2) + 1;
+            }
+            while (gridManager.isWall(cellX, cellY)||gridManager.isOccupied(cellX, cellY));
+            gridManager.setOccupied(cellX, cellY);
+            Boost boost = new Boost(cellX * CELL_SIZE, cellY * CELL_SIZE);
+            boosts.add(boost);
         }
-        while (gridManager.isWall(cellX, cellY)||gridManager.isOccupied(cellX, cellY));
-        gridManager.setOccupied(cellX, cellY);
-        Boost boost = new Boost(cellX * CELL_SIZE, cellY * CELL_SIZE);
-        return boost;
+        return boosts;
     }
 
     public Gate createGate(){
