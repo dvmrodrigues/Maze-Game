@@ -30,7 +30,7 @@ public class MazeController extends GameController {
         }
     }
     private boolean allKeysCollected() {
-        if (getModel().getPlayer().getLifeCounter() == 0) {
+        if (getModel().getKeys().isEmpty()) {
             getModel().getGate().setOpen(true);
             return true; }
         return false;

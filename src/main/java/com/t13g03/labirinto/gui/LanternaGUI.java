@@ -182,9 +182,9 @@ public class LanternaGUI implements GUI{
     @Override
     public void drawGate(Position position, boolean isOpen) throws IOException {
         if(isOpen){
-            drawElement(gateSprite, position);
+            drawElement(openGateSprite, position);
         }
-        else drawElement(openGateSprite, position);
+        else drawElement(gateSprite, position);
     }
 
     @Override
