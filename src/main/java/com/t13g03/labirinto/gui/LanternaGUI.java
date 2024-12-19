@@ -45,6 +45,13 @@ public class LanternaGUI implements GUI{
     private Sprite numberOneSprite;
     private Sprite numberTwoSprite;
     private Sprite numberThreeSprite;
+    private Sprite gameOverSprite;
+    private Sprite startAgainSprite;
+    private Sprite startAgainSelectedSprite;
+    private Sprite levelPassedSprite;
+    private Sprite continueSprite;
+    private Sprite continueSelectedSprite;
+    private Sprite openGateSprite;
 
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
@@ -70,6 +77,13 @@ public class LanternaGUI implements GUI{
         numberOneSprite = new Sprite("src/main/resources/elements/number_1.png");
         numberTwoSprite = new Sprite("src/main/resources/elements/number_2.png");
         numberThreeSprite = new Sprite("src/main/resources/elements/number_3.png");
+        gameOverSprite = new Sprite("src/main/resources/menu/gameover.png");
+        startAgainSprite = new Sprite("src/main/resources/menu/start_again_white.png");
+        startAgainSelectedSprite = new Sprite("src/main/resources/menu/start_again_yellow.png");
+        levelPassedSprite = new Sprite("src/main/resources/menu/level_passed.png");
+        continueSprite = new Sprite("src/main/resources/menu/continue_white.png");
+        continueSelectedSprite = new Sprite("src/main/resources/menu/continue_yellow.png");
+        openGateSprite = new Sprite("src/main/resources/elements/openned_gate.png");
     }
 
     public LanternaGUI(Screen screen) {
@@ -166,8 +180,11 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawGate(Position position) throws IOException {
-        drawElement(gateSprite, position);
+    public void drawGate(Position position, boolean isOpen) throws IOException {
+        if(isOpen){
+            drawElement(openGateSprite, position);
+        }
+        else drawElement(gateSprite, position);
     }
 
     @Override
@@ -197,6 +214,28 @@ public class LanternaGUI implements GUI{
     public void drawExit(Position position, boolean selected) throws IOException {
         if(selected){drawElement(exitSelectedSprite, position);}
         else drawElement(exitSprite, position);
+    }
+
+    @Override
+    public void drawGameOver(Position position) throws IOException {
+        drawElement(gameOverSprite, position);
+    }
+
+    @Override
+    public void drawStartAgain(Position position, boolean selected) {
+        if(selected){drawElement(startAgainSelectedSprite, position);}
+        else drawElement(startAgainSprite, position);
+    }
+
+    @Override
+    public void drawLevelPassed(Position position) throws IOException {
+        drawElement(levelPassedSprite, position);
+    }
+
+    @Override
+    public void drawContinue(Position position, boolean selected) {
+        if(selected){drawElement(continueSelectedSprite, position);}
+        else drawElement(continueSprite, position);
     }
 
 

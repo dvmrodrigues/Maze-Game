@@ -8,6 +8,6 @@ import java.io.IOException;
 public class GateViewer extends ElementViewer<Gate> {
     @Override
     public void draw(Gate gate, GUI gui) throws IOException {
-        gui.drawGate(gate.getPosition());
+        gui.drawGate(gate.getPosition(), gate.isOpen());
     }
 }

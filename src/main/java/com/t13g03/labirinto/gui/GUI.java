@@ -13,7 +13,7 @@ public interface GUI {
     void drawLifeCounter(Position position, int nLives) throws IOException;
     void drawLife(Position position) throws IOException;
     void drawKey(Position position) throws IOException;
-    void drawGate(Position position) throws IOException;
+    void drawGate(Position position, boolean isOpen) throws IOException;
     void drawWall(List<Cell> cell);
     void drawEnemy(Position position) throws IOException;
     void clear();
@@ -26,5 +26,9 @@ public interface GUI {
     void drawInstructions(Position position, boolean selected) throws IOException;
     void drawHowToPlay(Position position) throws IOException;
     void drawExit(Position position, boolean selected) throws IOException;
+    void drawGameOver(Position position) throws IOException;
+    void drawStartAgain(Position position, boolean selected) throws IOException;
+    void drawLevelPassed(Position position) throws IOException;
+    void drawContinue(Position position, boolean selected);
     enum ACTION {UP, RIGHT, DOWN, LEFT, SELECT, QUIT, NONE, ESCAPE}
 }

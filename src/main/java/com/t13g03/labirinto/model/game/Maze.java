@@ -22,8 +22,9 @@ public class Maze {
     private int level;
 
 
-    public Maze(int height, int width){
-        this.level = 1;
+
+    public Maze(int height, int width, int level){
+        this.level = level;
         this.gridManager = new GridManager(height, width);
         this.gridManager.readGridFromFile(level);
         this.mazeLoader = new MazeLoader(gridManager);
@@ -35,8 +36,9 @@ public class Maze {
         this.lives = mazeLoader.createLives(3*level);
     }
 
-    public void incrementLevel(){
-        this.level++;
+
+    public int getLevel(){
+        return level;
     }
 
     public Player getPlayer(){
@@ -78,6 +80,8 @@ public class Maze {
                 return lives.stream().anyMatch(life -> life.getPosition().equals(position));
             case KEY:
                 return keys.stream().anyMatch(key -> key.getPosition().equals(position));
+            case GATE:
+                return gate.getPosition().equals(position);
             default:
                 return false;
         }
@@ -86,7 +90,8 @@ public class Maze {
         WALL,
         ENEMY,
         LIFE,
-        KEY
+        KEY,
+        GATE
     }
     }
 
