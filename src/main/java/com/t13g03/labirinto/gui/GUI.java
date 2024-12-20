@@ -31,5 +31,7 @@ public interface GUI {
     void drawStartAgain(Position position, boolean selected) throws IOException;
     void drawLevelPassed(Position position) throws IOException;
     void drawContinue(Position position, boolean selected);
+    void drawYouWin(Position position) throws IOException;
+    void drawReturnToMenu(Position position) throws IOException;
     enum ACTION {UP, RIGHT, DOWN, LEFT, SELECT, QUIT, NONE, ESCAPE}
 }
