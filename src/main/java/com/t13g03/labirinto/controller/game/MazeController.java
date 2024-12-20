@@ -4,9 +4,11 @@ import com.t13g03.labirinto.Game;
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.menu.GameOverMenu;
+import com.t13g03.labirinto.model.menu.GameWinMenu;
 import com.t13g03.labirinto.model.menu.LevelPassedMenu;
 import com.t13g03.labirinto.model.sound.Sound;
 import com.t13g03.labirinto.states.GameOverMenuState;
+import com.t13g03.labirinto.states.GameWinMenuState;
 import com.t13g03.labirinto.states.LevelPassedMenuState;
 
 
@@ -29,8 +31,14 @@ public class MazeController extends GameController {
             levelOverSound.play();
             game.setState(new GameOverMenuState(new GameOverMenu(),getModel().getLevel())); }
         else if(allKeysCollected() && playerAtGate()){
-            levelPassedSound.play();
-            game.setState(new LevelPassedMenuState(new LevelPassedMenu(), getModel().getLevel()));
+            if (getModel().getLevel() == 3) {
+                levelPassedSound.play();
+                game.setState(new GameWinMenuState(new GameWinMenu(),getModel().getLevel()));
+            }
+            else {
+                levelPassedSound.play();
+                game.setState(new LevelPassedMenuState(new LevelPassedMenu(), getModel().getLevel()));
+            }
         }
         else {
             playerController.step(game, action, time);
