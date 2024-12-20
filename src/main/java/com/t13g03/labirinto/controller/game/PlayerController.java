@@ -5,12 +5,21 @@ import com.t13g03.labirinto.controller.Controller;
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.Position;
+import com.t13g03.labirinto.model.sound.Sound;
 
 public class PlayerController extends Controller<Maze> {
     private long lastMovement;
+    private Sound playerHit;
+    private Sound lifeSound;
+    private Sound keySound;
+    private Sound boostSound;
 
     public PlayerController(Maze maze) {
         super(maze);
+        playerHit = new Sound("src/main/resources/sound/playerhit.wav");
+        lifeSound = new Sound("src/main/resources/sound/lifesound.wav");
+        keySound = new Sound("src/main/resources/sound/keysound.wav");
+        boostSound = new Sound("src/main/resources/sound/boost.wav");
     }
 
     public void movePlayerLeft() {
@@ -33,18 +42,22 @@ public class PlayerController extends Controller<Maze> {
         if (!(getModel().isOccupied(position, Maze.Type.WALL))) {
             getModel().getPlayer().setPosition(position);
             if (getModel().isOccupied(position, Maze.Type.ENEMY)) {
+                playerHit.play();
                 getModel().getPlayer().decreaseLifeCounter();
             }
             if (getModel().isOccupied(position, Maze.Type.LIFE)) {
+                lifeSound.play();
                 getModel().getPlayer().increaseLifeCounter();
                 removeLifeAtPosition(position);
                 getModel().getPlayer().setSpeed(1); // quando apanha uma vida, a velocidade volta ao normal
             }
             if (getModel().isOccupied(position, Maze.Type.BOOST)) {
+                boostSound.play();
                 getModel().getPlayer().increaseSpeed();
                 removeBoostAtPosition(position);
             }
             if (getModel().isOccupied(position, Maze.Type.KEY)) {
+                keySound.play();
                 getModel().getPlayer().increaseKeyCounter();
                 removeKeyAtPosition(position);
                 getModel().getPlayer().setSpeed(1); // quando apanha uma chave, a velocidade volta ao normal

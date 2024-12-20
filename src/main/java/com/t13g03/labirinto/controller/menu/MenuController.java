@@ -5,11 +5,14 @@ import com.t13g03.labirinto.controller.Controller;
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.menu.Menu;
+import com.t13g03.labirinto.model.sound.Sound;
 import com.t13g03.labirinto.states.GameState;
 
 public class MenuController extends Controller<Menu> {
+    private Sound optionSound;
     public MenuController(Menu menu) {
         super(menu);
+        optionSound = new Sound("src/main/resources/sound/click.wav");
     }
 
     @Override
@@ -17,9 +20,11 @@ public class MenuController extends Controller<Menu> {
         switch (action) {
             case UP:
                 getModel().previousOption();
+                optionSound.play();
                 break;
             case DOWN:
                 getModel().nextOption();
+                optionSound.play();
                 break;
             case ESCAPE:
                 getModel().setShowingInstructions(false);
