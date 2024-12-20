@@ -14,7 +14,12 @@ public class Game {
     private State state;
 
     public static void main(String[] args) throws IOException, FontFormatException, URISyntaxException {
-        new Game().run();
+        try {
+            Game game = new Game();
+            game.run();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public Game() throws IOException, URISyntaxException, NullPointerException, FontFormatException {
