@@ -56,6 +56,7 @@ public class LanternaGUI implements GUI{
     private Sprite youWinSprite;
     private Sprite returnToMenuSprite;
 
+    private GameKeyListener keyListener;
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException{
         AWTTerminalFontConfiguration fontConfig = loadSquareFont();
@@ -90,6 +91,14 @@ public class LanternaGUI implements GUI{
         boostSprite = new Sprite("src/main/resources/elements/boost.png");
         youWinSprite = new Sprite("src/main/resources/menu/you_win.png");
         returnToMenuSprite = new Sprite("src/main/resources/menu/return_to_menu.png");
+
+        this.keyListener = new GameKeyListener();
+
+        if (terminal instanceof AWTTerminalFrame) {
+            AWTTerminalFrame frame = (AWTTerminalFrame) terminal;
+            frame.addKeyListener(keyListener);
+            frame.requestFocus();
+        }
     }
 
     public LanternaGUI(Screen screen) {
@@ -112,6 +121,7 @@ public class LanternaGUI implements GUI{
         terminalFactory.setTerminalEmulatorFontConfiguration(fontConfig);
         terminalFactory.setTerminalEmulatorTitle("Maze Game");
         Terminal terminal = terminalFactory.createTerminal();
+
         if (terminal instanceof AWTTerminalFrame) {
             AWTTerminalFrame frame = (AWTTerminalFrame) terminal;
             frame.setLocationRelativeTo(null);
@@ -284,18 +294,27 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public ACTION getAction() throws IOException{
-        KeyStroke key = screen.pollInput();//not blocking, returns null if nothing happens
-        if(key == null){
-            return ACTION.NONE;
+    public ACTION getAction() throws IOException {
+
+        if (keyListener.isKeyPressed(KeyType.ArrowUp)) {
+            return ACTION.UP;
         }
-        if (key.getKeyType() == KeyType.EOF) return ACTION.QUIT;
-        if (key.getKeyType() == KeyType.ArrowUp) return ACTION.UP;
-        if (key.getKeyType() == KeyType.ArrowRight) return ACTION.RIGHT;
-        if (key.getKeyType() == KeyType.ArrowDown) return ACTION.DOWN;
-        if (key.getKeyType() == KeyType.ArrowLeft) return ACTION.LEFT;
-        if (key.getKeyType() == KeyType.Enter) return ACTION.SELECT;
-        if(key.getKeyType() == KeyType.Escape) return ACTION.ESCAPE;
+        if (keyListener.isKeyPressed(KeyType.ArrowDown)) {
+            return ACTION.DOWN;
+        }
+        if (keyListener.isKeyPressed(KeyType.ArrowLeft)) {
+            return ACTION.LEFT;
+        }
+        if (keyListener.isKeyPressed(KeyType.ArrowRight)) {
+            return ACTION.RIGHT;
+        }
+        if(keyListener.isKeyPressed(KeyType.Enter)){
+            return ACTION.SELECT;
+        }
+        if(keyListener.isKeyPressed(KeyType.Escape)){
+            return ACTION.ESCAPE;
+        }
+
         return ACTION.NONE;
     }
 
