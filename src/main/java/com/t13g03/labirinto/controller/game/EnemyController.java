@@ -7,7 +7,6 @@ import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.game.elements.Enemy;
 import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.Position;
-import com.t13g03.labirinto.model.sound.Sound;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -60,11 +59,11 @@ public class EnemyController extends Controller<Maze> {
         Position newPosition;
         do {
             newPosition = enemy.getPosition().getNextPosition(enemy.getDir());
-            if (getModel().isOccupied(newPosition, Maze.Type.WALL)) {
+            if (getModel().isOccupied(newPosition, Maze.CellType.WALL)) {
                 enemy.setDir(random.nextInt(4));
             }
         }
-        while (getModel().isOccupied(newPosition, Maze.Type.WALL));
+        while (getModel().isOccupied(newPosition, Maze.CellType.WALL));
         if (newPosition.equals(getModel().getPlayer().getPosition())){
             getModel().getPlayer().decreaseLifeCounter();
             SoundManager.getSoundManager().playSound("playerhit");
@@ -76,16 +75,16 @@ public class EnemyController extends Controller<Maze> {
         List<Position> possibleMoves = new ArrayList<>();
 
         Position currentPos = enemy.getPosition();
-        if (!getModel().isOccupied(currentPos.getUp(), Maze.Type.WALL)) {
+        if (!getModel().isOccupied(currentPos.getUp(), Maze.CellType.WALL)) {
             possibleMoves.add(currentPos.getUp());
         }
-        if (!getModel().isOccupied(currentPos.getDown(), Maze.Type.WALL)) {
+        if (!getModel().isOccupied(currentPos.getDown(), Maze.CellType.WALL)) {
             possibleMoves.add(currentPos.getDown());
         }
-        if (!getModel().isOccupied(currentPos.getLeft(), Maze.Type.WALL)) {
+        if (!getModel().isOccupied(currentPos.getLeft(), Maze.CellType.WALL)) {
             possibleMoves.add(currentPos.getLeft());
         }
-        if (!getModel().isOccupied(currentPos.getRight(), Maze.Type.WALL)) {
+        if (!getModel().isOccupied(currentPos.getRight(), Maze.CellType.WALL)) {
             possibleMoves.add(currentPos.getRight());
         }
 

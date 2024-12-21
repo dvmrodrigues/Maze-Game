@@ -49,6 +49,6 @@ public class MazeController extends GameController {
     }
 
     private boolean playerAtGate() {
-        return getModel().isOccupied(getModel().getPlayer().getPosition(), Maze.Type.GATE);
+        return getModel().isOccupied(getModel().getPlayer().getPosition(), Maze.CellType.GATE);
     }
 }

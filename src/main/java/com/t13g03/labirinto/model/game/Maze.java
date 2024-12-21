@@ -1,6 +1,5 @@
 package com.t13g03.labirinto.model.game;
 
-import com.t13g03.labirinto.model.Cell;
 import com.t13g03.labirinto.model.Position;
 import com.t13g03.labirinto.model.game.elements.*;
 
@@ -71,7 +70,7 @@ public class Maze {
         return lives;
     }
 
-    public boolean isOccupied(Position position, Type type) {
+    public boolean isOccupied(Position position, CellType type) {
         int leftX = position.getPosX() / CELL_SIZE;
         int rightX = (position.getPosX() + CELL_SIZE - 1) / CELL_SIZE;
         int topY = position.getPosY() / CELL_SIZE;
@@ -95,7 +94,7 @@ public class Maze {
                 return false;
         }
     }
-    public enum Type {
+    public enum CellType {
         WALL,
         ENEMY,
         LIFE,

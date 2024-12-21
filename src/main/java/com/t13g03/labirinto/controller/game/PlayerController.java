@@ -31,24 +31,27 @@ public class PlayerController extends Controller<Maze> {
     }
 
     private void movePlayer(Position position) {
-        if (!(getModel().isOccupied(position, Maze.Type.WALL))) {
+        if((!getModel().getGate().isOpen()) && getModel().isOccupied(position, Maze.CellType.GATE)){return;}
+        if ((!getModel().isOccupied(position, Maze.CellType.WALL))) {
+            System.out.println(getModel().getGate().isOpen());
+            System.out.println(getModel().isOccupied(position, Maze.CellType.GATE));
             getModel().getPlayer().setPosition(position);
-            if (getModel().isOccupied(position, Maze.Type.ENEMY)) {
+            if (getModel().isOccupied(position, Maze.CellType.ENEMY)) {
                 SoundManager.getSoundManager().playSound("playerhit");
                 getModel().getPlayer().decreaseLifeCounter();
             }
-            if (getModel().isOccupied(position, Maze.Type.LIFE)) {
+            if (getModel().isOccupied(position, Maze.CellType.LIFE)) {
                 SoundManager.getSoundManager().playSound("lifesound");
                 getModel().getPlayer().increaseLifeCounter();
                 removeLifeAtPosition(position);
                 getModel().getPlayer().setSpeed(1);
             }
-            if (getModel().isOccupied(position, Maze.Type.BOOST)) {
+            if (getModel().isOccupied(position, Maze.CellType.BOOST)) {
                 SoundManager.getSoundManager().playSound("boostsound");
                 getModel().getPlayer().increaseSpeed();
                 removeBoostAtPosition(position);
             }
-            if (getModel().isOccupied(position, Maze.Type.KEY)) {
+            if (getModel().isOccupied(position, Maze.CellType.KEY)) {
                 SoundManager.getSoundManager().playSound("keysound");
                 getModel().getPlayer().increaseKeyCounter();
                 removeKeyAtPosition(position);
