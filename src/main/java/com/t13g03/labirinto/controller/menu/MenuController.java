@@ -2,6 +2,7 @@ package com.t13g03.labirinto.controller.menu;
 
 import com.t13g03.labirinto.Game;
 import com.t13g03.labirinto.controller.Controller;
+import com.t13g03.labirinto.controller.sound.SoundManager;
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.menu.Menu;
@@ -9,10 +10,8 @@ import com.t13g03.labirinto.model.sound.Sound;
 import com.t13g03.labirinto.states.GameState;
 
 public class MenuController extends Controller<Menu> {
-    private Sound optionSound;
     public MenuController(Menu menu) {
         super(menu);
-        optionSound = new Sound("src/main/resources/sound/click.wav");
     }
 
     @Override
@@ -20,11 +19,11 @@ public class MenuController extends Controller<Menu> {
         switch (action) {
             case UP:
                 getModel().previousOption();
-                optionSound.play();
+                SoundManager.getSoundManager().playSound("optionsound");
                 break;
             case DOWN:
                 getModel().nextOption();
-                optionSound.play();
+                SoundManager.getSoundManager().playSound("optionsound");
                 break;
             case ESCAPE:
                 getModel().setShowingInstructions(false);
@@ -36,6 +35,7 @@ public class MenuController extends Controller<Menu> {
                     getModel().setShowingInstructions(true);
                 }
                 else if(getModel().isSelectedExit()) {
+                    SoundManager.getSoundManager().stopAllSounds();
                     System.exit(0);
                 }
                 break;
