@@ -33,8 +33,6 @@ public class PlayerController extends Controller<Maze> {
     private void movePlayer(Position position) {
         if((!getModel().getGate().isOpen()) && getModel().isOccupied(position, Maze.CellType.GATE)){return;}
         if ((!getModel().isOccupied(position, Maze.CellType.WALL))) {
-            System.out.println(getModel().getGate().isOpen());
-            System.out.println(getModel().isOccupied(position, Maze.CellType.GATE));
             getModel().getPlayer().setPosition(position);
             if (getModel().isOccupied(position, Maze.CellType.ENEMY)) {
                 SoundManager.getSoundManager().playSound("playerhit");

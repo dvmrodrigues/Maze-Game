@@ -11,6 +11,7 @@ public class SoundManager {
     private Sound keySound;
     private Sound boostSound;
     private Sound optionSound;
+    private Sound silentSound;
 
     private SoundManager() {
         playerHit = new Sound("src/main/resources/sound/playerhit.wav");
@@ -20,6 +21,7 @@ public class SoundManager {
         keySound = new Sound("src/main/resources/sound/keysound.wav");
         boostSound = new Sound("src/main/resources/sound/boost.wav");
         optionSound = new Sound("src/main/resources/sound/click.wav");
+        silentSound = new Sound("src/main/resources/sound/silence.wav");
     }
 
     public static SoundManager getSoundManager() {
@@ -51,6 +53,9 @@ public class SoundManager {
                 break;
             case "optionsound":
                 optionSound.play();
+                break;
+            case "silentsound":
+                silentSound.play();
                 break;
             default:
                 break;

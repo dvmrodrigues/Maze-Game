@@ -16,6 +16,7 @@ public class MenuController extends Controller<Menu> {
 
     @Override
     public void step(Game game, GUI.ACTION action, long time){
+        SoundManager.getSoundManager().playSound("silentsound");
         switch (action) {
             case UP:
                 getModel().previousOption();
