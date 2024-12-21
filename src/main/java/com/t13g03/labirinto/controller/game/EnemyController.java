@@ -2,6 +2,7 @@ package com.t13g03.labirinto.controller.game;
 
 import com.t13g03.labirinto.Game;
 import com.t13g03.labirinto.controller.Controller;
+import com.t13g03.labirinto.controller.sound.SoundManager;
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.game.elements.Enemy;
 import com.t13g03.labirinto.model.game.Maze;
@@ -16,11 +17,9 @@ public class EnemyController extends Controller<Maze> {
 
     private final Random random = new Random();
     private long lastMovement;
-    private Sound playerHit;
 
     public EnemyController(Maze maze) {
         super(maze);
-        playerHit = new Sound("src/main/resources/sound/playerhit.wav");
     }
 
     @Override
@@ -51,7 +50,7 @@ public class EnemyController extends Controller<Maze> {
         enemy.setPosition(bestMove);
 
         if (bestMove.equals(getModel().getPlayer().getPosition())) {
-            playerHit.play();
+            SoundManager.getSoundManager().playSound("playerhit");
             getModel().getPlayer().decreaseLifeCounter();
         }
     }
@@ -66,7 +65,10 @@ public class EnemyController extends Controller<Maze> {
             }
         }
         while (getModel().isOccupied(newPosition, Maze.Type.WALL));
-        if (newPosition.equals(getModel().getPlayer().getPosition())){ getModel().getPlayer().decreaseLifeCounter();playerHit.play(); }
+        if (newPosition.equals(getModel().getPlayer().getPosition())){
+            getModel().getPlayer().decreaseLifeCounter();
+            SoundManager.getSoundManager().playSound("playerhit");
+        }
         enemy.setPosition(newPosition);
     }
 
@@ -107,4 +109,3 @@ public class EnemyController extends Controller<Maze> {
         return bestMove;
     }
 }
-
