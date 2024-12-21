@@ -49,17 +49,30 @@ public class MazeLoader {
     public List<Enemy> createEnemies(int n){
         Random random = new Random();
         ArrayList<Enemy> enemies = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
-            int cellX, cellY;
-            do {
-                cellX = random.nextInt(gridManager.getGrid().length - 2) + 1;
-                cellY = random.nextInt(gridManager.getGrid()[0].length - 2) + 1;
+        int level = n / 3;
+        int minRow = 0, maxRow = 0, minCol = 0, maxCol = 0;
+
+        for (int j = 0; j < level; j++) {
+            for (int i = 0; i < 3; i++) {
+
+                switch (i) {
+                    case 0: minRow = 1; maxRow = 15; minCol = 1; maxCol = 30; break;
+                    case 1: minRow = 16; maxRow = 30; minCol = 1; maxCol = 15; break;
+                    case 2: minRow = 16; maxRow = 30; minCol = 16; maxCol = 30; break;
+                    default: minRow = 1; maxRow = 15; minCol = 1; maxCol = 30; break;
+                }
+
+                int cellX, cellY;
+                do {
+                    cellX = random.nextInt(maxRow - minRow + 1) + minRow;
+                    cellY = random.nextInt(maxCol - minCol + 1) + minCol;
+                }
+                while (gridManager.isWall(cellX, cellY) || gridManager.isOccupied(cellX, cellY));
+                gridManager.setOccupied(cellX, cellY);
+                Enemy enemy = new Enemy(cellX * CELL_SIZE, cellY * CELL_SIZE);
+                enemy.setSpeed(575 - (n / 3) * 75);
+                enemies.add(enemy);
             }
-            while (gridManager.isWall(cellX, cellY)||gridManager.isOccupied(cellX, cellY));
-            gridManager.setOccupied(cellX, cellY);
-            Enemy enemy = new Enemy(cellX * CELL_SIZE, cellY * CELL_SIZE);
-            enemy.setSpeed(575 - (n/3)*75);
-            enemies.add(enemy);
         }
         return enemies;
     }

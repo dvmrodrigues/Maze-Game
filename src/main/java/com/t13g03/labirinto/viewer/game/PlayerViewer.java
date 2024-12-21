@@ -10,6 +10,6 @@ public class PlayerViewer extends ElementViewer<Player> {
     @Override
     public void draw(Player player, GUI gui) throws IOException {
         gui.drawPlayer(player.getPosition());
-        gui.drawLifeCounter(new Position(50,315), player.getLifeCounter());
+        gui.drawLifeCounter(new Position(30,315), player.getLifeCounter());
     }
 }

@@ -15,8 +15,8 @@ public class LevelPassedMenuViewer extends Viewer<LevelPassedMenu> {
     @Override
     public void render(GUI gui, LevelPassedMenu levelPassedMenu) throws IOException {
         gui.clear();
-        gui.drawLevelPassed(new Position(30, 40));
-        gui.drawContinue(new Position(75, 180), levelPassedMenu.isSelectedContinue());
+        gui.drawLevelPassed(new Position(40, 40));
+        gui.drawContinue(new Position(90, 180), levelPassedMenu.isSelectedContinue());
         gui.drawExit(new Position(123, 215), levelPassedMenu.isSelectedExit());
         gui.refresh();
     }

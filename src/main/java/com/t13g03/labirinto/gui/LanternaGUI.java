@@ -55,6 +55,7 @@ public class LanternaGUI implements GUI{
     private Sprite boostSprite;
     private Sprite youWinSprite;
     private Sprite returnToMenuSprite;
+    private Sprite outOfThreeSprite;
 
     private GameKeyListener keyListener;
 
@@ -63,34 +64,35 @@ public class LanternaGUI implements GUI{
         Terminal terminal = createTerminal(width, height, fontConfig);
         this.screen = createScreen(terminal);
 
-        playerSprite = new Sprite("src/main/resources/elements/player2.png");
-        enemySprite = new Sprite("src/main/resources/elements/enemy.png");
-        keySprite = new Sprite("src/main/resources/elements/key.png");
-        lifeSprite = new Sprite("src/main/resources/elements/life.png");
-        lifeCounterSprite = new Sprite("src/main/resources/elements/life_counter.png");
-        gateSprite = new Sprite("src/main/resources/elements/gate.png");
-        logoSprite = new Sprite("src/main/resources/menu/logo_final.png");
-        startSprite = new Sprite("src/main/resources/menu/start_white.png");
-        instructionsSprite = new Sprite("src/main/resources/menu/rules_white.png");
-        howToPlaySprite = new Sprite("src/main/resources/menu/howtoplay.png");
-        startSelectedSprite = new Sprite("src/main/resources/menu/start_yellow.png");
-        instructionsSelectedSprite = new Sprite("src/main/resources/menu/rules_yellow.png");
-        exitSelectedSprite = new Sprite("src/main/resources/menu/exit_yellow.png");
-        exitSprite = new Sprite("src/main/resources/menu/exit_white.png");
+        playerSprite = new Sprite("src/main/resources/elements/player_icon.png");
+        enemySprite = new Sprite("src/main/resources/elements/enemy_icon.png");
+        keySprite = new Sprite("src/main/resources/elements/key_icon.png");
+        lifeSprite = new Sprite("src/main/resources/elements/life_icon.png");
+        lifeCounterSprite = new Sprite("src/main/resources/elements/lives_counter.png");
+        gateSprite = new Sprite("src/main/resources/elements/gate_icon.png");
+        logoSprite = new Sprite("src/main/resources/menu/gameLogo_image.png");
+        startSprite = new Sprite("src/main/resources/menu/startButton.png");
+        instructionsSprite = new Sprite("src/main/resources/menu/rulesButton.png");
+        howToPlaySprite = new Sprite("src/main/resources/menu/howToPlay_image.png");
+        startSelectedSprite = new Sprite("src/main/resources/menu/startButton_selected.png");
+        instructionsSelectedSprite = new Sprite("src/main/resources/menu/rulesButton_selected.png");
+        exitSelectedSprite = new Sprite("src/main/resources/menu/exitButton_selected.png");
+        exitSprite = new Sprite("src/main/resources/menu/exitButton.png");
         baseBoardSprite = new Sprite("src/main/resources/elements/base_board.png");
-        numberOneSprite = new Sprite("src/main/resources/elements/number_1.png");
-        numberTwoSprite = new Sprite("src/main/resources/elements/number_2.png");
-        numberThreeSprite = new Sprite("src/main/resources/elements/number_3.png");
-        gameOverSprite = new Sprite("src/main/resources/menu/gameover.png");
-        startAgainSprite = new Sprite("src/main/resources/menu/start_again_white.png");
-        startAgainSelectedSprite = new Sprite("src/main/resources/menu/start_again_yellow.png");
-        levelPassedSprite = new Sprite("src/main/resources/menu/level_passed.png");
-        continueSprite = new Sprite("src/main/resources/menu/continue_white.png");
-        continueSelectedSprite = new Sprite("src/main/resources/menu/continue_yellow.png");
-        openGateSprite = new Sprite("src/main/resources/elements/openned_gate.png");
-        boostSprite = new Sprite("src/main/resources/elements/boost.png");
-        youWinSprite = new Sprite("src/main/resources/menu/you_win.png");
-        returnToMenuSprite = new Sprite("src/main/resources/menu/return_to_menu.png");
+        numberOneSprite = new Sprite("src/main/resources/elements/numberOne_icon.png");
+        numberTwoSprite = new Sprite("src/main/resources/elements/numberTwo_icon.png");
+        numberThreeSprite = new Sprite("src/main/resources/elements/numberThree_icon.png");
+        gameOverSprite = new Sprite("src/main/resources/menu/gameOver_image.png");
+        startAgainSprite = new Sprite("src/main/resources/menu/startAgainButton.png");
+        startAgainSelectedSprite = new Sprite("src/main/resources/menu/startAgainButton_selected.png");
+        levelPassedSprite = new Sprite("src/main/resources/menu/levelPassed_image.png");
+        continueSprite = new Sprite("src/main/resources/menu/continueButton.png");
+        continueSelectedSprite = new Sprite("src/main/resources/menu/continueButton_selected.png");
+        openGateSprite = new Sprite("src/main/resources/elements/oppenedGate_icon.png");
+        boostSprite = new Sprite("src/main/resources/elements/boost_icon.png");
+        youWinSprite = new Sprite("src/main/resources/menu/youWin_image.png");
+        returnToMenuSprite = new Sprite("src/main/resources/menu/returnToMenuButton.png");
+        outOfThreeSprite = new Sprite("src/main/resources/elements/outOfThree_counter.png");
 
         this.keyListener = new GameKeyListener();
 
@@ -179,10 +181,11 @@ public class LanternaGUI implements GUI{
         drawElement(baseBoardSprite, new Position(0,310));
         drawElement(lifeCounterSprite, position);
         switch (nLives) {
-            case 1: drawElement(numberOneSprite, new Position(95,315)); break;
-            case 2: drawElement(numberTwoSprite, new Position(95,315)); break;
-            case 3: drawElement(numberThreeSprite, new Position(95,315)); break;
+            case 1: drawElement(numberOneSprite, new Position(89,315)); break;
+            case 2: drawElement(numberTwoSprite, new Position(89,315)); break;
+            case 3: drawElement(numberThreeSprite, new Position(89,315)); break;
         }
+        drawElement(outOfThreeSprite, new Position(99, 315));
     }
 
     @Override
