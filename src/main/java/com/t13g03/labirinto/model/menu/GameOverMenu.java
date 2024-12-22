@@ -4,15 +4,15 @@ import java.util.Arrays;
 import java.util.List;
 
 public class GameOverMenu {
-    private final List<String> options;
+    private final int options;
     private int currentOption = 0;
     public GameOverMenu() {
-        this.options = Arrays.asList("Start again", "Exit");
+        this.options =2;
     }
 
     public void nextOption() {
         currentOption++;
-        if (currentOption >= options.size()) {
+        if (currentOption >= options) {
             currentOption = 0;
         }
     }
@@ -20,7 +20,7 @@ public class GameOverMenu {
     public void previousOption() {
         currentOption--;
         if (currentOption < 0) {
-            currentOption = options.size() - 1;
+            currentOption = options - 1;
         }
     }
 
@@ -30,6 +30,6 @@ public class GameOverMenu {
 
 
     public boolean isSelectedExit() {
-        return currentOption == options.size() - 1;
+        return currentOption == options - 1;
     }
 }

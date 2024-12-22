@@ -39,7 +39,6 @@ class GridManagerTest {
     @Test
     void invalidLevel(){
         assertThrows(RuntimeException.class, () -> gridManager.readGridFromFile(4));
-
     }
 
 }

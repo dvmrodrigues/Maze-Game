@@ -4,16 +4,16 @@ import java.util.Arrays;
 import java.util.List;
 
 public class Menu {
-    private final List<String> options;
+    private final int options;
     private int currentOption = 0;
     private boolean showingInstructions = false;
     public Menu() {
-        this.options = Arrays.asList("Start", "How to play", "Exit");
+        this.options = 3;
     }
 
     public void nextOption() {
         currentOption++;
-        if (currentOption >= options.size()) {
+        if (currentOption >= options) {
             currentOption = 0;
         }
     }
@@ -21,7 +21,7 @@ public class Menu {
     public void previousOption() {
         currentOption--;
         if (currentOption < 0) {
-            currentOption = options.size() - 1;
+            currentOption = options - 1;
         }
     }
 
@@ -35,7 +35,7 @@ public class Menu {
     }
 
     public boolean isSelectedExit() {
-        return currentOption == options.size() - 1;
+        return currentOption == options - 1;
     }
 
     public void setShowingInstructions(boolean showingInstructions) {

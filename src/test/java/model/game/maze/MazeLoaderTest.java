@@ -15,38 +15,38 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class MazeLoaderTest {
-    private GridManager mockGridManager;
+    private GridManager gridManager;
     private MazeLoader mazeLoader;
 
     @BeforeEach
     void setUp() {
-        mockGridManager = mock(GridManager.class);
-        mazeLoader = new MazeLoader(mockGridManager);
+        gridManager = mock(GridManager.class);
+        mazeLoader = new MazeLoader(gridManager);
     }
 
     @Test
     void testCreatePlayer() {
-        when(mockGridManager.getGrid()).thenReturn(new Cell[10][10]);
+        when(gridManager.getGrid()).thenReturn(new Cell[10][10]);
         Player player = mazeLoader.createPlayer();
 
         assertNotNull(player);
         assertEquals(Cell.CELL_SIZE, player.getPosition().getPosX());
         assertEquals(Cell.CELL_SIZE, player.getPosition().getPosY());
-        verify(mockGridManager).setOccupied(1, 1);
+        verify(gridManager).setOccupied(1, 1);
     }
 
     @Test
     void testCreateBoost() {
         Cell[][] mockGrid = new Cell[10][10];
-        when(mockGridManager.getGrid()).thenReturn(mockGrid);
-        when(mockGridManager.isWall(anyInt(), anyInt())).thenReturn(false);
-        when(mockGridManager.isOccupied(anyInt(), anyInt())).thenReturn(false);
+        when(gridManager.getGrid()).thenReturn(mockGrid);
+        when(gridManager.isWall(anyInt(), anyInt())).thenReturn(false);
+        when(gridManager.isOccupied(anyInt(), anyInt())).thenReturn(false);
 
         List<Boost> boosts = mazeLoader.createBoost();
 
         assertNotNull(boosts);
         assertEquals(1, boosts.size());
-        verify(mockGridManager, atLeastOnce()).setOccupied(anyInt(), anyInt());
+        verify(gridManager, atLeastOnce()).setOccupied(anyInt(), anyInt());
     }
 
     @Test
@@ -56,49 +56,49 @@ class MazeLoaderTest {
         assertNotNull(gate);
         assertEquals(Cell.CELL_SIZE * 15, gate.getPosition().getPosX());
         assertEquals(Cell.CELL_SIZE * 30, gate.getPosition().getPosY());
-        verify(mockGridManager).setOccupied(15, 30);
+        verify(gridManager).setOccupied(15, 30);
     }
 
     @Test
     void testCreateEnemies() {
         Cell[][] mockGrid = new Cell[10][10];
-        when(mockGridManager.getGrid()).thenReturn(mockGrid);
-        when(mockGridManager.isWall(anyInt(), anyInt())).thenReturn(false);
-        when(mockGridManager.isOccupied(anyInt(), anyInt())).thenReturn(false);
+        when(gridManager.getGrid()).thenReturn(mockGrid);
+        when(gridManager.isWall(anyInt(), anyInt())).thenReturn(false);
+        when(gridManager.isOccupied(anyInt(), anyInt())).thenReturn(false);
 
         List<Enemy> enemies = mazeLoader.createEnemies(3);
 
         assertNotNull(enemies);
         assertEquals(3, enemies.size());
-        verify(mockGridManager, atLeast(3)).setOccupied(anyInt(), anyInt());
+        verify(gridManager, atLeast(3)).setOccupied(anyInt(), anyInt());
     }
 
     @Test
     void testCreateLives() {
         Cell[][] mockGrid = new Cell[10][10];
-        when(mockGridManager.getGrid()).thenReturn(mockGrid);
-        when(mockGridManager.isWall(anyInt(), anyInt())).thenReturn(false);
-        when(mockGridManager.isOccupied(anyInt(), anyInt())).thenReturn(false);
+        when(gridManager.getGrid()).thenReturn(mockGrid);
+        when(gridManager.isWall(anyInt(), anyInt())).thenReturn(false);
+        when(gridManager.isOccupied(anyInt(), anyInt())).thenReturn(false);
 
         List<Life> lives = mazeLoader.createLives(2);
 
         assertNotNull(lives);
         assertEquals(2, lives.size());
-        verify(mockGridManager, atLeast(2)).setOccupied(anyInt(), anyInt());
+        verify(gridManager, atLeast(2)).setOccupied(anyInt(), anyInt());
     }
 
     @Test
     void testCreateKeys() {
         Cell[][] mockGrid = new Cell[10][10];
-        when(mockGridManager.getGrid()).thenReturn(mockGrid);
-        when(mockGridManager.isWall(anyInt(), anyInt())).thenReturn(false);
-        when(mockGridManager.isOccupied(anyInt(), anyInt())).thenReturn(false);
+        when(gridManager.getGrid()).thenReturn(mockGrid);
+        when(gridManager.isWall(anyInt(), anyInt())).thenReturn(false);
+        when(gridManager.isOccupied(anyInt(), anyInt())).thenReturn(false);
 
         List<Key> keys = mazeLoader.createKeys(2);
 
         assertNotNull(keys);
         assertEquals(2, keys.size());
-        verify(mockGridManager, atLeast(2)).setOccupied(anyInt(), anyInt());
+        verify(gridManager, atLeast(2)).setOccupied(anyInt(), anyInt());
     }
 
     @Test
@@ -109,7 +109,7 @@ class MazeLoaderTest {
         mockGrid[0][1] = new Cell(new Position(1, 0));
         mockGrid[1][0] = new Cell(new Position(0, 1));
         mockGrid[1][1] = new Cell(new Position(1, 1));
-        when(mockGridManager.getGrid()).thenReturn(mockGrid);
+        when(gridManager.getGrid()).thenReturn(mockGrid);
 
         List<Wall> walls = mazeLoader.createWalls();
 
