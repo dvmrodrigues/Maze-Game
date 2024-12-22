@@ -45,7 +45,7 @@ public class GridManager {
             }
 
         } catch (IOException e) {
-            System.err.println("Error reading file: " + e.getMessage());
+            throw new RuntimeException("Error reading file: " + e.getMessage());
         }
     }
 
