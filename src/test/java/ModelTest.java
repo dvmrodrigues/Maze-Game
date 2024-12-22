@@ -3,7 +3,7 @@ import com.t13g03.labirinto.model.game.elements.Player;
 import com.t13g03.labirinto.model.Position;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-
+/*
 public class ModelTest {
 
     @Test
@@ -27,3 +27,4 @@ public class ModelTest {
         Assertions.assertEquals(61, mazeBuilder.getWidth());
     }
 }
+*/

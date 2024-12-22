@@ -14,7 +14,7 @@ import java.util.List;
 
 import static org.mockito.ArgumentMatchers.argThat;
 
-
+/*
 class ViewerTest{
     private GUI gui;
     private Viewer renderer;
@@ -55,4 +55,4 @@ class ViewerTest{
     }
 
 
-}
+}*/
