@@ -4,7 +4,7 @@ import com.t13g03.labirinto.model.sound.Sound;
 
 public class SoundManager {
     private static SoundManager soundManager;
-    private final Sound playerHit;
+    private Sound playerHit;
     private Sound levelPassedSound;
     private Sound levelOverSound;
     private Sound lifeSound;
@@ -12,6 +12,7 @@ public class SoundManager {
     private Sound boostSound;
     private Sound optionSound;
     private Sound silentSound;
+
 
     private SoundManager() {
         playerHit = new Sound("src/main/resources/sound/playerhit.wav");
@@ -23,6 +24,7 @@ public class SoundManager {
         optionSound = new Sound("src/main/resources/sound/click.wav");
         silentSound = new Sound("src/main/resources/sound/silence.wav");
     }
+
 
     public static SoundManager getSoundManager() {
         if (soundManager == null) {
@@ -70,7 +72,35 @@ public class SoundManager {
         keySound.stop();
         boostSound.stop();
         optionSound.stop();
+        silentSound.stop();
     }
 
+    public void setBoostSound(Sound boostSound) {
+        this.boostSound = boostSound;
+    }
 
+    public void setKeySound(Sound keySound) {
+        this.keySound = keySound;
+    }
+
+    public void setLevelPassedSound(Sound levelPassedSound) {
+        this.levelPassedSound = levelPassedSound;
+    }
+    public void setLevelOverSound(Sound levelOverSound) {
+        this.levelOverSound = levelOverSound;
+    }
+    public void setLifeSound(Sound lifeSound) {
+        this.lifeSound = lifeSound;
+    }
+
+    public void setOptionSound(Sound optionSound) {
+        this.optionSound = optionSound;
+    }
+
+    public void setSilentSound(Sound silentSound) {
+        this.silentSound = silentSound;
+    }
+    public void setPlayerHit(Sound playerHitSound) {
+        this.playerHit= playerHitSound;
+    }
 }
