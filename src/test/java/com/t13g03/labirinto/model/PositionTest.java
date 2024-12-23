@@ -66,4 +66,14 @@ public class PositionTest {
         assertEquals(position.manhattanDistance(new Position(5,20)), 5);
         assertNotEquals(position.manhattanDistance(new Position(10,5)), 5);
     }
+
+    @Test
+    void testHashCode() {
+        Position p1 = new Position(5, 10);
+        Position p2 = new Position(5, 10);
+        assertEquals(p1.hashCode(), p2.hashCode());
+
+        Position p3 = new Position(5, 15);
+        assertNotEquals(p3.hashCode(), p2.hashCode());
+    }
 }

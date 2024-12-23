@@ -1,5 +1,7 @@
 package com.t13g03.labirinto.model;
 
+import java.util.Objects;
+
 public class Position {
     private int posX;
     private int posY;
@@ -32,6 +34,11 @@ public class Position {
         if (object == null || getClass() != object.getClass()) return false;
         Position position = (Position) object;
         return posX == position.posX && posY == position.posY;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(posX, posY);
     }
 
     public Position getNextPosition(int dir){
