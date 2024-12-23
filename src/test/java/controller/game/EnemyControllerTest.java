@@ -2,16 +2,19 @@ package controller.game;
 
 import com.t13g03.labirinto.Game;
 import com.t13g03.labirinto.controller.game.EnemyController;
+import com.t13g03.labirinto.controller.sound.SoundManager;
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.Position;
 import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.game.elements.Enemy;
 import com.t13g03.labirinto.model.game.elements.Player;
+import com.t13g03.labirinto.model.sound.Sound;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 
@@ -67,6 +70,53 @@ public class EnemyControllerTest {
         enemyController.step(game, GUI.ACTION.NONE, 1000);
         verify(enemy, never()).setPosition(invalidNextPosition);
         verify(enemy).setPosition(validNextPosition);
+    }
+
+    @Test
+    void testEnemyChasesPlayer() {
+        Position closerToPlayer = mock(Position.class);
+        Enemy enemy = mock(Enemy.class);
+        when(enemy.getPosition()).thenReturn(enemyPosition);
+        when(maze.getPlayer()).thenReturn(player);
+        when(player.getPosition()).thenReturn(playerPosition);
+        when(enemyPosition.getUp()).thenReturn(closerToPlayer);
+        when(maze.isOccupied(closerToPlayer, Maze.CellType.WALL)).thenReturn(false);
+        when(enemyPosition.manhattanDistance(playerPosition)).thenReturn(100);
+        when(maze.getEnemies()).thenReturn(List.of(enemy));
+
+        enemyController.step(game, GUI.ACTION.NONE, 1000);
+        verify(enemy).setPosition(closerToPlayer);
+    }
+
+    @Test
+    void testEnemyChoosesBestMove() {
+        Position move1 = mock(Position.class);
+        Position move2 = mock(Position.class);
+        when(enemyPosition.manhattanDistance(playerPosition)).thenReturn(100);
+        when(move1.manhattanDistance(playerPosition)).thenReturn(50);
+        when(move2.manhattanDistance(playerPosition)).thenReturn(100);
+        when(maze.isOccupied(any(Position.class), eq(Maze.CellType.WALL))).thenReturn(false);
+        List<Position> possibleMoves = List.of(move1, move2);
+
+        Position bestMove = enemyController.getBestMove(enemy, possibleMoves);
+        assertEquals(move1, bestMove);
+    }
+
+    @Test
+    void testCollisionWithPlayer() {
+        Position enemyPosition = new Position(5, 5);
+        Position playerPosition = new Position(5, 10);
+        when(enemy.getPosition()).thenReturn(enemyPosition);
+        when(player.getPosition()).thenReturn(playerPosition);
+        when(maze.getEnemies()).thenReturn(List.of(enemy));
+        when(maze.getPlayer()).thenReturn(player);
+        SoundManager soundManager = SoundManager.getSoundManager();
+        Sound mockPlayerHit = mock(Sound.class);
+        soundManager.setPlayerHit(mockPlayerHit);
+
+        enemyController.step(game, GUI.ACTION.NONE, 1000);
+        verify(player).decreaseLifeCounter();
+        verify(mockPlayerHit).play();
     }
 
 }

@@ -43,7 +43,6 @@ public class EnemyController extends Controller<Maze> {
         List<Position> possibleMoves = getPossibleMoves(enemy);
 
         if (possibleMoves.isEmpty()) return;
-
         Position bestMove = getBestMove(enemy, possibleMoves);
 
         enemy.setPosition(bestMove);
@@ -64,10 +63,7 @@ public class EnemyController extends Controller<Maze> {
             }
         }
         while (getModel().isOccupied(newPosition, Maze.CellType.WALL));
-        if (newPosition.equals(getModel().getPlayer().getPosition())){
-            getModel().getPlayer().decreaseLifeCounter();
-            SoundManager.getSoundManager().playSound("playerhit");
-        }
+
         enemy.setPosition(newPosition);
     }
 
@@ -75,23 +71,23 @@ public class EnemyController extends Controller<Maze> {
         List<Position> possibleMoves = new ArrayList<>();
 
         Position currentPos = enemy.getPosition();
-        if (!getModel().isOccupied(currentPos.getUp(), Maze.CellType.WALL)) {
+        if (!getModel().isOccupied(currentPos.getUp(), Maze.CellType.WALL)&& currentPos.getUp() != null) {
             possibleMoves.add(currentPos.getUp());
         }
-        if (!getModel().isOccupied(currentPos.getDown(), Maze.CellType.WALL)) {
+        if (!getModel().isOccupied(currentPos.getDown(), Maze.CellType.WALL)&& currentPos.getDown() != null) {
             possibleMoves.add(currentPos.getDown());
         }
-        if (!getModel().isOccupied(currentPos.getLeft(), Maze.CellType.WALL)) {
+        if (!getModel().isOccupied(currentPos.getLeft(), Maze.CellType.WALL)&& currentPos.getLeft() != null) {
             possibleMoves.add(currentPos.getLeft());
         }
-        if (!getModel().isOccupied(currentPos.getRight(), Maze.CellType.WALL)) {
+        if (!getModel().isOccupied(currentPos.getRight(), Maze.CellType.WALL)&& currentPos.getRight() != null) {
             possibleMoves.add(currentPos.getRight());
         }
 
         return possibleMoves;
     }
 
-    private Position getBestMove(Enemy enemy, List<Position> possibleMoves) {
+    public Position getBestMove(Enemy enemy, List<Position> possibleMoves) {
         Position bestMove = possibleMoves.get(0);
         int minDistance = Integer.MAX_VALUE;
 
