@@ -15,9 +15,7 @@ public class GameKeyListener implements KeyListener {
         this.keys = new HashSet<>();
     }
     @Override
-    public void keyTyped(KeyEvent keyEvent) {
-
-    }
+    public void keyTyped(KeyEvent keyEvent) {}
 
     @Override
     public void keyPressed(KeyEvent keyEvent) {

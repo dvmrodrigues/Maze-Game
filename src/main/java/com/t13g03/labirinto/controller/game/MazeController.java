@@ -13,13 +13,20 @@ import com.t13g03.labirinto.states.LevelPassedMenuState;
 
 
 public class MazeController extends GameController {
-    private final PlayerController playerController;
-    private final EnemyController enemyController;
+    private PlayerController playerController;
+    private EnemyController enemyController;
 
     public MazeController(Maze maze) {
         super(maze);
         this.playerController = new PlayerController(maze);
         this.enemyController = new EnemyController(maze);
+    }
+    public void setPlayerController(PlayerController playerController) {
+        this.playerController = playerController;
+    }
+
+    public void setEnemyController(EnemyController enemyController) {
+        this.enemyController = enemyController;
     }
 
     public void step(Game game, GUI.ACTION action, long time) {
@@ -27,12 +34,11 @@ public class MazeController extends GameController {
             SoundManager.getSoundManager().playSound("gameover");
             game.setState(new GameOverMenuState(new GameOverMenu(),getModel().getLevel())); }
         else if(allKeysCollected() && playerAtGate()){
+            SoundManager.getSoundManager().playSound("levelpassed");
             if (getModel().getLevel() == 3) {
-                SoundManager.getSoundManager().playSound("levelpassed");
                 game.setState(new GameWinMenuState(new GameWinMenu(),getModel().getLevel()));
             }
             else {
-                SoundManager.getSoundManager().playSound("levelpassed");
                 game.setState(new LevelPassedMenuState(new LevelPassedMenu(), getModel().getLevel()));
             }
         }

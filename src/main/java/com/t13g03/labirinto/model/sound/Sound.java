@@ -14,14 +14,14 @@ public class Sound {
             AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(path.toFile());
             clip = AudioSystem.getClip();
             clip.open(audioInputStream);
-        } catch (UnsupportedAudioFileException e) {
-            throw new RuntimeException(e);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        } catch (LineUnavailableException e) {
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             throw new RuntimeException(e);
         }
 
+    }
+
+    public Sound(Clip clip) {
+        this.clip = clip;
     }
 
     public void play() {
@@ -36,13 +36,6 @@ public class Sound {
         if (clip.isRunning()) {
             clip.stop();
         }
-    }
-    public void loop() {
-        if (clip.isRunning()) {
-            clip.stop();
-        }
-        clip.setFramePosition(0);
-        clip.loop(Clip.LOOP_CONTINUOUSLY);
     }
 
     public void close() {
