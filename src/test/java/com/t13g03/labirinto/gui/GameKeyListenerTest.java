@@ -1,7 +1,6 @@
 package com.t13g03.labirinto.gui;
 
 import com.googlecode.lanterna.input.KeyType;
-import com.t13g03.labirinto.gui.GameKeyListener;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

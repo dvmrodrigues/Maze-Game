@@ -5,7 +5,6 @@ import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.Cell;
 import com.t13g03.labirinto.model.Position;
 import com.t13g03.labirinto.model.game.elements.*;
-import com.t13g03.labirinto.viewer.Sprite;
 import com.t13g03.labirinto.viewer.game.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,8 +29,6 @@ class ElementViewerTest {
         Sprite sprite = new Sprite("src/test/resources/enemy_icon.png");
 
         sprite.draw(gui, position);
-
-        // Verify GUI interactions for a small sample
         verify(gui, atLeastOnce()).fillCell(anyInt(), anyInt(), anyString());
     }
 
@@ -89,7 +86,6 @@ class ElementViewerTest {
         Position position = new Position(15, 15);
         Life life = mock(Life.class);
         when(life.getPosition()).thenReturn(position);
-
         LifeViewer lifeViewer = new LifeViewer();
         lifeViewer.draw(life, gui);
 
@@ -100,6 +96,7 @@ class ElementViewerTest {
     void testPlayerViewer() throws IOException {
         Position position = new Position(20, 20);
         Player player = mock(Player.class);
+
         when(player.getPosition()).thenReturn(position);
         when(player.getLifeCounter()).thenReturn(3);
 
@@ -122,7 +119,6 @@ class ElementViewerTest {
 
         verify(gui).drawWall(cells);
     }
-
 
 }
 

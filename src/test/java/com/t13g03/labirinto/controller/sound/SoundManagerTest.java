@@ -2,7 +2,6 @@ package com.t13g03.labirinto.controller.sound;
 
 import com.t13g03.labirinto.model.sound.Sound;
 
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.Mockito.*;
 
 import org.junit.jupiter.api.BeforeEach;

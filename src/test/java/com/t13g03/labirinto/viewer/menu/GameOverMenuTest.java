@@ -2,7 +2,6 @@ package com.t13g03.labirinto.viewer.menu;
 
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.menu.GameOverMenu;
-import com.t13g03.labirinto.viewer.menu.GameOverMenuViewer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

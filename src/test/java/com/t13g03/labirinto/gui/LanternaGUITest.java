@@ -3,7 +3,6 @@ package com.t13g03.labirinto.gui;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
-import com.t13g03.labirinto.gui.LanternaGUI;
 import com.t13g03.labirinto.model.Cell;
 import com.t13g03.labirinto.model.Position;
 import com.t13g03.labirinto.viewer.Sprite;

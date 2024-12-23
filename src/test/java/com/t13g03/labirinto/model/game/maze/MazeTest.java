@@ -1,7 +1,6 @@
 package com.t13g03.labirinto.model.game.maze;
 
 import com.t13g03.labirinto.model.Cell;
-import com.t13g03.labirinto.model.Position;
 import com.t13g03.labirinto.model.game.GridManager;
 import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.game.MazeLoader;

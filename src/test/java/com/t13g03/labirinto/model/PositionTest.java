@@ -1,6 +1,5 @@
 package com.t13g03.labirinto.model;
 
-import com.t13g03.labirinto.model.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
