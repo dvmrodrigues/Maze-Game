@@ -1,82 +1,128 @@
-# Maze Game
-Unidade Curricular: Laboratório de Desenho e Teste de Software (LEIC014)
+# LDTS_T13_G03 - Maze Escape
 
-Ano Letivo: 2024/2025
+## Descrição do Jogo
 
-Professor da Componente Prática: José Carlos Medeiros de Campos
+O Maze Game é um jogo desafiante que desenvolvemos com o objetivo de proporcionar uma experiência imersiva e estratégica.
 
-Turma: 2LEIC13
+O jogador deve explorar um labirinto, recolher chaves para abrir portões e escapar enquanto evita inimigos.
 
-Grupo: 3
+Este projeto foi desenvolvido por David Rodrigues (up202303572@fe.up.pt), Tomás Sousa (up202303524@fe.up.pt) e Gustavo Oliveira (up202205770@fe.up.pt).
 
-Projeto desenvolvido por:
+Este jogo foi inteiramente concebido e implementado por nós, utilizando os conhecimentos adquiridos na disciplina de Laboratório de Desenho e Teste de Software.
 
-* David Rodrigues up202303572@fe.up.pt
+## Funcionalidades Implementadas
 
-* Tomás Sousa up202303524@fe.up.pt
+### Menus
 
-* Gustavo Oliveira up202205770@fe.up.pt
+Implementamos um sistema de menus utilizando controlos específicos, como MenuController, GameOverMenuController ou LevelPassedMenuController.
 
-## Introdução
-Este relatório descreve o projeto de um jogo desenvolvido em Java no âmbito da disciplina de Laboratório de Desenho e Teste de Software.
+O utilizador movimenta-se através das setas do teclado.
 
-O objetivo principal do jogo é desafiar o jogador a superar três níveis distintos, recolhendo chaves para abrir portas enquanto escapa de inimigos e mantém a sua vida.
+### Controlo do Jogador
 
-O jogo utiliza um sistema de geração automática de labirintos e implementa mecânicas que incentivam a exploração e a estratégia.
+Desenvolvemos o PlayerController para gerir o movimento e as interações do jogador no labirinto.
 
-Com o propósito de concretizar o projeto, o grupo procedeu à distribuição das tarefas solicitadas entre os membros.
+Este controlo utiliza métodos como movePlayerUp e movePlayerDown, que verificam se o movimento é permitido (evitando paredes ou portões fechados) antes de atualizar a posição do jogador.
 
-## Regras do Jogo
-1. Objetivo
+### Inimigos
 
-   O objetivo do jogo é completar os três níveis, recolhendo as chaves necessárias para abrir a porta e avançar para o próximo nível. 
+Os inimigos foram implementados com o controlo EnemyController.
 
-   O jogador deve evitar ser apanhado pelos inimigos e manter a sua barra de vida em cada nível.
+Este controlo utiliza métodos como chasePlayer e patrol para gerir o movimento dos inimigos.
 
-2. Estrutura do Jogo
-    1. Níveis
-        * O jogo é dividido em três níveis: nível 1, nível 2 e nível 3.
-        * Cada nível é gerado automaticamente com um novo labirinto, garantindo que a experiência seja única em cada tentativa.
-        * Os níveis terão temas diferentes.
+A classe MazeController é responsável por coordenar e sincronizar as ações do jogador e dos inimigos durante o jogo.
 
-    2. Labirinto
-        * O labirinto contém paredes, caminhos, itens (chaves e comida), inimigos e a porta de saída.
-        * A posição inicial dos inimigos e dos itens é gerada aleatoriamente.
-3. Mecânicas
-    1. Movimento
-        * O jogador movimenta-se através das setas do teclado.
-        * Apenas caminhos abertos são acessíveis; o jogador não pode atravessar paredes.
-    2. Chaves e portas
-        * Cada nível contém um certo número de chaves.
-        * Quando o jogador recolhe todas as chaves, a porta de saída é desbloqueada.
-        * Ao alcançar a porta desbloqueada, o jogador avança para o nível seguinte.
-    3. Inimigos
-        * Os inimigos movem-se aleatoriamente ou podem seguir o jogador dependendo do nível de dificuldade:
-            1. Nível 1: Movimento aleatório;
-            2. Nível 2: Movimento semiestratégico (seguem o jogador intermitentemente);
-            3. Nível 3: Movimento estratégico (seguem o jogador de forma eficiente).
-        * Se um inimigo apanhar o jogador, o jogo reinicia no nível onde se encontra.
-    4. Vida e itens de cura
-        * A vida do jogador diminui gradualmente enquanto ele explora o labirinto.
-        * Itens de cura estão espalhadas pelo labirinto.
-        * Quando o jogador apanha um item de cura, a barra de vida é restaurada parcialmente.
-        * Se a barra de vida chegar a zero, o jogo reinicia no nível onde se encontra.
-    5. Tentativas
+### Colisões
 
-        * O jogador começa com 3 tentativas disponíveis ao iniciar o jogo.
-       * Caso o jogador seja apanhado por um inimigo, ele perde uma tentativa e reinicia o nível atual.
-       * Se o jogador perder todas as tentativas, ele é considerado derrotado e é redirecionado para o menu inicial.
-       * Sempre que o jogador sobe de nível (ao abrir a porta e avançar), ele ganha uma tentativa adicional, que será somada às tentativas restantes.
-    6. Fim do jogo
+Criámos um sistema robusto de deteção de colisões que impede movimentos não permitidos e verifica interações com itens e inimigos.
 
-        * O jogo termina se o jogador completar os três níveis com sucesso.
-4. Design Patterns
+No PlayerController, as colisões são verificadas antes de cada movimento, garantindo que o jogador só interage com elementos válidos no labirinto.
 
-   Nós seguimos o padrão arquitetural MVC e utilizamos design patterns como, factory method(por exemplo, o método mazeGenerator), composite(os elementos são considerados componentes do labirinto), entre outros.
+### Níveis Gerados Automaticamente
 
-5. Mockups
-![Screenshot](screenshots/MOCKUPMENUINICIAL.png)
-![Screenshot](screenshots/MOCKUPNIVEL1.png)
+A classe Maze contém as células e os tipos de objetos (paredes, portões, itens) distribuídos aleatoriamente.
 
-6. UML
-![Screenshot](screenshots/UML_Maze_Game.png)
+O método generateMaze assegura layouts únicos e ajusta a dificuldade de acordo com o nível.
+
+### Sistema de Vidas e Tentativas
+
+O Player inclui métodos para gerir vidas e tentativas.
+
+Implementamos lógica para reduzir o número de vidas ao colidir com inimigos e restaurá-las ao recolher itens de cura.
+
+### Implementação de Sons
+
+Desenvolvemos o SoundManager como um singleton para simplificar a gestão de sons no jogo, garantindo eficiência e consistência.
+
+Cada evento, tais como recolha de itens ou perda de vida, aciona um som específico.
+
+## Funcionalidades Planeadas
+
+### Modo Tutorial
+
+Pretendemos implementar um tutorial inicial que ensina as  regras básicas do jogo, com instruções guiadas.
+
+### Sistema de Pontuação
+
+Adicionamos um sistema de pontuação baseado no tempo e itens recolhidos.
+
+## Design
+
+### Estrutura Geral
+
+Problem in Context:
+
+Desde o início, optámos por utilizar padrões de design para organizar o código e facilitar a adição de novas funcionalidades.
+
+A estrutura é baseada no padrão Model-View-Controller (MVC).
+
+The Pattern:
+
+Separámos os dados, a lógica e a interface em:
+
+* Modelos: Representam elementos como o Player, Enemy e Maze.
+
+* Controlos: Gerem lógica e eventos (ex.: PlayerController, EnemyController).
+
+* Interface: Apresentam o estado atual do jogo e os menus na interface gráfica.
+
+Implementação:
+
+O controlo MazeController é um exemplo claro de integração MVC.
+
+Ele combina os modelos (Maze, Player, Enemy) e a interface para atualizar e apresentar o estado atual do jogo com base nas interações do jogador.
+
+Consequências:
+
+* Conseguimos adicionar novos níveis e elementos facilmente.
+
+* Mantivemos o código sempre organizado.
+
+### Criação do Labirinto
+
+Problem in Context:
+
+Queríamos garantir que cada nível tivesse um layout único e ajustado à dificuldade.
+
+Implementação:
+
+Criamos a classe Maze para gerar e armazenar a estrutura do labirinto.
+
+Esta classe utiliza métodos como isOccupied para verificar a ocupação de células por itens ou paredes.
+
+Consequências:
+
+* O sistema gerado permite jogar quantas vezes o utilizador quiser e ajusta-se bem ao aumento de dificuldade.
+
+## Known-code Smells
+
+Corrigimos todos os erros que iamos encontrando ao longo do tempo.
+
+## Autoavaliação
+
+Implementámos conceitos complexos como criação de labirintos e deteção de colisões, e aplicámos padrões de design que aumentaram a qualidade do nosso código.
+
+Cada membro contribuiu com ideias e implementações que resultaram num produto final sólido.
+
+
+
