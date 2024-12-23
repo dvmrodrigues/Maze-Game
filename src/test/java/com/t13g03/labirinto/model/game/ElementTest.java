@@ -100,4 +100,13 @@ public class ElementTest {
         assertEquals(4, life.getPosition().getPosX());
         assertEquals(4, life.getPosition().getPosY());
     }
+
+    @Test
+    void testGettersAndSettersEnemy(){
+        enemy.setSpeed(2);
+        assertEquals(2, enemy.getSpeed());
+
+        enemy.setDir(3);
+        assertEquals(3, enemy.getDir());
+    }
 }

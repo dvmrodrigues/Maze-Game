@@ -30,7 +30,7 @@ public class PlayerController extends Controller<Maze> {
         movePlayer(getModel().getPlayer().getPosition().getDownPlayer(getModel().getPlayer().getMovementDistance()));
     }
 
-    private void movePlayer(Position position) {
+    protected void movePlayer(Position position) {
         if((!getModel().getGate().isOpen()) && getModel().isOccupied(position, Maze.CellType.GATE)){return;}
         if ((!getModel().isOccupied(position, Maze.CellType.WALL))) {
             getModel().getPlayer().setPosition(position);
@@ -58,15 +58,15 @@ public class PlayerController extends Controller<Maze> {
         }
     }
 
-    private void removeLifeAtPosition(Position position) {
+    protected void removeLifeAtPosition(Position position) {
         getModel().getLives().removeIf(life -> life.getPosition().equals(position));
     }
 
-    private void removeKeyAtPosition(Position position) {
+    protected void removeKeyAtPosition(Position position) {
         getModel().getKeys().removeIf(key -> key.getPosition().equals(position));
     }
 
-    private void removeBoostAtPosition(Position position) {
+    protected void removeBoostAtPosition(Position position) {
         getModel().getBoost().removeIf(boost -> boost.getPosition().equals(position));
     }
 

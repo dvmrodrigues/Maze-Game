@@ -133,6 +133,7 @@ class PlayerControllerTest {
         verify(mockPlayerHit).play();
         verify(player).decreaseLifeCounter();
         verify(player).setPosition(enemyPosition);
+
     }
     @Test
     void testCollisionLife(){
@@ -214,5 +215,38 @@ class PlayerControllerTest {
         playerController.step(null, GUI.ACTION.NONE, 1000);
 
         verify(player, never()).setPosition(any());
+    }
+
+    @Test
+    void testRemoveKey() {
+        PlayerController playerControllerSpy = spy(new PlayerController(maze));
+        Position position = new Position(1, 1);
+        doNothing().when(playerControllerSpy).removeKeyAtPosition(position);
+        when(playerControllerSpy.getModel().isOccupied(position, Maze.CellType.KEY)).thenReturn(true);
+
+        playerControllerSpy.movePlayer(position);
+        verify(playerControllerSpy, times(1)).removeKeyAtPosition(position);
+    }
+
+    @Test
+    void testRemoveBoost() {
+        PlayerController playerControllerSpy = spy(new PlayerController(maze));
+        Position position = new Position(1, 1);
+        doNothing().when(playerControllerSpy).removeKeyAtPosition(position);
+        when(playerControllerSpy.getModel().isOccupied(position, Maze.CellType.BOOST)).thenReturn(true);
+
+        playerControllerSpy.movePlayer(position);
+        verify(playerControllerSpy, times(1)).removeBoostAtPosition(position);
+    }
+
+    @Test
+    void testRemoveLife() {
+        PlayerController playerControllerSpy = spy(new PlayerController(maze));
+        Position position = new Position(1, 1);
+        doNothing().when(playerControllerSpy).removeLifeAtPosition(position);
+        when(playerControllerSpy.getModel().isOccupied(position, Maze.CellType.LIFE)).thenReturn(true);
+
+        playerControllerSpy.movePlayer(position);
+        verify(playerControllerSpy, times(1)).removeLifeAtPosition(position);
     }
 }
