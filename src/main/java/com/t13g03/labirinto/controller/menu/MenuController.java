@@ -6,7 +6,6 @@ import com.t13g03.labirinto.controller.sound.SoundManager;
 import com.t13g03.labirinto.gui.GUI;
 import com.t13g03.labirinto.model.game.Maze;
 import com.t13g03.labirinto.model.menu.Menu;
-import com.t13g03.labirinto.model.sound.Sound;
 import com.t13g03.labirinto.states.GameState;
 
 public class MenuController extends Controller<Menu> {
