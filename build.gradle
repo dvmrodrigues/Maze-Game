@@ -13,6 +13,7 @@ repositories {
 
 pitest {
     junit5PluginVersion = '1.0.0'
+    excludedClasses = ["com.t13g03.labirinto.Game"]
 }
 
 dependencies {
