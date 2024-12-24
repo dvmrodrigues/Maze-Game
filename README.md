@@ -21,12 +21,46 @@ Este projeto foi desenvolvido por David Rodrigues (up202303572@up.pt), Tomás So
 - **Efeitos de Som** - Implementamos sons para os vários eventos que ocorrem durante o jogo, como apanhar itens, colidir contra inimigos e movimentação dentro de menus, por exemplo.
 - **Menus** - Implementamos menus que nos permitem estabelecer conexão entre vários eventos do jogo. Temos um menu inicial que é mostrado quando abrimos o jogo, e menus para o caso de passar de nível, perder um nível e completar todos os níveis.
 
-(falta incluir screenshots das features mais importantes)
+
+- **Dentro do Jogo**
+
+![gif](docs/screenshots/mazegame.gif)
+
+- **Menu Inicial**
+
+![menu](docs/screenshots/Menu.png)
+
+- **Menu Após Passar de Nível**
+
+![levelpassedmenu](docs/screenshots/LevelPassed_Menu.png)
+
+- **Menu Após Perder Um Nível**
+
+![gameovermenu](docs/screenshots/GameOver_Menu.png)
+
+- **Menu Após Vencer O Jogo**
+
+![gamewinmenu](docs/screenshots/GameWin_Menu.png)
 
 -----
 
 ### DESIGN PATTERNS
 
+**UML**
+
+![umlclasses](docs/screenshots/UML_ClassDiagram_MazeGame.png)
+
+**UML Mudança de Estado**
+
+![umlstate](docs/screenshots/UML_Communication_ChangeState_MazeGame.png)
+
+**UML Communication Game**
+
+![umlgame](docs/screenshots/UML_Communication_Game_MazeGame.png)
+
+**UML Communication Menu**
+
+![umlmenu](docs/screenshots/UML_Communication_Menu_MazeGame.png)
 
 #### MVC ARCHITECTURAL PATTERN
 
@@ -42,7 +76,7 @@ Então, aplicamos o padrão **MVC**. Este padrão consiste na presença de um pa
 
 A seguinte imagem mostra como é que o padrão foi implementado.
 
-![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg) // substituir esta imagem pela certa
+![img](docs/screenshots/MVC_Explanation.png)
 
 Os pacotes que constituem este design pattern estão representados abaixo:
 
@@ -72,7 +106,7 @@ Então, aplicamos o padrão **State**. Este padrão consiste na declaração dos
 
 A seguinte imagem mostra como é que o padrão foi implementado.
 
-![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg) // substituir esta imagem pela certa
+![img](docs/screenshots/State_Explanation.png)
 
 As classes onde foram representados os diferentes estados que fazem parte do jogo estão declaradas abaixo:
 
@@ -107,7 +141,7 @@ Então, aplicamos o padrão **Factory Method**. Este padrão delega a criação 
 
 A seguinte imagem mostra como é que o padrão foi implementado.
 
-![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg) // substituir esta imagem pela certa
+![img](docs/screenshots/FactoryMethod_Explanation.png) 
 
 As classes onde este padrão foi implementado estão declaradas abaixo:
 
@@ -138,9 +172,9 @@ Então, aplicamos o padrão **Game Loop**. Este padrão consiste em atualizar o 
 
 A seguinte imagem mostra como é que o padrão foi implementado.
 
-![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg) // substituir esta imagem pela certa
+![img](docs/screenshots/Gameloop_Explanation.png) 
 
-As classes onde este padrão foi implementado estão declaradas abaixo: tenho que ver quais são as classes e substituir em baixo
+As classes onde este padrão foi implementado estão declaradas abaixo:
 
 - [Game](src/main/java/com/t13g03/labirinto/Game.java)
 
@@ -166,11 +200,11 @@ Então, aplicamos o padrão **Singleton**. Este padrão consiste em instanciar a
 
 **Implementação**
 
-A seguinte imagem mostra como é que o padrão foi implementado.
+A seguinte imagem mostra um exemplo de como o padrão está a ser implementado.
 
-![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg) // substituir esta imagem pela certa
+![img](docs/screenshots/Singleton_Explanation.png)
 
-As classes onde este padrão foi implementado estão declaradas abaixo: tenho que ver quais são as classes e substituir em baixo
+As classes onde este padrão foi implementado estão declaradas abaixo:
 
 - [SoundManager](src/main/java/com/t13g03/labirinto/controller/sound/SoundManager.java)
 
@@ -184,6 +218,7 @@ O uso deste padrão trouxe-nos os seguintes benefícios:
 Mas também nos trouxe as seguintes dificuldades:
 
 - Foi mais difícil testar esta classe, visto que o Mockito não permite fazer Mock de Singletons, então tivemos de fazer injeção de dependências.
+
 
 -----
 
