@@ -150,4 +150,57 @@ public class EnemyControllerTest {
         when(enemy.getSpeed()).thenReturn(-1);
         enemyController.step(game, GUI.ACTION.NONE, 50);
     }
+
+    @Test
+    void testEnemyPatrolsAvoidsGates() {
+        Position invalidNextPosition = mock(Position.class);
+        Position validNextPosition = mock(Position.class);
+        when(enemy.getDir()).thenReturn(0);
+        doNothing().when(enemy).setDir(anyInt());
+        when(enemyPosition.getNextPosition(anyInt())).thenReturn(invalidNextPosition).thenReturn(validNextPosition);
+        when(maze.isOccupied(invalidNextPosition, Maze.CellType.WALL)).thenReturn(false);
+        when(maze.isOccupied(invalidNextPosition, Maze.CellType.GATE)).thenReturn(true);
+        when(maze.isOccupied(validNextPosition, Maze.CellType.WALL)).thenReturn(false);
+        when(maze.isOccupied(validNextPosition, Maze.CellType.GATE)).thenReturn(false);
+        when(maze.getEnemies()).thenReturn(List.of(enemy));
+        when(enemyPosition.manhattanDistance(playerPosition)).thenReturn(200);
+
+        enemyController.step(game, GUI.ACTION.NONE, 1000);
+        verify(enemy, never()).setPosition(invalidNextPosition);
+        verify(enemy).setPosition(validNextPosition);
+    }
+
+    @Test
+    void testEnemyChaseAvoidsGates() {
+        Position gatePosition = mock(Position.class);
+        Position validPosition = mock(Position.class);
+        when(enemyPosition.getUp()).thenReturn(gatePosition);
+        when(enemyPosition.getDown()).thenReturn(validPosition);
+        when(maze.isOccupied(gatePosition, Maze.CellType.GATE)).thenReturn(true);
+        when(maze.isOccupied(validPosition, Maze.CellType.GATE)).thenReturn(false);
+        when(maze.isOccupied(any(Position.class), eq(Maze.CellType.WALL))).thenReturn(false);
+        when(enemyPosition.manhattanDistance(playerPosition)).thenReturn(100);
+        when(gatePosition.manhattanDistance(playerPosition)).thenReturn(50);
+        when(validPosition.manhattanDistance(playerPosition)).thenReturn(30);
+        when(maze.getEnemies()).thenReturn(List.of(enemy));
+
+        enemyController.step(game, GUI.ACTION.NONE, 1000);
+        verify(enemy, never()).setPosition(gatePosition);
+        verify(enemy).setPosition(validPosition);
+    }
+
+    @Test
+    void testBestMoveAvoidsGates() {
+        Position gatePosition = mock(Position.class);
+        Position validPosition = mock(Position.class);
+        when(gatePosition.manhattanDistance(playerPosition)).thenReturn(30);
+        when(validPosition.manhattanDistance(playerPosition)).thenReturn(20);
+        when(maze.isOccupied(gatePosition, Maze.CellType.GATE)).thenReturn(true);
+        when(maze.isOccupied(validPosition, Maze.CellType.GATE)).thenReturn(false);
+        when(maze.isOccupied(any(Position.class), eq(Maze.CellType.WALL))).thenReturn(false);
+        List<Position> possibleMoves = List.of(gatePosition, validPosition);
+
+        Position bestMove = enemyController.getBestMove(enemy, possibleMoves);
+        assertEquals(validPosition, bestMove);
+    }
 }

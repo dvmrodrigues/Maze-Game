@@ -62,7 +62,7 @@ public class EnemyController extends Controller<Maze> {
                 enemy.setDir(random.nextInt(4));
             }
         }
-        while (getModel().isOccupied(newPosition, Maze.CellType.WALL));
+        while (getModel().isOccupied(newPosition, Maze.CellType.WALL)|| getModel().isOccupied(newPosition, Maze.CellType.GATE));
 
         enemy.setPosition(newPosition);
     }
@@ -71,16 +71,16 @@ public class EnemyController extends Controller<Maze> {
         List<Position> possibleMoves = new ArrayList<>();
 
         Position currentPos = enemy.getPosition();
-        if (!getModel().isOccupied(currentPos.getUp(), Maze.CellType.WALL)&& currentPos.getUp() != null) {
+        if (!getModel().isOccupied(currentPos.getUp(), Maze.CellType.WALL)&&!getModel().isOccupied(currentPos.getUp(), Maze.CellType.GATE)&& currentPos.getUp() != null) {
             possibleMoves.add(currentPos.getUp());
         }
-        if (!getModel().isOccupied(currentPos.getDown(), Maze.CellType.WALL)&& currentPos.getDown() != null) {
+        if (!getModel().isOccupied(currentPos.getDown(), Maze.CellType.WALL)&&!getModel().isOccupied(currentPos.getDown(), Maze.CellType.GATE)&& currentPos.getDown() != null) {
             possibleMoves.add(currentPos.getDown());
         }
-        if (!getModel().isOccupied(currentPos.getLeft(), Maze.CellType.WALL)&& currentPos.getLeft() != null) {
+        if (!getModel().isOccupied(currentPos.getLeft(), Maze.CellType.WALL)&&!getModel().isOccupied(currentPos.getLeft(), Maze.CellType.GATE)&& currentPos.getLeft() != null) {
             possibleMoves.add(currentPos.getLeft());
         }
-        if (!getModel().isOccupied(currentPos.getRight(), Maze.CellType.WALL)&& currentPos.getRight() != null) {
+        if (!getModel().isOccupied(currentPos.getRight(), Maze.CellType.WALL)&&!getModel().isOccupied(currentPos.getRight(), Maze.CellType.GATE)&& currentPos.getRight() != null) {
             possibleMoves.add(currentPos.getRight());
         }
 
