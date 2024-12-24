@@ -29,6 +29,7 @@ public class MazeController extends GameController {
         this.enemyController = enemyController;
     }
 
+    @Override
     public void step(Game game, GUI.ACTION action, long time) {
         if (getModel().getPlayer().getLifeCounter() == 0) {
             SoundManager.getSoundManager().playSound("gameover");
@@ -47,6 +48,7 @@ public class MazeController extends GameController {
             enemyController.step(game, action, time);
         }
     }
+
     private boolean allKeysCollected() {
         if (getModel().getKeys().isEmpty()) {
             getModel().getGate().setOpen(true);

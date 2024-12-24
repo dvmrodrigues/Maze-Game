@@ -1,128 +1,210 @@
-# LDTS_T13_G03 - Maze Escape
+# LDTS - MAZE GAME
 
-## Descrição do Jogo
 
-O Maze Game é um jogo desafiante que desenvolvemos com o objetivo de proporcionar uma experiência imersiva e estratégica.
+### INTRODUÇÃO
 
-O jogador deve explorar um labirinto, recolher chaves para abrir portões e escapar enquanto evita inimigos.
+Este projeto consiste num jogo de masmorra, onde o objetivo é atravessar labirintos, evitar inimigos e completar todos os três níveis.
+Ao longo dos labirintos é possível encontrar itens que representam diferentes mecânicas presentes no jogo.
+Este projeto foi desenvolvido por David Rodrigues (up202303572@up.pt), Tomás Sousa (up202303524@up.pt) e Gustavo Oliveira (up202205770@up.pt) no âmbito da unidade curricular de LDTS. Somos o grupo 3 da turma 13 de 2024⁄25.
 
-Este projeto foi desenvolvido por David Rodrigues (up202303572@fe.up.pt), Tomás Sousa (up202303524@fe.up.pt) e Gustavo Oliveira (up202205770@fe.up.pt).
 
-Este jogo foi inteiramente concebido e implementado por nós, utilizando os conhecimentos adquiridos na disciplina de Laboratório de Desenho e Teste de Software.
 
-## Funcionalidades Implementadas
+### FUNCIONALIDADES
 
-### Menus
 
-Implementamos um sistema de menus utilizando controlos específicos, como MenuController, GameOverMenuController ou LevelPassedMenuController.
+- **Movimento do jogador** - O jogador move-se de acordo com as arrow keys presentes no teclado.
+- **Movimento do inimigo** - O inimigo move-se de duas formas. Inicialmente, quando o jogador está fora do seu alcance, o inimigo move-se de forma aleatória e, posteriormente, com base num algoritmo que faz com que este siga o jogador dentro de um alcance pré-definido. A velocidade do inimigo aumenta ao longo dos níveis.
+- **Vidas** - O jogador, no início de cada nível, possui um máximo de três vidas. A cada colisão com os inimigos perde uma vida e pode recuperá-las a partir das vidas presentes ao longo do mapa.
+- **Chaves e Portão** - Para passar para o nível seguinte, o jogador tem de atravessar um portão que inicialmente se encontra fechado. Para o abrir, o jogador deve apanhar todas as chaves presentes no mapa e, depois de as apanhar, deslocar-se para o portão e passar para o próximo nível.
+- **Booster** - Em todos os níveis está presente um booster de velocidade, que aumenta a velocidade do jogador para o dobro. O jogador perde este efeito se entrar em contacto com uma vida, com uma chave ou se passar de nível.
+- **Níveis** - Implementamos um sistema de níveis afim de acrescentar dificuldade ao nosso jogo. A cada nível aumenta o número de inimigos, a sua velocidade e o número de chaves necessárias para abrir o portão.
+- **Efeitos de Som** - Implementamos sons para os vários eventos que ocorrem durante o jogo, como apanhar itens, colidir contra inimigos e movimentação dentro de menus, por exemplo.
+- **Menus** - Implementamos menus que nos permitem estabelecer conexão entre vários eventos do jogo. Temos um menu inicial que é mostrado quando abrimos o jogo, e menus para o caso de passar de nível, perder um nível e completar todos os níveis.
 
-O utilizador movimenta-se através das setas do teclado.
+(falta incluir screenshots das features mais importantes)
 
-### Controlo do Jogador
+-----
 
-Desenvolvemos o PlayerController para gerir o movimento e as interações do jogador no labirinto.
+### DESIGN PATTERNS
 
-Este controlo utiliza métodos como movePlayerUp e movePlayerDown, que verificam se o movimento é permitido (evitando paredes ou portões fechados) antes de atualizar a posição do jogador.
 
-### Inimigos
+#### MVC ARCHITECTURAL PATTERN
 
-Os inimigos foram implementados com o controlo EnemyController.
+**Problema**
 
-Este controlo utiliza métodos como chasePlayer e patrol para gerir o movimento dos inimigos.
+Inicialmente, precisávamos de escolher o design pattern sobre o qual iríamos começar a estruturar o nosso trabalho. Com base nesta premissa, escolhemos o padrão MVC, por ser um padrão com o qual nos sentíamos confortáveis em trabalhar e por ser simples de analisar e localizar as várias classes não só por parte de quem está a fazer o projeto mas também de quem está a analisar o projeto pela primeira vez.
 
-A classe MazeController é responsável por coordenar e sincronizar as ações do jogador e dos inimigos durante o jogo.
+**O Padrão**
 
-### Colisões
+Então, aplicamos o padrão **MVC**. Este padrão consiste na presença de um pacote Model (que gerencia os dados e lógica do jogo), um pacote View (responsável por apresentar as informações ao utilizador) e um pacote Controller (que trata de processar os inputs do usuário e atualizar o Model e o View). Escolhemos este padrão como base pois melhora muito a organização do projeto e facilita a manutenção e reutilização do código, ao permitir que sejam feitas alterações em certos componentes sem que estas alterações afetem o resto do código.
 
-Criámos um sistema robusto de deteção de colisões que impede movimentos não permitidos e verifica interações com itens e inimigos.
+**Implementação**
 
-No PlayerController, as colisões são verificadas antes de cada movimento, garantindo que o jogador só interage com elementos válidos no labirinto.
+A seguinte imagem mostra como é que o padrão foi implementado.
 
-### Níveis Gerados Automaticamente
+![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg) // substituir esta imagem pela certa
 
-A classe Maze contém as células e os tipos de objetos (paredes, portões, itens) distribuídos aleatoriamente.
+Os pacotes que constituem este design pattern estão representados abaixo:
 
-O método generateMaze assegura layouts únicos e ajusta a dificuldade de acordo com o nível.
+- [Controller](src/main/java/com/t13g03/labirinto/controller)
+- [Gui](src/main/java/com/t13g03/labirinto/gui)
+- [Model](src/main/java/com/t13g03/labirinto/model)
+- [Viewer](src/main/java/com/t13g03/labirinto/viewer)
 
-### Sistema de Vidas e Tentativas
+**Consequências**
 
-O Player inclui métodos para gerir vidas e tentativas.
+O uso deste padrão trouxe-nos os seguintes benefícios:
 
-Implementamos lógica para reduzir o número de vidas ao colidir com inimigos e restaurá-las ao recolher itens de cura.
+- As classes estão muito mais organizadas, facilitando a localização de problemas e a resolução dos mesmos.
+- O projeto como um todo está muito mais organizado e legível, facilitando a análise do projeto e das suas classes para quem estiver a ver o projeto pela primeira vez.
 
-### Implementação de Sons
+#### STATE DESIGN PATTERN
 
-Desenvolvemos o SoundManager como um singleton para simplificar a gestão de sons no jogo, garantindo eficiência e consistência.
+**Problema**
 
-Cada evento, tais como recolha de itens ou perda de vida, aciona um som específico.
+O nosso jogo, tanto em conceito como na prática, consiste numa série de estados, visto que precisamos de trocar constantemente entre níveis e menus. Para nos facilitar a implementação de todos os diferentes estados que compunham o nosso jogo, optamos pela utilização deste design pattern.
 
-## Funcionalidades Planeadas
+**O Padrão**
 
-### Modo Tutorial
+Então, aplicamos o padrão **State**. Este padrão consiste na declaração dos diferentes estados que compõe o jogo, como os estados que representam os diferentes menus existentes e o estado de jogo.
 
-Pretendemos implementar um tutorial inicial que ensina as  regras básicas do jogo, com instruções guiadas.
+**Implementação**
 
-### Sistema de Pontuação
+A seguinte imagem mostra como é que o padrão foi implementado.
 
-Adicionamos um sistema de pontuação baseado no tempo e itens recolhidos.
+![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg) // substituir esta imagem pela certa
 
-## Design
+As classes onde foram representados os diferentes estados que fazem parte do jogo estão declaradas abaixo:
 
-### Estrutura Geral
+- [State](src/main/java/com/t13g03/labirinto/states/State.java)
+- [GameState](src/main/java/com/t13g03/labirinto/states/GameState.java)
+- [MenuState](src/main/java/com/t13g03/labirinto/states/MenuState.java)
+- [LevelPassedMenuState](src/main/java/com/t13g03/labirinto/states/LevelPassedMenuState.java)
+- [GameOverMenuState](src/main/java/com/t13g03/labirinto/states/GameOverMenuState.java)
+- [GameWinMenuState](src/main/java/com/t13g03/labirinto/states/GameWinMenuState.java)
 
-Problem in Context:
+**Consequências**
 
-Desde o início, optámos por utilizar padrões de design para organizar o código e facilitar a adição de novas funcionalidades.
+O uso deste padrão trouxe-nos os seguintes benefícios:
 
-A estrutura é baseada no padrão Model-View-Controller (MVC).
+- Maior facilidade na declaração dos menus, que foi o principal motivo que nos levou a utilizar este padrão.
+- Permitiu-nos dividir esta parte do código mais modular, facilitando a sua manutenção em geral.
 
-The Pattern:
+Mas também forneceu algumas dificuldades:
+- Dificultou a realização de testes, sem a utilização de mocks estáticos ou Override de getters, por exemplo.
 
-Separámos os dados, a lógica e a interface em:
+#### FACTORY METHOD DESIGN PATTERN
 
-* Modelos: Representam elementos como o Player, Enemy e Maze.
+**Problema**
 
-* Controlos: Gerem lógica e eventos (ex.: PlayerController, EnemyController).
+Este design pattern resolveu o nosso problema na criação de objetos, no que toca às classes referidas abaixo.
 
-* Interface: Apresentam o estado atual do jogo e os menus na interface gráfica.
+**O Padrão**
 
-Implementação:
+Então, aplicamos o padrão **Factory Method**. Este padrão delega a criação de objetos a métodos específicos, aumentando a flexibilidade do código.
 
-O controlo MazeController é um exemplo claro de integração MVC.
+**Implementação**
 
-Ele combina os modelos (Maze, Player, Enemy) e a interface para atualizar e apresentar o estado atual do jogo com base nas interações do jogador.
+A seguinte imagem mostra como é que o padrão foi implementado.
 
-Consequências:
+![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg) // substituir esta imagem pela certa
 
-* Conseguimos adicionar novos níveis e elementos facilmente.
+As classes onde este padrão foi implementado estão declaradas abaixo:
 
-* Mantivemos o código sempre organizado.
+- [State](src/main/java/com/t13g03/labirinto/states/State.java)
+- [GameState](src/main/java/com/t13g03/labirinto/states/GameState.java)
+- [MenuState](src/main/java/com/t13g03/labirinto/states/MenuState.java)
+- [LevelPassedMenuState](src/main/java/com/t13g03/labirinto/states/LevelPassedMenuState.java)
+- [GameOverMenuState](src/main/java/com/t13g03/labirinto/states/GameOverMenuState.java)
+- [GameWinMenuState](src/main/java/com/t13g03/labirinto/states/GameWinMenuState.java)
 
-### Criação do Labirinto
+**Consequências**
 
-Problem in Context:
+O uso deste padrão trouxe-nos os seguintes benefícios:
 
-Queríamos garantir que cada nível tivesse um layout único e ajustado à dificuldade.
+- Delegar a construção de objetos em certas classes e evitar redundância de métodos, que leva a uma simplificação do código.
 
-Implementação:
+#### GAME LOOP DESIGN PATTERN
 
-Criamos a classe Maze para gerar e armazenar a estrutura do labirinto.
+**Problema**
 
-Esta classe utiliza métodos como isOccupied para verificar a ocupação de células por itens ou paredes.
+Precisavamos de um padrão que nos permitisse atualizar os vários estados do jogo de forma eficiente. 
 
-Consequências:
+**O Padrão**
 
-* O sistema gerado permite jogar quantas vezes o utilizador quiser e ajusta-se bem ao aumento de dificuldade.
+Então, aplicamos o padrão **Game Loop**. Este padrão consiste em atualizar o estado do jogo constantemente, com base num tempo, fazendo com que o jogo rode em loop e os gráficos sejam constantemente atualizados.
 
-## Known-code Smells
+**Implementação**
 
-Corrigimos todos os erros que iamos encontrando ao longo do tempo.
+A seguinte imagem mostra como é que o padrão foi implementado.
 
-## Autoavaliação
+![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg) // substituir esta imagem pela certa
 
-Implementámos conceitos complexos como criação de labirintos e deteção de colisões, e aplicámos padrões de design que aumentaram a qualidade do nosso código.
+As classes onde este padrão foi implementado estão declaradas abaixo: tenho que ver quais são as classes e substituir em baixo
 
-Cada membro contribuiu com ideias e implementações que resultaram num produto final sólido.
+- [Game](src/main/java/com/t13g03/labirinto/Game.java)
 
+**Consequências**
 
+O uso deste padrão trouxe-nos os seguintes benefícios:
 
+- Permitiu-nos controlar a taxa de atualização do jogo
+- Dividiu o jogo em etapas claras, tornado o código mais legível
+
+Mas também nos trouxe as seguintes dificuldades:
+- Com a implementação deste padrão, um mesmo pedaço de código corre muitas vezes, o que leva a que tenhamos de investir bastante na sua eficiência.
+
+#### SINGLETON DESIGN PATTERN
+
+**Problema**
+
+Há classes que não podem ser inicializadas mais do que uma vez, porque poderiam causar vários problemas.
+
+**O Padrão**
+
+Então, aplicamos o padrão **Singleton**. Este padrão consiste em instanciar a classe uma única vez e permitir o seu acesso a partir de todas as outras classes.
+
+**Implementação**
+
+A seguinte imagem mostra como é que o padrão foi implementado.
+
+![img](https://www.fe.up.pt/~arestivo/page/img/examples/lpoo/state.svg) // substituir esta imagem pela certa
+
+As classes onde este padrão foi implementado estão declaradas abaixo: tenho que ver quais são as classes e substituir em baixo
+
+- [SoundManager](src/main/java/com/t13g03/labirinto/controller/sound/SoundManager.java)
+
+**Consequências**
+
+O uso deste padrão trouxe-nos os seguintes benefícios:
+
+- Evitou a instanciações desnecessárias.
+- Tornou mais simples a implementação dos sons
+
+Mas também nos trouxe as seguintes dificuldades:
+
+- Foi mais difícil testar esta classe, visto que o Mockito não permite fazer Mock de Singletons, então tivemos de fazer injeção de dependências.
+
+-----
+
+### TESTING
+
+- Screenshot of coverage report.
+
+![Coverage Report](docs/screenshots/Coverage_Report_MazeGame.png)
+
+- Screenshot of mutation testing report:
+
+![Mutation Testing Report](docs/screenshots/PITest_Report_MazeGame.png)
+
+-----
+
+### AUTO-AVALIAÇÃO
+
+O trabalho não foi dividido de forma específica ou pré-delimitada. O objetivo era determinar o objetivo de tarefas a realizar no dia e tentar distribuí-las de forma mais ou menos igual, focando também nos pontos mais fortes de cada um dos membros do grupo.
+
+**Percentagem de trabalho realizada por cada um dos membros do grupo**:
+
+- David Rodrigues: 55%
+- Gustavo: 2%
+- Tomás: 43%
